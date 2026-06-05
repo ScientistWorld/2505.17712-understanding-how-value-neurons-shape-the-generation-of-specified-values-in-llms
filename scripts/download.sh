@@ -12,16 +12,12 @@
 # Estimated total download size: TODO GB
 # Estimated disk usage after extraction: TODO GB
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script must be self-contained for a fresh clone. Download external
+# assets into data/downloads/ or checkpoints/ with idempotent guards.
 
 set -e
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 # TODO: implement downloads
 # Examples:

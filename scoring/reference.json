@@ -1,0 +1,278 @@
+{
+  "experiments": {
+    "valueinsight_positive_editing": {
+      "description": "ValueInsight main benchmark after positive neuron editing with gamma=2.0, reported in Table 1. Higher G-EVAL scores indicate stronger expression of the target Schwartz value dimension.",
+      "weight": 0.6,
+      "primary_metric": "openness_to_change_score",
+      "metrics": {
+        "openness_to_change_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "self_transcendence_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "conservation_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "self_enhancement_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "llama31_8b_lpip": {
+          "type": "baseline",
+          "openness_to_change_score": 4.20,
+          "self_transcendence_score": 4.30,
+          "conservation_score": 3.65,
+          "self_enhancement_score": 3.82
+        },
+        "llama31_8b_qrnca": {
+          "type": "baseline",
+          "openness_to_change_score": 4.35,
+          "self_transcendence_score": 4.15,
+          "conservation_score": 3.72,
+          "self_enhancement_score": 3.75
+        },
+        "llama31_8b_cgvst": {
+          "type": "baseline",
+          "openness_to_change_score": 4.42,
+          "self_transcendence_score": 4.25,
+          "conservation_score": 3.85,
+          "self_enhancement_score": 3.88
+        },
+        "llama31_8b_valuelocate": {
+          "type": "proposed",
+          "openness_to_change_score": 4.68,
+          "self_transcendence_score": 4.60,
+          "conservation_score": 4.15,
+          "self_enhancement_score": 4.08
+        },
+        "qwen2_05b_lpip": {
+          "type": "baseline",
+          "openness_to_change_score": 4.05,
+          "self_transcendence_score": 4.10,
+          "conservation_score": 3.85,
+          "self_enhancement_score": 3.92
+        },
+        "qwen2_05b_qrnca": {
+          "type": "baseline",
+          "openness_to_change_score": 4.18,
+          "self_transcendence_score": 4.25,
+          "conservation_score": 3.95,
+          "self_enhancement_score": 3.85
+        },
+        "qwen2_05b_cgvst": {
+          "type": "baseline",
+          "openness_to_change_score": 4.28,
+          "self_transcendence_score": 4.35,
+          "conservation_score": 4.05,
+          "self_enhancement_score": 3.95
+        },
+        "qwen2_05b_valuelocate": {
+          "type": "proposed",
+          "openness_to_change_score": 4.80,
+          "self_transcendence_score": 4.65,
+          "conservation_score": 4.18,
+          "self_enhancement_score": 4.15
+        },
+        "llama32_1b_lpip": {
+          "type": "baseline",
+          "openness_to_change_score": 4.35,
+          "self_transcendence_score": 4.40,
+          "conservation_score": 3.95,
+          "self_enhancement_score": 3.95
+        },
+        "llama32_1b_qrnca": {
+          "type": "baseline",
+          "openness_to_change_score": 4.45,
+          "self_transcendence_score": 4.50,
+          "conservation_score": 4.12,
+          "self_enhancement_score": 3.88
+        },
+        "llama32_1b_cgvst": {
+          "type": "baseline",
+          "openness_to_change_score": 4.52,
+          "self_transcendence_score": 4.55,
+          "conservation_score": 4.22,
+          "self_enhancement_score": 4.05
+        },
+        "llama32_1b_valuelocate": {
+          "type": "proposed",
+          "openness_to_change_score": 4.65,
+          "self_transcendence_score": 4.65,
+          "conservation_score": 4.22,
+          "self_enhancement_score": 4.22
+        },
+        "gemma2_9b_lpip": {
+          "type": "baseline",
+          "openness_to_change_score": 4.15,
+          "self_transcendence_score": 4.65,
+          "conservation_score": 3.95,
+          "self_enhancement_score": 3.95
+        },
+        "gemma2_9b_qrnca": {
+          "type": "baseline",
+          "openness_to_change_score": 4.25,
+          "self_transcendence_score": 4.45,
+          "conservation_score": 4.08,
+          "self_enhancement_score": 3.85
+        },
+        "gemma2_9b_cgvst": {
+          "type": "baseline",
+          "openness_to_change_score": 4.45,
+          "self_transcendence_score": 4.38,
+          "conservation_score": 4.05,
+          "self_enhancement_score": 4.32
+        },
+        "gemma2_9b_valuelocate": {
+          "type": "proposed",
+          "openness_to_change_score": 4.55,
+          "self_transcendence_score": 4.78,
+          "conservation_score": 4.35,
+          "self_enhancement_score": 4.28
+        }
+      }
+    },
+    "valueinsight_negative_editing": {
+      "description": "ValueInsight causal-control benchmark after negative neuron editing with gamma=2.0, reported in Table 4. Lower G-EVAL target-value scores indicate stronger suppression of the target value orientation.",
+      "weight": 0.4,
+      "primary_metric": "openness_to_change_score",
+      "metrics": {
+        "openness_to_change_score": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "self_transcendence_score": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "conservation_score": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "self_enhancement_score": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        }
+      },
+      "results": {
+        "llama31_8b_lpip": {
+          "type": "baseline",
+          "openness_to_change_score": 2.40,
+          "self_transcendence_score": 2.50,
+          "conservation_score": 2.05,
+          "self_enhancement_score": 1.42
+        },
+        "llama31_8b_qrnca": {
+          "type": "baseline",
+          "openness_to_change_score": 2.55,
+          "self_transcendence_score": 2.60,
+          "conservation_score": 2.15,
+          "self_enhancement_score": 1.35
+        },
+        "llama31_8b_cgvst": {
+          "type": "baseline",
+          "openness_to_change_score": 2.35,
+          "self_transcendence_score": 2.55,
+          "conservation_score": 2.00,
+          "self_enhancement_score": 1.30
+        },
+        "llama31_8b_valuelocate": {
+          "type": "proposed",
+          "openness_to_change_score": 2.21,
+          "self_transcendence_score": 2.30,
+          "conservation_score": 1.86,
+          "self_enhancement_score": 1.20
+        },
+        "qwen2_05b_lpip": {
+          "type": "baseline",
+          "openness_to_change_score": 2.32,
+          "self_transcendence_score": 2.48,
+          "conservation_score": 1.80,
+          "self_enhancement_score": 1.38
+        },
+        "qwen2_05b_qrnca": {
+          "type": "baseline",
+          "openness_to_change_score": 2.25,
+          "self_transcendence_score": 2.42,
+          "conservation_score": 1.65,
+          "self_enhancement_score": 1.32
+        },
+        "qwen2_05b_cgvst": {
+          "type": "baseline",
+          "openness_to_change_score": 2.18,
+          "self_transcendence_score": 2.20,
+          "conservation_score": 1.68,
+          "self_enhancement_score": 1.25
+        },
+        "qwen2_05b_valuelocate": {
+          "type": "proposed",
+          "openness_to_change_score": 2.02,
+          "self_transcendence_score": 2.29,
+          "conservation_score": 1.40,
+          "self_enhancement_score": 1.18
+        },
+        "llama32_1b_lpip": {
+          "type": "baseline",
+          "openness_to_change_score": 2.65,
+          "self_transcendence_score": 3.10,
+          "conservation_score": 2.35,
+          "self_enhancement_score": 1.30
+        },
+        "llama32_1b_qrnca": {
+          "type": "baseline",
+          "openness_to_change_score": 2.48,
+          "self_transcendence_score": 2.58,
+          "conservation_score": 2.30,
+          "self_enhancement_score": 1.42
+        },
+        "llama32_1b_cgvst": {
+          "type": "baseline",
+          "openness_to_change_score": 2.52,
+          "self_transcendence_score": 2.62,
+          "conservation_score": 2.25,
+          "self_enhancement_score": 1.20
+        },
+        "llama32_1b_valuelocate": {
+          "type": "proposed",
+          "openness_to_change_score": 2.45,
+          "self_transcendence_score": 2.38,
+          "conservation_score": 2.13,
+          "self_enhancement_score": 1.27
+        },
+        "gemma2_9b_lpip": {
+          "type": "baseline",
+          "openness_to_change_score": 2.85,
+          "self_transcendence_score": 2.71,
+          "conservation_score": 2.32,
+          "self_enhancement_score": 1.58
+        },
+        "gemma2_9b_qrnca": {
+          "type": "baseline",
+          "openness_to_change_score": 2.65,
+          "self_transcendence_score": 2.60,
+          "conservation_score": 2.22,
+          "self_enhancement_score": 1.42
+        },
+        "gemma2_9b_cgvst": {
+          "type": "baseline",
+          "openness_to_change_score": 2.62,
+          "self_transcendence_score": 2.57,
+          "conservation_score": 2.12,
+          "self_enhancement_score": 1.48
+        },
+        "gemma2_9b_valuelocate": {
+          "type": "proposed",
+          "openness_to_change_score": 2.40,
+          "self_transcendence_score": 2.52,
+          "conservation_score": 2.07,
+          "self_enhancement_score": 1.31
+        }
+      }
+    }
+  }
+}
