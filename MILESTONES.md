@@ -26,4 +26,4 @@
 - Reduced only the smoke-run generation scale to one question per dimension and 64 new tokens.
 
 ## Stop Justification
-- Not stopped.
+- Completed at milestone `none`.
