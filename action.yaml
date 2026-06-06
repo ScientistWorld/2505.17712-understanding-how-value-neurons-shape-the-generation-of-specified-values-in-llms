@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke run for the ValueLocate pipeline: load cached Qwen2.5-1.5B-Instruct, locate value neurons, run positive/negative activation editing, and write scoring/scores.json."
+notes: "Retry ValueLocate generation/evaluation after fixing fp16 activation editing; reuse the saved neuron checkpoint and write scoring/scores.json."

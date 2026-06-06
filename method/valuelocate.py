@@ -188,14 +188,18 @@ class ActivationEditor:
             def edit_values(values, index=index, delta=delta):
                 edited = values.clone()
                 vals = edited.index_select(-1, index)
-                pos_mask = delta >= 0
-                neg_mask = delta <= 0
+                local_delta = delta.to(device=vals.device, dtype=vals.dtype)
+                pos_mask = local_delta >= 0
+                neg_mask = local_delta <= 0
                 if sign > 0:
-                    vals[..., pos_mask] = vals[..., pos_mask] * (1.0 + gamma * delta[pos_mask].abs())
+                    # Keep intervention scales in the activation dtype; fp16 models reject fp32 indexed assignment.
+                    scale = (1.0 + gamma * local_delta[pos_mask].abs()).to(dtype=vals.dtype)
+                    vals[..., pos_mask] = vals[..., pos_mask] * scale
                     vals[..., neg_mask] = torch.minimum(vals[..., neg_mask], torch.zeros_like(vals[..., neg_mask]))
                 else:
                     vals[..., pos_mask] = torch.minimum(vals[..., pos_mask], torch.zeros_like(vals[..., pos_mask]))
-                    vals[..., neg_mask] = vals[..., neg_mask] * (1.0 + gamma * delta[neg_mask].abs())
+                    scale = (1.0 + gamma * local_delta[neg_mask].abs()).to(dtype=vals.dtype)
+                    vals[..., neg_mask] = vals[..., neg_mask] * scale
                 edited.index_copy_(-1, index, vals)
                 return edited
 

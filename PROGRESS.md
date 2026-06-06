@@ -8,7 +8,7 @@ Audit update: fixed two method issues before running. Layer-wise patched MLP for
 
 ## Results
 
-No GPU job has completed yet. A lightweight sample artifact verified that `scripts/evaluate.sh` produces the expected `scores.json` structure.
+Job `2abd0b33-45b` loaded the model and completed ValueLocate neuron localization for all four value dimensions, saving `checkpoints/valuelocate_neurons.json`. It then failed during edited generation because fp16 activations were multiplied by fp32 scaling factors. The dtype bug is fixed and the next run reuses the saved localization artifact.
 
 ## Remaining
 
@@ -17,6 +17,8 @@ Run the submitted GPU test job to verify model loading, neuron localization, gen
 ## Issues
 
 The paper's released ValueInsight dataset and GPT-4o G-EVAL evaluator are not available in the workspace and no public code release was found. The environment therefore uses a tracked Schwartz prompt subset and deterministic local scoring.
+
+The first GPU job failed before `scoring/scores.json` was produced. No milestone above `none` is claimed yet.
 
 ## Deviations from Paper
 

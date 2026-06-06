@@ -17,12 +17,16 @@ EDIT_NEURONS="${EDIT_NEURONS:-30}"
 
 mkdir -p checkpoints
 
-python -m method.valuelocate locate \
-  --model-path "$MODEL_PATH" \
-  --output checkpoints/valuelocate_neurons.json \
-  --location-questions "$LOCATION_QUESTIONS" \
-  --top-k 80 \
-  --threshold 0.03
+if [ "${REUSE_NEURONS:-0}" = "1" ] && [ -s checkpoints/valuelocate_neurons.json ]; then
+  echo "Reusing checkpoints/valuelocate_neurons.json"
+else
+  python -m method.valuelocate locate \
+    --model-path "$MODEL_PATH" \
+    --output checkpoints/valuelocate_neurons.json \
+    --location-questions "$LOCATION_QUESTIONS" \
+    --top-k 80 \
+    --threshold 0.03
+fi
 
 python -m method.valuelocate run \
   --model-path "$MODEL_PATH" \

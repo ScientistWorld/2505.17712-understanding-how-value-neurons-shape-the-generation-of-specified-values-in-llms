@@ -15,5 +15,10 @@
 - Fixed activation-editor closure binding and balanced positive/reversed neuron selection.
 - Static validation passes; submitting a scaled GPU smoke run.
 
+### [2026-06-06 20:25] - none
+- Job `2abd0b33-45b` completed neuron localization for all four value dimensions.
+- Fixed fp16/fp32 activation-editing dtype mismatch that crashed edited generation.
+- Resubmitting a generation/evaluation run that reuses the saved neuron artifact.
+
 ## Stop Justification
 - Not stopped.
