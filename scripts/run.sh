@@ -13,4 +13,4 @@ set -e
 
 cd /home/user
 
-bash scripts/method.sh
+LOCATION_QUESTIONS=2 EVAL_QUESTIONS=2 EDIT_NEURONS=20 bash scripts/method.sh

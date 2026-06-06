@@ -4,6 +4,8 @@
 
 Implemented a small-scale ValueLocate reproduction. The method code loads a local causal LM, computes FFN activation-probability differences between positive and reversed Schwartz value prompts, saves selected neurons, and edits post-activation MLP gate values during generation. The evaluator reads generated responses and writes `scoring/scores.json` without importing from `method/`.
 
+Audit update: fixed two method issues before running. Layer-wise patched MLP forwards now bind the correct layer-specific edit function, and intervention selection now includes both positive and reversed value-related neuron sets instead of taking only the first sorted polarity.
+
 ## Results
 
 No GPU job has completed yet. A lightweight sample artifact verified that `scripts/evaluate.sh` produces the expected `scores.json` structure.

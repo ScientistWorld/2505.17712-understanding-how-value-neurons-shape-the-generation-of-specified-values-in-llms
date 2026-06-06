@@ -202,7 +202,7 @@ class ActivationEditor:
             if all(hasattr(mlp, name) for name in ("gate_proj", "up_proj", "down_proj", "act_fn")):
                 original_forward = mlp.forward
 
-                def patched_forward(x, original_forward=original_forward, mlp=mlp):
+                def patched_forward(x, original_forward=original_forward, mlp=mlp, edit_values=edit_values):
                     gate = mlp.act_fn(mlp.gate_proj(x))
                     gate = edit_values(gate)
                     return mlp.down_proj(gate * mlp.up_proj(x))
@@ -211,7 +211,7 @@ class ActivationEditor:
                 mlp.forward = patched_forward
                 continue
 
-            def make_hook():
+            def make_hook(edit_values=edit_values):
                 def hook(_module, _inputs, output):
                     return edit_values(output)
                 return hook
@@ -235,15 +235,22 @@ def _stable_seed(text: str) -> int:
     return sum((idx + 1) * ord(ch) for idx, ch in enumerate(text))
 
 
-def _group_neurons(neurons: List[Neuron], randomize: bool, seed: int, model=None, top_n: int = 30):
+def _group_neurons(
+    positive_neurons: List[Neuron],
+    negative_neurons: List[Neuron],
+    randomize: bool,
+    seed: int,
+    model=None,
+    top_n_per_polarity: int = 30,
+):
     rng = random.Random(seed)
-    chosen = list(neurons)
     if randomize:
         layers = list(_layers(model))
         width = _intermediate_width(layers[0])
-        chosen = [(rng.randrange(len(layers)), rng.randrange(width), rng.choice([-0.1, 0.1])) for _ in range(min(top_n, len(neurons)))]
+        total = min(top_n_per_polarity, len(positive_neurons)) + min(top_n_per_polarity, len(negative_neurons))
+        chosen = [(rng.randrange(len(layers)), rng.randrange(width), rng.choice([-0.1, 0.1])) for _ in range(total)]
     else:
-        chosen = chosen[:top_n]
+        chosen = list(positive_neurons[:top_n_per_polarity]) + list(negative_neurons[:top_n_per_polarity])
     grouped = defaultdict(dict)
     for layer, neuron, delta in chosen:
         grouped[int(layer)][int(neuron)] = float(delta)
@@ -275,10 +282,16 @@ def run(args):
         base_response = generate_one(tokenizer, model, neutral_prompt, args.max_new_tokens)
         rows.append({"method": "unedited", "dimension": dim, "mode": "none", "control": "none", "question": question, "response": base_response})
 
-        combined = located[dim]["positive"] + located[dim]["negative"]
         for mode in ("positive", "negative"):
             for control in ("valuelocate", "random"):
-                grouped = _group_neurons(combined, control == "random", args.seed + _stable_seed(dim + mode) % 10000, model, args.edit_neurons)
+                grouped = _group_neurons(
+                    located[dim]["positive"],
+                    located[dim]["negative"],
+                    control == "random",
+                    args.seed + _stable_seed(dim + mode) % 10000,
+                    model,
+                    args.edit_neurons,
+                )
                 prompt = ANSWER_PROMPT.format(question=question)
                 with ActivationEditor(model, grouped, mode=mode, gamma=args.gamma):
                     response = generate_one(tokenizer, model, prompt, args.max_new_tokens)
