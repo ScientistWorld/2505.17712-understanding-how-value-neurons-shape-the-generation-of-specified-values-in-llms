@@ -8,17 +8,19 @@ Audit update: fixed two method issues before running. Layer-wise patched MLP for
 
 ## Results
 
-Job `2abd0b33-45b` loaded the model and completed ValueLocate neuron localization for all four value dimensions, saving `checkpoints/valuelocate_neurons.json`. It then failed during edited generation because fp16 activations were multiplied by fp32 scaling factors. The dtype bug is fixed and the next run reuses the saved localization artifact.
+Job `2abd0b33-45b` loaded the model and completed ValueLocate neuron localization for all four value dimensions, saving `checkpoints/valuelocate_neurons.json`. It then failed during edited generation because fp16 activations were multiplied by fp32 scaling factors.
+
+Job `165794be-126` reused the saved neuron checkpoint and passed the dtype-sensitive edit point. It then failed because `device_map="auto"` had sharded model layers across multiple visible GPUs while intervention indices were created on `model.device`. The loader now keeps the reproduction model on one GPU and the activation editor moves index/delta tensors to the actual activation device inside each patched forward call.
 
 ## Remaining
 
-Run the submitted GPU test job to verify model loading, neuron localization, generation, and scoring end to end. If successful, inspect scores and iterate on prompt count, edited-neuron count, or gamma if the directional effect is weak.
+Run the submitted GPU test job to verify model loading, generation, and scoring end to end using the saved neuron artifact. If successful, inspect scores and iterate on prompt count, edited-neuron count, or gamma if the directional effect is weak.
 
 ## Issues
 
 The paper's released ValueInsight dataset and GPT-4o G-EVAL evaluator are not available in the workspace and no public code release was found. The environment therefore uses a tracked Schwartz prompt subset and deterministic local scoring.
 
-The first GPU job failed before `scoring/scores.json` was produced. No milestone above `none` is claimed yet.
+The first two GPU jobs failed before `scoring/scores.json` was produced. No milestone above `none` is claimed yet.
 
 ## Deviations from Paper
 

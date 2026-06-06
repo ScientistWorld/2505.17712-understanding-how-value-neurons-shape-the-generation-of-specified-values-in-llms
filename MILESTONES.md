@@ -20,5 +20,10 @@
 - Fixed fp16/fp32 activation-editing dtype mismatch that crashed edited generation.
 - Resubmitting a generation/evaluation run that reuses the saved neuron artifact.
 
+### [2026-06-06 20:34] - none
+- Job `165794be-126` reused the saved neuron artifact and passed the previous dtype failure.
+- Fixed automatic multi-GPU sharding/device mismatch in the model loader and activation editor.
+- Reduced only the smoke-run generation scale to one question per dimension and 64 new tokens.
+
 ## Stop Justification
 - Not stopped.

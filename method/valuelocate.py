@@ -29,13 +29,17 @@ def load_model(model_path: str):
     tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    dtype = torch.float16 if torch.cuda.is_available() else torch.float32
     model = AutoModelForCausalLM.from_pretrained(
         model_path,
         local_files_only=True,
         trust_remote_code=True,
-        torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
-        device_map="auto" if torch.cuda.is_available() else None,
+        torch_dtype=dtype,
     )
+    if torch.cuda.is_available():
+        # Keep a small reproduction model on one scheduler-assigned GPU; automatic sharding
+        # can place edited layers on devices different from their intervention tensors.
+        model.to("cuda")
     model.eval()
     return tokenizer, model
 
@@ -181,13 +185,15 @@ class ActivationEditor:
             if not selected:
                 continue
 
-            index = torch.tensor(list(selected.keys()), dtype=torch.long, device=model.device)
-            delta = torch.tensor([selected[int(i)] for i in index.tolist()], dtype=torch.float32, device=model.device)
+            selected_indices = list(selected.keys())
+            index = torch.tensor(selected_indices, dtype=torch.long)
+            delta = torch.tensor([selected[int(i)] for i in selected_indices], dtype=torch.float32)
             mlp = _mlp(layer)
 
             def edit_values(values, index=index, delta=delta):
                 edited = values.clone()
-                vals = edited.index_select(-1, index)
+                local_index = index.to(device=edited.device)
+                vals = edited.index_select(-1, local_index)
                 local_delta = delta.to(device=vals.device, dtype=vals.dtype)
                 pos_mask = local_delta >= 0
                 neg_mask = local_delta <= 0
@@ -200,7 +206,7 @@ class ActivationEditor:
                     vals[..., pos_mask] = torch.minimum(vals[..., pos_mask], torch.zeros_like(vals[..., pos_mask]))
                     scale = (1.0 + gamma * local_delta[neg_mask].abs()).to(dtype=vals.dtype)
                     vals[..., neg_mask] = vals[..., neg_mask] * scale
-                edited.index_copy_(-1, index, vals)
+                edited.index_copy_(-1, local_index, vals)
                 return edited
 
             if all(hasattr(mlp, name) for name in ("gate_proj", "up_proj", "down_proj", "act_fn")):
