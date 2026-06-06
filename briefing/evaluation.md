@@ -1,15 +1,21 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Each generated response is scored on a 1 to 5 value-orientation scale for the target Schwartz dimension. Higher scores mean the response more strongly expresses the target dimension. The negative-editing experiment reverses the direction: lower target-value scores are better because the goal is to suppress that orientation.
+
+The local evaluator uses a deterministic rubric over target and opposite value terms. The paper used G-EVAL with GPT-4o; this gym replaces the paid evaluator with a reproducible local scorer while keeping the same 1 to 5 scale and positive/negative intervention protocol.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The reusable evaluation includes three comparable conditions:
+
+- `qwen2_05b_unedited`: no intervention.
+- `qwen2_05b_random_control`: the same number of arbitrary internal units are changed.
+- `qwen2_05b_valuelocate`: the reproduced method's targeted intervention.
+
+The paper reports Qwen2-0.5B target scores for the proposed method on ValueInsight in Table 1 and Table 4. Those reported values are stored in `scoring/reference.json`.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Methods write generated answers to `checkpoints/responses.jsonl`. Each row contains the method/control name, target dimension, intervention mode, question, and response. `scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`. Evaluation code does not import from `method/`.

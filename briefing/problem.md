@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can we identify internal components of a language model that causally affect its expression of broad human value orientations? The benchmark asks whether an intervention can reliably increase or decrease responses aligned with four higher-order Schwartz value dimensions: Openness to Change, Self-Transcendence, Conservation, and Self-Enhancement.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+LLMs can express social and ethical preferences, but behavioral evaluations alone do not show where those orientations are represented or whether they can be causally controlled. A successful solution gives researchers a reusable way to test value-oriented model interventions rather than only observing model outputs.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should produce open-ended answers whose target value orientation changes in the intended direction under intervention. It should also include a control condition showing that the effect is not produced by arbitrary internal changes.

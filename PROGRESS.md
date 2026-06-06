@@ -2,36 +2,22 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Implemented a small-scale ValueLocate reproduction. The method code loads a local causal LM, computes FFN activation-probability differences between positive and reversed Schwartz value prompts, saves selected neurons, and edits post-activation MLP gate values during generation. The evaluator reads generated responses and writes `scoring/scores.json` without importing from `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No GPU job has completed yet. A lightweight sample artifact verified that `scripts/evaluate.sh` produces the expected `scores.json` structure.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the submitted GPU test job to verify model loading, neuron localization, generation, and scoring end to end. If successful, inspect scores and iterate on prompt count, edited-neuron count, or gamma if the directional effect is weak.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The paper's released ValueInsight dataset and GPT-4o G-EVAL evaluator are not available in the workspace and no public code release was found. The environment therefore uses a tracked Schwartz prompt subset and deterministic local scoring.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper used Qwen2-0.5B, Llama-3.1-8B, Llama-3.2-1B, and Gemma-2-9B. This gym uses `Qwen2.5-1.5B-Instruct` because it is already cached locally and can be run within budget. The model is still a Qwen-family transformer and the internal FFN activation-contrast algorithm is unchanged.
+- The paper used a GPT-4o generated ValueInsight dataset and GPT-4o G-EVAL. This gym uses a tracked local Schwartz prompt subset and a deterministic 1-to-5 lexical value scorer to avoid paid APIs and make compute-node evaluation reproducible.
+- The reproduction starts with fewer location and evaluation questions than the paper's full 15,000-item dataset and 100-question-per-dimension evaluation. This scales resources and runtime while keeping the localization and editing procedure intact.

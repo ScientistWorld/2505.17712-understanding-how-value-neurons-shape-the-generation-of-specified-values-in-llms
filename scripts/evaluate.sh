@@ -26,5 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+INPUT="${1:-checkpoints/responses.jsonl}"
+OUTPUT="${2:-scoring/scores.json}"
+
+python -m eval.score_responses --input "$INPUT" --output "$OUTPUT"

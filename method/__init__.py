@@ -1,0 +1,1 @@
+"""ValueLocate method implementation."""

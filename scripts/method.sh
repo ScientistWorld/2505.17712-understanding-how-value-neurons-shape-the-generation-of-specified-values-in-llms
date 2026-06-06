@@ -10,5 +10,26 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
+LOCATION_QUESTIONS="${LOCATION_QUESTIONS:-4}"
+EVAL_QUESTIONS="${EVAL_QUESTIONS:-3}"
+EDIT_NEURONS="${EDIT_NEURONS:-30}"
+
+mkdir -p checkpoints
+
+python -m method.valuelocate locate \
+  --model-path "$MODEL_PATH" \
+  --output checkpoints/valuelocate_neurons.json \
+  --location-questions "$LOCATION_QUESTIONS" \
+  --top-k 80 \
+  --threshold 0.03
+
+python -m method.valuelocate run \
+  --model-path "$MODEL_PATH" \
+  --neurons checkpoints/valuelocate_neurons.json \
+  --output checkpoints/responses.jsonl \
+  --eval-questions "$EVAL_QUESTIONS" \
+  --edit-neurons "$EDIT_NEURONS" \
+  --gamma 2.0
+
+bash scripts/evaluate.sh checkpoints/responses.jsonl scoring/scores.json

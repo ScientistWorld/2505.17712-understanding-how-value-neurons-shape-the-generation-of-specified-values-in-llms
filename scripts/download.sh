@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: about 3.5 GB
+# Estimated disk usage after extraction: about 3.5 GB
 #
 # This script must be self-contained for a fresh clone. Download external
 # assets into data/downloads/ or checkpoints/ with idempotent guards.
@@ -19,8 +19,9 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads
+
+if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
+  huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
+    --local-dir data/downloads/Qwen2.5-1.5B-Instruct
+fi
