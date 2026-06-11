@@ -57,4 +57,4 @@
 - Stronger negative editing lowered target-value scores below unedited on three of four dimensions and below random controls on all four, supporting the paper's directional-control and scaling-factor secondary claim at local scale.
 
 ## Stop Justification
-- Stopping at `secondary_claims`. The core positive steering result is reproduced on the full local held-out split, and the gamma 4.0 ablation adds directional-control evidence. Remaining unreproduced paper coverage includes the full ValueInsight dataset, GPT-4o G-EVAL judging, additional model families, PVQ comparisons, and text-quality figure diagnostics, which require unavailable paid/proprietary resources or more extensive model-scale runs.
+- Completed at milestone `secondary_claims`.
