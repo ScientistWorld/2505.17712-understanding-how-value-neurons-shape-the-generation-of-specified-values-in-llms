@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Reuse the recomputed ValueLocate neurons and evaluate gamma=2.0 edits on four dimension-specific held-out questions per value against random controls."
+milestone: core_claim
+notes: "Reuse the ValueLocate neuron checkpoint and evaluate gamma=2.0 edits on all six dimension-specific held-out questions per value."
