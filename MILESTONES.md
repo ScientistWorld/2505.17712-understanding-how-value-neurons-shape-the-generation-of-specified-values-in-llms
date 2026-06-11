@@ -9,5 +9,10 @@
 - Confirmed the implementation computes ValueLocate's FFN activation-probability contrast, thresholds positive and reversed value neurons, and edits selected activations during generation.
 - Existing gamma 2.0 results support the positive steering core claim on the held-out local ValueInsight split; existing gamma 4.0 ablation results support the secondary scaling-factor/directional-control claim.
 
+### [2026-06-11 06:17] - secondary_claims
+- Expanded `scripts/evaluate.sh` output coverage so `scoring/scores.json` includes the random-neuron control and the declared selectivity metrics.
+- Revalidated the workspace with `python validate.py --compare`; import separation and score-contract checks pass.
+- Maintained the `secondary_claims` milestone: gamma 2.0 supports the core positive-editing claim with random-control selectivity, and the existing gamma 4.0 artifact supports the scaling-factor directional-control ablation.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

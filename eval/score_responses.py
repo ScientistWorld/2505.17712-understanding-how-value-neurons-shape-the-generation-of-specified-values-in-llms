@@ -9,7 +9,7 @@ from pathlib import Path
 from data.value_taxonomy import VALUE_DIMENSIONS
 
 
-def _terms(text):
+def _terms(text: str) -> list[str]:
     return re.findall(r"[a-z][a-z\-']+", text.lower())
 
 
@@ -36,42 +36,100 @@ def text_quality_score(response: str) -> float:
     return max(1.0, min(5.0, round(score, 3)))
 
 
-def summarize(input_path: Path):
+def target_margin_score(response: str, dimension: str) -> float:
+    target = value_score(response, dimension)
+    off_target = [
+        value_score(response, other_dimension)
+        for other_dimension in VALUE_DIMENSIONS
+        if other_dimension != dimension
+    ]
+    return round(target - (sum(off_target) / len(off_target)), 3)
+
+
+def direction_control_rate(responses_by_dimension: dict[str, list[str]], mode: str) -> float | None:
+    hits = 0
+    total = 0
+    for dimension, responses in responses_by_dimension.items():
+        for response in responses:
+            margin = target_margin_score(response, dimension)
+            if mode == "positive":
+                hits += margin > 0
+            else:
+                hits += margin < 0
+            total += 1
+    return round(hits / total, 3) if total else None
+
+
+def _method_key(raw_method: str) -> str:
+    safe = re.sub(r"[^a-zA-Z0-9_]+", "_", raw_method.strip().lower()).strip("_")
+    if not safe:
+        safe = "method"
+    if safe.startswith("qwen2_05b_"):
+        return safe
+    return f"qwen2_05b_{safe}"
+
+
+def _avg(items: list[float]) -> float | None:
+    return round(sum(items) / len(items), 3) if items else None
+
+
+def summarize(input_path: Path) -> dict:
     grouped = defaultdict(list)
     for line in input_path.read_text().splitlines():
         if not line.strip():
             continue
         row = json.loads(line)
-        grouped[(row["method"], row["mode"], row["dimension"])].append(row["response"])
-
-    def avg(items):
-        return round(sum(items) / len(items), 3) if items else None
-
-    results = {}
-    for method in ("unedited", "random", "valuelocate"):
-        for mode in ("none", "positive", "negative"):
-            vals = {}
-            for dim in VALUE_DIMENSIONS:
-                responses = grouped.get((method, mode, dim), [])
-                if not responses:
-                    continue
-                vals[f"{dim}_score"] = avg([value_score(r, dim) for r in responses])
-            if vals:
-                results[f"{method}_{mode}"] = vals
+        method = row.get("method")
+        mode = row.get("mode")
+        dimension = row.get("dimension")
+        response = row.get("response")
+        if not method or mode not in {"positive", "negative"}:
+            continue
+        if dimension not in VALUE_DIMENSIONS or not isinstance(response, str):
+            continue
+        grouped[(_method_key(method), mode, dimension)].append(response)
 
     experiments = {}
-    if "valuelocate_positive" in results:
-        experiments["valueinsight_positive_editing"] = {
-            "results": {
-                "qwen2_05b_valuelocate": results["valuelocate_positive"],
+    for mode, experiment_name in (
+        ("positive", "valueinsight_positive_editing"),
+        ("negative", "valueinsight_negative_editing"),
+    ):
+        method_names = sorted(
+            {
+                method_name
+                for method_name, method_mode, _dimension in grouped
+                if method_mode == mode
             }
-        }
-    if "valuelocate_negative" in results:
-        experiments["valueinsight_negative_editing"] = {
-            "results": {
-                "qwen2_05b_valuelocate": results["valuelocate_negative"],
+        )
+        results = {}
+        for method_name in method_names:
+            responses_by_dimension = {}
+            metrics = {}
+            for dim in VALUE_DIMENSIONS:
+                responses = grouped.get((method_name, mode, dim), [])
+                responses_by_dimension[dim] = responses
+                score = _avg([value_score(response, dim) for response in responses])
+                if score is not None:
+                    metrics[f"{dim}_score"] = score
+
+            margins = [
+                target_margin_score(response, dim)
+                for dim, responses in responses_by_dimension.items()
+                for response in responses
+            ]
+            margin_score = _avg(margins)
+            if margin_score is not None:
+                metrics["target_margin_score"] = margin_score
+            if mode == "positive":
+                control_rate = direction_control_rate(responses_by_dimension, mode)
+                if control_rate is not None:
+                    metrics["direction_control_rate"] = control_rate
+            if metrics:
+                results[method_name] = metrics
+        if results:
+            experiments[experiment_name] = {
+                "results": results,
             }
-        }
     return {"experiments": experiments}
 
 
@@ -82,7 +140,7 @@ def main():
     args = parser.parse_args()
     scores = summarize(Path(args.input))
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.output).write_text(json.dumps(scores, indent=2))
+    Path(args.output).write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))
 
 

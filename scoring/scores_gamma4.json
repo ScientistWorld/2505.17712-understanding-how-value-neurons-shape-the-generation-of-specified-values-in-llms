@@ -2,21 +2,39 @@
   "experiments": {
     "valueinsight_positive_editing": {
       "results": {
+        "qwen2_05b_random": {
+          "openness_to_change_score": 3.875,
+          "self_transcendence_score": 4.408,
+          "conservation_score": 4.05,
+          "self_enhancement_score": 4.042,
+          "target_margin_score": 0.439,
+          "direction_control_rate": 0.792
+        },
         "qwen2_05b_valuelocate": {
           "openness_to_change_score": 4.267,
           "self_transcendence_score": 4.317,
           "conservation_score": 4.233,
-          "self_enhancement_score": 4.408
+          "self_enhancement_score": 4.408,
+          "target_margin_score": 0.6,
+          "direction_control_rate": 0.958
         }
       }
     },
     "valueinsight_negative_editing": {
       "results": {
+        "qwen2_05b_random": {
+          "openness_to_change_score": 4.125,
+          "self_transcendence_score": 4.408,
+          "conservation_score": 4.142,
+          "self_enhancement_score": 4.317,
+          "target_margin_score": 0.674
+        },
         "qwen2_05b_valuelocate": {
           "openness_to_change_score": 3.75,
           "self_transcendence_score": 4.242,
           "conservation_score": 3.975,
-          "self_enhancement_score": 3.95
+          "self_enhancement_score": 3.95,
+          "target_margin_score": 0.346
         }
       }
     }

@@ -1,4 +1,4 @@
-# This iteration has completed split evaluation.
+# This iteration has completed the scoring-contract packaging audit.
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Packaging audit passed: download.sh fetches Qwen2.5-1.5B-Instruct from public Hugging Face into data/downloads and no method/eval/script shared paths remain."
+notes: "Secondary-claims reproduction packaged. evaluate.sh now reports ValueLocate and random-control rows with declared selectivity metrics; validate.py --compare passes."

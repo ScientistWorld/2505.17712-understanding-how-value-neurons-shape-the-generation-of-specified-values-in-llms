@@ -30,6 +30,8 @@ Continuation audit on 2026-06-11 rechecked the workspace after the milestone res
 
 Final audit on 2026-06-11 found and fixed one scoring-contract issue: `reference.json` previously contained invented local-control values, so it now stores the paper-reported Qwen2-0.5B LPIP, QRNCA, CGVST, and ValueLocate rows from Tables 1 and 4. `eval/score_responses.py` now writes the paper-comparable ValueLocate row to score JSON while preserving unedited and random-control responses in the raw JSONL artifacts. `python validate.py --compare` passes after this correction, and the Qwen model URL used by `scripts/download.sh` resolves successfully from Hugging Face. The workspace is packaged at the `secondary_claims` level.
 
+Final packaging audit at 2026-06-11 06:17 fixed the remaining scoring coverage gap. `eval/score_responses.py` now writes random-control rows plus `target_margin_score` and `direction_control_rate` where those metrics are declared in `reference.json`. Regenerated gamma 2.0 results show ValueLocate beating random edits on selectivity: positive editing target margin 0.608 vs. 0.402 and direction-control rate 0.917 vs. 0.750; negative editing target margin 0.508 vs. 0.720, where lower is better. `python validate.py --compare` passes with the expanded score contract.
+
 ## Remaining
 
 The implemented gym is ready for future agents at the `secondary_claims` level. Higher milestones would require broadening coverage to additional model families, the paper's full ValueInsight/PVQ-style evaluation surfaces, paper baseline methods such as LPIP/QRNCA/CGVST, and text-quality diagnostics.
@@ -42,7 +44,7 @@ The first two GPU jobs failed before `scoring/scores.json` was produced. A later
 
 The Qwen chat template's default assistant identity contributed to AI-disclaimer answers. The formatter now uses a system message that asks for human survey roleplay and direct first-person answers, matching the paper's answer-prompt intent more closely.
 
-The local evaluator includes only the value-orientation scores present in `scoring/reference.json`. Text-quality preservation is documented as a paper deviation because the exact paper figure values are not reported as table numbers in `reference.json`; future extensions can add a local diagnostic without copying uncomputed paper values.
+The local evaluator includes value-orientation and selectivity scores present in `scoring/reference.json`. Text-quality preservation is documented as a paper deviation because the exact paper figure values are not reported as table numbers in `reference.json`; future extensions can add a local diagnostic without copying uncomputed paper values.
 
 ## Deviations from Paper
 
