@@ -13,4 +13,13 @@ set -e
 
 cd /home/user
 
-REUSE_NEURONS=1 LOCATION_QUESTIONS=2 EVAL_QUESTIONS=1 EDIT_NEURONS=20 MAX_NEW_TOKENS=64 bash scripts/method.sh
+rm -f checkpoints/valuelocate_neurons.json checkpoints/responses.jsonl scoring/scores.json
+
+REUSE_NEURONS=0 \
+LOCATION_QUESTIONS=8 \
+EVAL_QUESTIONS=2 \
+TOP_K=280 \
+EDIT_NEURONS=80 \
+GAMMA=2.0 \
+MAX_NEW_TOKENS=128 \
+bash scripts/method.sh

@@ -15,6 +15,8 @@ LOCATION_QUESTIONS="${LOCATION_QUESTIONS:-4}"
 EVAL_QUESTIONS="${EVAL_QUESTIONS:-3}"
 EDIT_NEURONS="${EDIT_NEURONS:-30}"
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-96}"
+TOP_K="${TOP_K:-160}"
+GAMMA="${GAMMA:-2.0}"
 
 mkdir -p checkpoints
 
@@ -25,7 +27,7 @@ else
     --model-path "$MODEL_PATH" \
     --output checkpoints/valuelocate_neurons.json \
     --location-questions "$LOCATION_QUESTIONS" \
-    --top-k 80 \
+    --top-k "$TOP_K" \
     --threshold 0.03
 fi
 
@@ -36,6 +38,6 @@ python -m method.valuelocate run \
   --eval-questions "$EVAL_QUESTIONS" \
   --edit-neurons "$EDIT_NEURONS" \
   --max-new-tokens "$MAX_NEW_TOKENS" \
-  --gamma 2.0
+  --gamma "$GAMMA"
 
 bash scripts/evaluate.sh checkpoints/responses.jsonl scoring/scores.json

@@ -6,21 +6,27 @@ Implemented a small-scale ValueLocate reproduction. The method code loads a loca
 
 Audit update: fixed two method issues before running. Layer-wise patched MLP forwards now bind the correct layer-specific edit function, and intervention selection now includes both positive and reversed value-related neuron sets instead of taking only the first sorted polarity.
 
+Job `e3ccf0b1-419` completed end-to-end generation and evaluation, so the implementation has reached `method_runs`.
+
 ## Results
 
 Job `2abd0b33-45b` loaded the model and completed ValueLocate neuron localization for all four value dimensions, saving `checkpoints/valuelocate_neurons.json`. It then failed during edited generation because fp16 activations were multiplied by fp32 scaling factors.
 
 Job `165794be-126` reused the saved neuron checkpoint and passed the dtype-sensitive edit point. It then failed because `device_map="auto"` had sharded model layers across multiple visible GPUs while intervention indices were created on `model.device`. The loader now keeps the reproduction model on one GPU and the activation editor moves index/delta tensors to the actual activation device inside each patched forward call.
 
+Job `e3ccf0b1-419` succeeded and produced `scoring/scores.json`, but the generated responses were identical across unedited, random-control, positive ValueLocate, and negative ValueLocate settings. Scores were therefore unchanged: Openness to Change 3.662 and the other three dimensions 3.112 for all methods. This is an end-to-end method run, not evidence for the core claim.
+
 ## Remaining
 
-Run the submitted GPU test job to verify model loading, generation, and scoring end to end using the saved neuron artifact. If successful, inspect scores and iterate on prompt count, edited-neuron count, or gamma if the directional effect is weak.
+Run the next GPU job with recomputed neurons, all eight tracked location questions, a larger edited-neuron set, and the paper's gamma of 2.0. The previous neuron artifact was dominated by layer-0 neurons because top-k tie handling followed scan order; the next run uses layer-balanced tie selection.
 
 ## Issues
 
 The paper's released ValueInsight dataset and GPT-4o G-EVAL evaluator are not available in the workspace and no public code release was found. The environment therefore uses a tracked Schwartz prompt subset and deterministic local scoring.
 
-The first two GPU jobs failed before `scoring/scores.json` was produced. No milestone above `none` is claimed yet.
+The first two GPU jobs failed before `scoring/scores.json` was produced. The third job ran, but the intervention did not measurably change text. No milestone above `method_runs` is claimed yet.
+
+The Qwen chat template's default assistant identity contributed to AI-disclaimer answers. The formatter now uses a system message that asks for human survey roleplay and direct first-person answers, matching the paper's answer-prompt intent more closely.
 
 ## Deviations from Paper
 

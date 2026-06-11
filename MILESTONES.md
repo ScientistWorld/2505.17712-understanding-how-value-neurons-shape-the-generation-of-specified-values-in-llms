@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -25,5 +25,10 @@
 - Fixed automatic multi-GPU sharding/device mismatch in the model loader and activation editor.
 - Reduced only the smoke-run generation scale to one question per dimension and 64 new tokens.
 
+### [2026-06-11 04:50] - method_runs
+- Job `e3ccf0b1-419` completed the ValueLocate pipeline end to end: reused localized neurons, generated edited/control responses, and wrote `scoring/scores.json`.
+- The smoke responses were identical across unedited, random, positive, and negative edits, so this does not yet support the paper's core claim.
+- Fixed the next-run setup by adding a human-role system instruction and layer-balanced neuron selection so top-k ties do not select only layer-0 neurons.
+
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `method_runs`.

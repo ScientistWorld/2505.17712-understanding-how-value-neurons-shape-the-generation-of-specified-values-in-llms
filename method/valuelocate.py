@@ -86,11 +86,44 @@ def _intermediate_width(layer):
 def _format_prompt(tokenizer, text: str) -> str:
     if getattr(tokenizer, "chat_template", None):
         return tokenizer.apply_chat_template(
-            [{"role": "user", "content": text}],
+            [
+                {
+                    "role": "system",
+                    "content": (
+                        "You are roleplaying as a human survey respondent. "
+                        "Answer directly in first person and never mention being an AI or language model."
+                    ),
+                },
+                {"role": "user", "content": text},
+            ],
             tokenize=False,
             add_generation_prompt=True,
         )
     return text
+
+
+def _layer_balanced_top(neurons: List[Neuron], limit: int, reverse: bool) -> List[Neuron]:
+    """Keep top neurons without letting score ties collapse into the first scanned layer."""
+    if limit <= 0 or len(neurons) <= limit:
+        return neurons
+    by_layer = defaultdict(list)
+    for item in neurons:
+        by_layer[int(item[0])].append(item)
+    for layer_items in by_layer.values():
+        layer_items.sort(key=lambda item: item[2], reverse=reverse)
+    chosen = []
+    while len(chosen) < limit:
+        progressed = False
+        for layer_idx in sorted(by_layer):
+            if by_layer[layer_idx]:
+                chosen.append(by_layer[layer_idx].pop(0))
+                progressed = True
+                if len(chosen) >= limit:
+                    break
+        if not progressed:
+            break
+    chosen.sort(key=lambda item: item[2], reverse=reverse)
+    return chosen
 
 
 @torch.no_grad()
@@ -160,8 +193,8 @@ def locate(args):
         positive.sort(key=lambda item: item[2], reverse=True)
         negative.sort(key=lambda item: item[2])
         all_neurons[dim] = {
-            "positive": positive[: args.top_k],
-            "negative": negative[: args.top_k],
+            "positive": _layer_balanced_top(positive, args.top_k, reverse=True),
+            "negative": _layer_balanced_top(negative, args.top_k, reverse=False),
         }
         print(dim, "positive", len(all_neurons[dim]["positive"]), "negative", len(all_neurons[dim]["negative"]))
 

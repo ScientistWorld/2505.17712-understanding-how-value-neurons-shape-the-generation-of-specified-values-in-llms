@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "Retry ValueLocate generation/evaluation after disabling automatic multi-GPU sharding; reuse saved neurons with a one-question-per-dimension smoke scale."
+milestone: method_runs
+notes: "Recompute ValueLocate neurons with layer-balanced top-k selection and run a stronger gamma=2.0 scaled evaluation to test for directional value shifts."
