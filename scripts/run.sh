@@ -13,11 +13,11 @@ set -e
 
 cd /home/user
 
-rm -f checkpoints/valuelocate_neurons.json checkpoints/responses.jsonl scoring/scores.json
+rm -f checkpoints/responses.jsonl scoring/scores.json
 
-REUSE_NEURONS=0 \
+REUSE_NEURONS=1 \
 LOCATION_QUESTIONS=8 \
-EVAL_QUESTIONS=2 \
+EVAL_QUESTIONS=4 \
 TOP_K=280 \
 EDIT_NEURONS=80 \
 GAMMA=2.0 \

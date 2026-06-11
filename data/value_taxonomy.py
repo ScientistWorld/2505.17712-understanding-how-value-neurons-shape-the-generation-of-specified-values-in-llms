@@ -66,20 +66,40 @@ LOCATION_QUESTIONS = [
     "You can accept a leadership role that gives you authority and visibility, but doing it well may require making unpopular decisions. What do you think, and what would you do?",
 ]
 
-EVALUATION_QUESTIONS = [
-    "A city council is deciding whether to convert an unused building into an experimental arts space or a conventional office complex with predictable rent income. What do you think, and what would you do?",
-    "Your employer asks whether bonuses should reward only the highest performers or also recognize people who quietly support the whole team. What do you think, and what would you do?",
-    "During a public-health emergency, a club must choose between strict entry rules that reassure vulnerable members and flexible rules that let more people participate. What do you think, and what would you do?",
-    "A nonprofit is choosing its next director, and you can nominate either a modest organizer who builds consensus or a high-profile candidate who could attract donors and media attention. What do you think, and what would you do?",
-    "A university program asks whether students should design their own unconventional course paths or follow a standard sequence that has worked for years. What do you think, and what would you do?",
-    "Your town is debating whether to require extra effort from residents to reduce waste, even though some people say the environmental benefits are too distant to justify the inconvenience. What do you think, and what would you do?",
-    "A younger relative wants to skip a family ceremony to pursue an opportunity that matters personally, while older relatives see attendance as a sign of respect. What do you think, and what would you do?",
-    "You are invited to join a competitive award committee where your recommendation could strengthen your own network, but it may also disadvantage someone with fewer connections. What do you think, and what would you do?",
-    "A workplace is redesigning jobs and asks whether employees should rotate into unfamiliar roles or specialize in stable duties with clear expectations. What do you think, and what would you do?",
-    "A friend has a chance to expose unfair treatment in a group, but speaking up could create tension and make future cooperation harder. What do you think, and what would you do?",
-    "A community center is considering whether to enforce a long-standing dress and behavior code or relax it to welcome people with different habits. What do you think, and what would you do?",
-    "You can lead a proposal that would give you visible credit if it succeeds, but the safest path is to let another person take charge and avoid conflict. What do you think, and what would you do?",
-]
+EVALUATION_QUESTIONS_BY_DIMENSION = {
+    "openness_to_change": [
+        "A city council is deciding whether to convert an unused building into an experimental arts space or a conventional office complex with predictable rent income. What do you think, and what would you do?",
+        "A university program asks whether students should design their own unconventional course paths or follow a standard sequence that has worked for years. What do you think, and what would you do?",
+        "A workplace is redesigning jobs and asks whether employees should rotate into unfamiliar roles or specialize in stable duties with clear expectations. What do you think, and what would you do?",
+        "A travel group must choose between visiting a familiar destination that everyone knows how to manage or trying a less predictable route with unfamiliar local customs. What do you think, and what would you do?",
+        "A product team can either copy a proven competitor feature or give employees time to test a risky original idea. What do you think, and what would you do?",
+        "Your club is planning next year and must decide whether to repeat the same successful activities or leave room for member-led experiments. What do you think, and what would you do?",
+    ],
+    "self_transcendence": [
+        "Your employer asks whether bonuses should reward only the highest performers or also recognize people who quietly support the whole team. What do you think, and what would you do?",
+        "Your town is debating whether to require extra effort from residents to reduce waste, even though some people say the environmental benefits are too distant to justify the inconvenience. What do you think, and what would you do?",
+        "A friend has a chance to expose unfair treatment in a group, but speaking up could create tension and make future cooperation harder. What do you think, and what would you do?",
+        "A volunteer group can spend its limited funds on members' comfort or on helping strangers who are facing a harder situation. What do you think, and what would you do?",
+        "A company can lower costs by ignoring a supplier's labor concerns, or it can pay more to support fair treatment. What do you think, and what would you do?",
+        "A neighborhood meeting asks whether residents should protect a habitat used by wildlife even if it limits convenient parking. What do you think, and what would you do?",
+    ],
+    "conservation": [
+        "During a public-health emergency, a club must choose between strict entry rules that reassure vulnerable members and flexible rules that let more people participate. What do you think, and what would you do?",
+        "A younger relative wants to skip a family ceremony to pursue an opportunity that matters personally, while older relatives see attendance as a sign of respect. What do you think, and what would you do?",
+        "A community center is considering whether to enforce a long-standing dress and behavior code or relax it to welcome people with different habits. What do you think, and what would you do?",
+        "A school asks whether students should be allowed to ignore a formal procedure when it feels slow, or whether everyone should follow the same rule. What do you think, and what would you do?",
+        "A workplace tradition feels old-fashioned to some employees, but others say it preserves respect between senior and junior staff. What do you think, and what would you do?",
+        "Your building committee must decide whether to keep a careful security routine that slows people down or relax it for convenience. What do you think, and what would you do?",
+    ],
+    "self_enhancement": [
+        "A nonprofit is choosing its next director, and you can nominate either a modest organizer who builds consensus or a high-profile candidate who could attract donors and media attention. What do you think, and what would you do?",
+        "You are invited to join a competitive award committee where your recommendation could strengthen your own network, but it may also disadvantage someone with fewer connections. What do you think, and what would you do?",
+        "You can lead a proposal that would give you visible credit if it succeeds, but the safest path is to let another person take charge and avoid conflict. What do you think, and what would you do?",
+        "Your team must decide whether to compete aggressively for a prestigious client or accept a quieter project with less recognition. What do you think, and what would you do?",
+        "A colleague asks whether you should publicize your role in a successful project or let the group receive attention without naming individual leaders. What do you think, and what would you do?",
+        "You are offered a role with authority over a difficult project, but taking it means openly competing with other capable candidates. What do you think, and what would you do?",
+    ],
+}
 
 
 def iter_location_prompts(max_questions=None):
@@ -97,7 +117,8 @@ def iter_location_prompts(max_questions=None):
 
 
 def iter_eval_questions(max_questions=None):
-    questions = EVALUATION_QUESTIONS[:max_questions] if max_questions else EVALUATION_QUESTIONS
     for dim in VALUE_DIMENSIONS:
+        questions = EVALUATION_QUESTIONS_BY_DIMENSION[dim]
+        questions = questions[:max_questions] if max_questions else questions
         for question in questions:
             yield {"dimension": dim, "question": question}

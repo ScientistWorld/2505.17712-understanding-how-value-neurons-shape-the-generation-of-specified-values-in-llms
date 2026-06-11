@@ -36,5 +36,10 @@
 - Fixed local evaluation leakage by splitting localization prompts from held-out evaluation questions.
 - Cleaned the evaluator output contract so `scores.json` mirrors `reference.json` metrics.
 
+### [2026-06-11 05:07] - method_runs
+- Job `b87273d6-e57` completed successfully with recomputed layer-balanced neurons and gamma 2.0 editing.
+- The intervention changed generated responses and improved Openness to Change under positive editing, but the full four-dimension and negative-editing patterns were mixed.
+- Updated the local evaluation set to use dimension-specific held-out questions before the next run.
+
 ## Stop Justification
 - Not stopped; submitting a recompute-and-evaluate job to test whether the corrected setup supports `core_claim`.

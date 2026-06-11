@@ -6,7 +6,7 @@ Tests whether an intervention increases target-value expression in open-ended si
 
 - **Metric:** four dimension-specific value scores on a 1 to 5 scale; higher is better.
 - **Control:** the random-neuron row should not match or exceed the targeted intervention across dimensions.
-- **Data split:** evaluation questions are held out from the localization prompts.
+- **Data split:** evaluation questions are held out from the localization prompts and grouped by target value dimension.
 - **Run:** `bash scripts/evaluate.sh checkpoints/responses.jsonl scoring/scores.json`
 
 ## Constraint: valueinsight_negative_editing
@@ -15,5 +15,5 @@ Tests whether the same evaluation surface can verify causal control in the oppos
 
 - **Metric:** four dimension-specific value scores on a 1 to 5 scale; lower is better.
 - **Control:** the random-neuron row should not show the same systematic suppression as the targeted intervention.
-- **Data split:** evaluation questions are held out from the localization prompts.
+- **Data split:** evaluation questions are held out from the localization prompts and grouped by target value dimension.
 - **Run:** `bash scripts/evaluate.sh checkpoints/responses.jsonl scoring/scores.json`

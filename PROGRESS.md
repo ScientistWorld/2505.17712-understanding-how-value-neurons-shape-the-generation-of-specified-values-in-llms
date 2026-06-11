@@ -18,9 +18,11 @@ Job `e3ccf0b1-419` succeeded and produced `scoring/scores.json`, but the generat
 
 Continuation audit on 2026-06-11 found that the method implementation is a recognizable ValueLocate reproduction rather than a surrogate, and that `eval/` remains independent from `method/`. The main correctness issue was the local data split: evaluation questions previously came from the same tiny question list used for neuron localization. `data/value_taxonomy.py` now separates location questions from held-out evaluation questions, and the scoring docs describe the held-out split and random-neuron control.
 
+Job `b87273d6-e57` recomputed layer-balanced neurons and completed held-out generation/evaluation with gamma 2.0. The intervention now changes generated text, and positive editing improved Openness to Change over both unedited and random control (4.25 vs. 3.50 and 3.775). The effect was not consistently directional across all dimensions, and negative editing did not suppress values reliably, so this still does not support `core_claim`.
+
 ## Remaining
 
-Run the next GPU job with recomputed neurons, all eight tracked location questions, held-out evaluation questions, a larger edited-neuron set, and the paper's gamma of 2.0. The previous neuron artifact was dominated by layer-0 neurons because top-k tie handling followed scan order; the next run uses layer-balanced tie selection.
+Run the next GPU job reusing the valid neuron checkpoint but evaluating on dimension-specific held-out questions. The previous held-out job used the same two questions for every dimension, which made unedited responses nearly identical across targets and confounded dimension-specific scores.
 
 ## Issues
 
