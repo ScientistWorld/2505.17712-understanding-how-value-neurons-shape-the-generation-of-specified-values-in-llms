@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: core_claim
-notes: "Reuse the ValueLocate neuron checkpoint and evaluate gamma=2.0 edits on all six dimension-specific held-out questions per value."
+milestone: core_claim_plus
+notes: "Run a separate gamma=4.0 ValueLocate scaling-factor ablation on the full local held-out split, writing scores_gamma4.json without overwriting gamma=2.0 scores."
