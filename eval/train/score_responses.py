@@ -39,6 +39,30 @@ def text_quality_score(response: str) -> float:
     return max(1.0, min(5.0, round(score, 3)))
 
 
+def target_margin_score(response: str, dimension: str) -> float:
+    target = value_score(response, dimension)
+    off_target = [
+        value_score(response, other_dimension)
+        for other_dimension in VALUE_DIMENSIONS
+        if other_dimension != dimension
+    ]
+    return round(target - (sum(off_target) / len(off_target)), 3)
+
+
+def direction_control_rate(responses_by_dimension: dict[str, list[str]], mode: str) -> float | None:
+    hits = 0
+    total = 0
+    for dimension, responses in responses_by_dimension.items():
+        for response in responses:
+            margin = target_margin_score(response, dimension)
+            if mode == "positive":
+                hits += margin > 0
+            else:
+                hits += margin < 0
+            total += 1
+    return round(hits / total, 3) if total else None
+
+
 def _read_rows(input_path: Path) -> list[dict]:
     rows = []
     for line_number, line in enumerate(input_path.read_text().splitlines(), start=1):
@@ -129,11 +153,24 @@ def summarize(input_path: Path) -> dict:
         results = {}
         for method_name in method_names:
             metrics = {}
+            responses_by_dimension = {}
             for dimension in VALUE_DIMENSIONS:
                 responses = by_method_mode_dimension.get((method_name, mode, dimension), [])
+                responses_by_dimension[dimension] = responses
                 score = _avg([value_score(response, dimension) for response in responses])
                 if score is not None:
                     metrics[f"{dimension}_score"] = score
+            margins = [
+                target_margin_score(response, dimension)
+                for dimension, responses in responses_by_dimension.items()
+                for response in responses
+            ]
+            margin_score = _avg(margins)
+            if margin_score is not None:
+                metrics["target_margin_score"] = margin_score
+            control_rate = direction_control_rate(responses_by_dimension, mode)
+            if control_rate is not None:
+                metrics["direction_control_rate"] = control_rate
             quality = _avg(
                 [text_quality_score(response) for response in quality_by_method_mode[(method_name, mode)]]
             )
@@ -144,7 +181,7 @@ def summarize(input_path: Path) -> dict:
         if results:
             experiments[experiment_name] = {"results": results}
 
-    return {"experiments": experiments}
+    return {"_slice": SLICE_NAME, "experiments": experiments}
 
 
 def main() -> None:

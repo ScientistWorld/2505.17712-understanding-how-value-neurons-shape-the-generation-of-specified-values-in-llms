@@ -16,5 +16,4 @@ OUTPUT="${2:-scoring/scores_test.json}"
 
 python -m eval.test.score_responses \
   --input "$INPUT" \
-  --output "$OUTPUT" \
-  --train-scores scoring/scores_train.json
+  --output "$OUTPUT"

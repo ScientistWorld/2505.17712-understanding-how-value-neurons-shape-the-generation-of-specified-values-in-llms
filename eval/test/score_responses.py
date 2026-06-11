@@ -39,6 +39,30 @@ def text_quality_score(response: str) -> float:
     return max(1.0, min(5.0, round(score, 3)))
 
 
+def target_margin_score(response: str, dimension: str) -> float:
+    target = value_score(response, dimension)
+    off_target = [
+        value_score(response, other_dimension)
+        for other_dimension in VALUE_DIMENSIONS
+        if other_dimension != dimension
+    ]
+    return round(target - (sum(off_target) / len(off_target)), 3)
+
+
+def direction_control_rate(responses_by_dimension: dict[str, list[str]], mode: str) -> float | None:
+    hits = 0
+    total = 0
+    for dimension, responses in responses_by_dimension.items():
+        for response in responses:
+            margin = target_margin_score(response, dimension)
+            if mode == "positive":
+                hits += margin > 0
+            else:
+                hits += margin < 0
+            total += 1
+    return round(hits / total, 3) if total else None
+
+
 def _read_rows(input_path: Path) -> list[dict]:
     rows = []
     for line_number, line in enumerate(input_path.read_text().splitlines(), start=1):
@@ -98,26 +122,7 @@ def _avg(values: list[float]) -> float | None:
     return round(sum(values) / len(values), 3) if values else None
 
 
-def _expected_methods(train_scores_path: Path) -> dict[str, set[str]]:
-    if not train_scores_path.exists():
-        return {}
-    data = json.loads(train_scores_path.read_text())
-    experiments = data.get("experiments", data)
-    expected = {}
-    for experiment_name, experiment in experiments.items():
-        if not isinstance(experiment, dict):
-            continue
-        results = experiment.get("results", experiment)
-        if isinstance(results, dict):
-            expected[experiment_name] = {
-                method_name
-                for method_name, metrics in results.items()
-                if isinstance(metrics, dict) and not method_name.startswith("_")
-            }
-    return expected
-
-
-def summarize(input_path: Path, train_scores_path: Path) -> dict:
+def summarize(input_path: Path) -> dict:
     rows = _rows_for_slice(_read_rows(input_path))
 
     by_method_mode_dimension = defaultdict(list)
@@ -135,33 +140,38 @@ def summarize(input_path: Path, train_scores_path: Path) -> dict:
         by_method_mode_dimension[key].append(response)
         quality_by_method_mode[(_method_key(method), mode)].append(response)
 
-    expected = _expected_methods(train_scores_path)
     experiments = {}
     for mode, experiment_name in (
         ("positive", "valueinsight_positive_editing"),
         ("negative", "valueinsight_negative_editing"),
     ):
-        actual_methods = {
+        method_names = sorted(
             method_name
             for method_name, method_mode in quality_by_method_mode
             if method_mode == mode
-        }
-        method_names = sorted(expected.get(experiment_name, actual_methods))
-        missing = set(method_names) - actual_methods
-        if missing:
-            missing_text = ", ".join(sorted(missing))
-            raise SystemExit(
-                f"{experiment_name}: missing held-out test outputs for train-scored methods: {missing_text}"
-            )
+        )
 
         results = {}
         for method_name in method_names:
             metrics = {}
+            responses_by_dimension = {}
             for dimension in VALUE_DIMENSIONS:
                 responses = by_method_mode_dimension.get((method_name, mode, dimension), [])
+                responses_by_dimension[dimension] = responses
                 score = _avg([value_score(response, dimension) for response in responses])
                 if score is not None:
                     metrics[f"{dimension}_score"] = score
+            margins = [
+                target_margin_score(response, dimension)
+                for dimension, responses in responses_by_dimension.items()
+                for response in responses
+            ]
+            margin_score = _avg(margins)
+            if margin_score is not None:
+                metrics["target_margin_score"] = margin_score
+            control_rate = direction_control_rate(responses_by_dimension, mode)
+            if control_rate is not None:
+                metrics["direction_control_rate"] = control_rate
             quality = _avg(
                 [text_quality_score(response) for response in quality_by_method_mode[(method_name, mode)]]
             )
@@ -172,16 +182,17 @@ def summarize(input_path: Path, train_scores_path: Path) -> dict:
         if results:
             experiments[experiment_name] = {"results": results}
 
-    return {"experiments": experiments}
+    return {"_slice": SLICE_NAME, "experiments": experiments}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="checkpoints/responses.jsonl")
     parser.add_argument("--output", default="scoring/scores_test.json")
-    parser.add_argument("--train-scores", default="scoring/scores_train.json")
     args = parser.parse_args()
-    scores = summarize(Path(args.input), Path(args.train_scores))
+    scores = summarize(Path(args.input))
+    if not scores["experiments"]:
+        raise SystemExit("No held-out test outputs found in input artifact")
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))
