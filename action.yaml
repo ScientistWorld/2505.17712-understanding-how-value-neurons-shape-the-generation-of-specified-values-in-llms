@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Reproduced ValueLocate through secondary claims: activation-contrast neuron localization, positive and negative activation editing, held-out evaluation, random-neuron control, and gamma scaling ablation are packaged and validated."
+notes: "Continuation audit restored secondary_claims: method implements ValueLocate's activation-contrast localization and activation editing, standalone evaluation regenerated committed scores, and validate.py --compare passed."
