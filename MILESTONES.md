@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -45,6 +45,11 @@
 - Job `91ad67d1-716` completed the paper's ValueLocate intervention on dimension-specific held-out questions.
 - Positive ValueLocate editing exceeded both unedited and random controls on three of four dimensions: Openness to Change, Conservation, and Self-Enhancement.
 - Negative editing remains weak and is not claimed as reproduced; submitting a larger held-out gamma 2.0 evaluation to test stability.
+
+### [2026-06-11 05:25] - core_claim_plus
+- Job `59339332-5d3` completed the full local held-out split with six dimension-specific questions per value.
+- Positive ValueLocate editing again exceeded both unedited and random controls on three of four dimensions at the paper's gamma 2.0 setting.
+- Negative editing remains unreproduced; submitting a separate gamma 4.0 ablation to test the paper's scaling-factor effect without overwriting the gamma 2.0 scores.
 
 ## Stop Justification
 - Not stopped; submitting a recompute-and-evaluate job to test whether the corrected setup supports `core_claim`.

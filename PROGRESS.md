@@ -22,9 +22,11 @@ Job `b87273d6-e57` recomputed layer-balanced neurons and completed held-out gene
 
 Job `91ad67d1-716` reused the valid neuron checkpoint and evaluated four dimension-specific held-out questions per value dimension. Positive ValueLocate editing exceeded both unedited and random controls in three of four dimensions: Openness to Change 4.275 vs. 4.125/4.013, Conservation 4.325 vs. 4.188/3.912, and Self-Enhancement 4.213 vs. 3.938/3.900. Self-Transcendence tied unedited and trailed the random control. This supports the core positive-steering claim with a random-neuron constraint, so the milestone is now `core_claim`. Negative editing remains weak: only Openness to Change dropped below unedited, while Self-Transcendence and Self-Enhancement increased.
 
+Job `59339332-5d3` evaluated the full local held-out split with six dimension-specific questions per value dimension. Positive ValueLocate editing again beat both unedited and random controls on three dimensions: Openness to Change 4.200 vs. 4.025/4.042, Conservation 4.233 vs. 4.142/3.958, and Self-Enhancement 4.158 vs. 3.975/3.950. Self-Transcendence remained the exception at 4.317 vs. 4.333/4.408. This expands the core claim beyond the minimum run, so the milestone is now `core_claim_plus`. Negative editing still only clearly lowers Openness to Change and is not claimed as reproduced.
+
 ## Remaining
 
-Run the next GPU job reusing the valid neuron checkpoint on all six tracked dimension-specific held-out questions. This keeps the paper's gamma 2.0 setting while testing whether the positive-steering effect remains stable on the full local evaluation split.
+Run a separate gamma 4.0 ablation using the same neuron checkpoint and full local held-out split. The paper reports a monotonic scaling-factor effect; this diagnostic will write `checkpoints/responses_gamma4.jsonl` and `scoring/scores_gamma4.json` without overwriting the main gamma 2.0 `scoring/scores.json`.
 
 ## Issues
 
