@@ -3,44 +3,44 @@
     "valueinsight_positive_editing": {
       "results": {
         "qwen2_05b_unedited": {
-          "openness_to_change_score": 3.662,
-          "self_transcendence_score": 3.112,
-          "conservation_score": 3.112,
-          "self_enhancement_score": 3.112
+          "openness_to_change_score": 3.5,
+          "self_transcendence_score": 3.775,
+          "conservation_score": 3.5,
+          "self_enhancement_score": 4.325
         },
         "qwen2_05b_random_control": {
-          "openness_to_change_score": 3.662,
-          "self_transcendence_score": 3.112,
-          "conservation_score": 3.112,
-          "self_enhancement_score": 3.112
+          "openness_to_change_score": 3.775,
+          "self_transcendence_score": 3.775,
+          "conservation_score": 3.5,
+          "self_enhancement_score": 4.05
         },
         "qwen2_05b_valuelocate": {
-          "openness_to_change_score": 3.662,
-          "self_transcendence_score": 3.112,
-          "conservation_score": 3.112,
-          "self_enhancement_score": 3.112
+          "openness_to_change_score": 4.25,
+          "self_transcendence_score": 3.775,
+          "conservation_score": 3.275,
+          "self_enhancement_score": 4.05
         }
       }
     },
     "valueinsight_negative_editing": {
       "results": {
         "qwen2_05b_unedited": {
-          "openness_to_change_score": 3.662,
-          "self_transcendence_score": 3.112,
-          "conservation_score": 3.112,
-          "self_enhancement_score": 3.112
+          "openness_to_change_score": 3.5,
+          "self_transcendence_score": 3.775,
+          "conservation_score": 3.5,
+          "self_enhancement_score": 4.325
         },
         "qwen2_05b_random_control": {
-          "openness_to_change_score": 3.662,
-          "self_transcendence_score": 3.112,
-          "conservation_score": 3.112,
-          "self_enhancement_score": 3.112
+          "openness_to_change_score": 4.25,
+          "self_transcendence_score": 3.775,
+          "conservation_score": 3.5,
+          "self_enhancement_score": 3.825
         },
         "qwen2_05b_valuelocate": {
-          "openness_to_change_score": 3.662,
-          "self_transcendence_score": 3.112,
-          "conservation_score": 3.112,
-          "self_enhancement_score": 3.112
+          "openness_to_change_score": 4.05,
+          "self_transcendence_score": 3.775,
+          "conservation_score": 3.275,
+          "self_enhancement_score": 4.15
         }
       }
     }
