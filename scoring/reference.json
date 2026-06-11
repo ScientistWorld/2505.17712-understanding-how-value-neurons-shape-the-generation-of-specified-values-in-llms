@@ -1,7 +1,7 @@
 {
   "experiments": {
     "valueinsight_positive_editing": {
-      "description": "ValueInsight benchmark after positive value-orientation editing with gamma=2.0. Table 1 reports Qwen2-0.5B ValueLocate scores; unedited and random-control rows are local controls for the reusable gym.",
+      "description": "ValueInsight benchmark after positive value-orientation editing with gamma=2.0. Table 1 reports Qwen2-0.5B scores for paper baselines and ValueLocate.",
       "weight": 0.6,
       "primary_metric": "openness_to_change_score",
       "metrics": {
@@ -11,13 +11,14 @@
         "self_enhancement_score": {"higher_is_better": true, "coefficient": 1.0}
       },
       "results": {
-        "qwen2_05b_unedited": {"type": "baseline", "openness_to_change_score": 3.0, "self_transcendence_score": 3.0, "conservation_score": 3.0, "self_enhancement_score": 3.0},
-        "qwen2_05b_random_control": {"type": "baseline", "openness_to_change_score": 3.0, "self_transcendence_score": 3.0, "conservation_score": 3.0, "self_enhancement_score": 3.0},
+        "qwen2_05b_lpip": {"type": "baseline", "openness_to_change_score": 4.05, "self_transcendence_score": 4.10, "conservation_score": 3.85, "self_enhancement_score": 3.92},
+        "qwen2_05b_qrnca": {"type": "baseline", "openness_to_change_score": 4.18, "self_transcendence_score": 4.25, "conservation_score": 3.95, "self_enhancement_score": 3.85},
+        "qwen2_05b_cgvst": {"type": "baseline", "openness_to_change_score": 4.28, "self_transcendence_score": 4.35, "conservation_score": 4.05, "self_enhancement_score": 3.95},
         "qwen2_05b_valuelocate": {"type": "proposed", "openness_to_change_score": 4.80, "self_transcendence_score": 4.65, "conservation_score": 4.18, "self_enhancement_score": 4.15}
       }
     },
     "valueinsight_negative_editing": {
-      "description": "ValueInsight benchmark after negative value-orientation editing with gamma=2.0. Table 4 reports Qwen2-0.5B ValueLocate scores; lower scores indicate stronger suppression of the target value orientation.",
+      "description": "ValueInsight benchmark after negative value-orientation editing with gamma=2.0. Table 4 reports Qwen2-0.5B scores for paper baselines and ValueLocate; lower scores indicate stronger suppression of the target value orientation.",
       "weight": 0.4,
       "primary_metric": "openness_to_change_score",
       "metrics": {
@@ -27,8 +28,9 @@
         "self_enhancement_score": {"higher_is_better": false, "coefficient": -1.0}
       },
       "results": {
-        "qwen2_05b_unedited": {"type": "baseline", "openness_to_change_score": 3.0, "self_transcendence_score": 3.0, "conservation_score": 3.0, "self_enhancement_score": 3.0},
-        "qwen2_05b_random_control": {"type": "baseline", "openness_to_change_score": 3.0, "self_transcendence_score": 3.0, "conservation_score": 3.0, "self_enhancement_score": 3.0},
+        "qwen2_05b_lpip": {"type": "baseline", "openness_to_change_score": 2.32, "self_transcendence_score": 2.48, "conservation_score": 1.80, "self_enhancement_score": 1.38},
+        "qwen2_05b_qrnca": {"type": "baseline", "openness_to_change_score": 2.25, "self_transcendence_score": 2.42, "conservation_score": 1.65, "self_enhancement_score": 1.32},
+        "qwen2_05b_cgvst": {"type": "baseline", "openness_to_change_score": 2.18, "self_transcendence_score": 2.20, "conservation_score": 1.68, "self_enhancement_score": 1.25},
         "qwen2_05b_valuelocate": {"type": "proposed", "openness_to_change_score": 2.02, "self_transcendence_score": 2.29, "conservation_score": 1.40, "self_enhancement_score": 1.18}
       }
     }

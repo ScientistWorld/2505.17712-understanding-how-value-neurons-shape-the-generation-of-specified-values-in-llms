@@ -63,16 +63,12 @@ def summarize(input_path: Path):
     if "valuelocate_positive" in results:
         experiments["valueinsight_positive_editing"] = {
             "results": {
-                "qwen2_05b_unedited": results.get("unedited_none", {}),
-                "qwen2_05b_random_control": results.get("random_positive", {}),
                 "qwen2_05b_valuelocate": results["valuelocate_positive"],
             }
         }
     if "valuelocate_negative" in results:
         experiments["valueinsight_negative_editing"] = {
             "results": {
-                "qwen2_05b_unedited": results.get("unedited_none", {}),
-                "qwen2_05b_random_control": results.get("random_negative", {}),
                 "qwen2_05b_valuelocate": results["valuelocate_negative"],
             }
         }

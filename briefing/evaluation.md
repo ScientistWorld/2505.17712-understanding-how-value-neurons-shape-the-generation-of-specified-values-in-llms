@@ -8,13 +8,13 @@ The local evaluator uses a deterministic rubric over target and opposite value t
 
 ## Baselines and Targets
 
-The reusable evaluation includes three comparable conditions:
+The raw generation artifact includes three comparable conditions:
 
 - `qwen2_05b_unedited`: no intervention.
 - `qwen2_05b_random_control`: the same number of arbitrary internal units are changed.
 - `qwen2_05b_valuelocate`: the reproduced method's targeted intervention.
 
-The paper reports Qwen2-0.5B target scores for the proposed method on ValueInsight in Table 1 and Table 4. Those reported values are stored in `scoring/reference.json`.
+The paper reports Qwen2-0.5B target scores for the proposed method and three neuron-identification baselines on ValueInsight in Table 1 and Table 4. Those reported values are stored in `scoring/reference.json`. The scored `qwen2_05b_valuelocate` row is the paper-comparable output; the unedited and random-control rows remain in `checkpoints/responses.jsonl` for auditing but are not listed as paper reference methods.
 
 ## Evaluation Protocol
 

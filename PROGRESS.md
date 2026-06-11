@@ -28,15 +28,17 @@ Job `c3ef3ecf-d77` evaluated a gamma 4.0 scaling-factor ablation on the same neu
 
 Continuation audit on 2026-06-11 rechecked the workspace after the milestone reset to `core_claim_plus`. The method remains a real ValueLocate reproduction: it computes positive-versus-reversed FFN activation-probability deltas, thresholds selected neurons, and edits MLP activations during generation. `scripts/evaluate.sh` was run standalone on both `checkpoints/responses.jsonl` and `checkpoints/responses_gamma4.jsonl`; the regenerated files matched `scoring/scores.json` and `scoring/scores_gamma4.json`, and `python validate.py --compare` passed. No code issue was found that would invalidate `secondary_claims`.
 
+Final audit on 2026-06-11 found and fixed one scoring-contract issue: `reference.json` previously contained invented local-control values, so it now stores the paper-reported Qwen2-0.5B LPIP, QRNCA, CGVST, and ValueLocate rows from Tables 1 and 4. `eval/score_responses.py` now writes the paper-comparable ValueLocate row to score JSON while preserving unedited and random-control responses in the raw JSONL artifacts. `python validate.py --compare` passes after this correction, and the Qwen model URL used by `scripts/download.sh` resolves successfully from Hugging Face. The workspace is packaged at the `secondary_claims` level.
+
 ## Remaining
 
-The implemented gym is ready for future agents at the `secondary_claims` level. Higher milestones would require broadening coverage to additional model families, the paper's full ValueInsight/PVQ-style evaluation surfaces, and text-quality diagnostics.
+The implemented gym is ready for future agents at the `secondary_claims` level. Higher milestones would require broadening coverage to additional model families, the paper's full ValueInsight/PVQ-style evaluation surfaces, paper baseline methods such as LPIP/QRNCA/CGVST, and text-quality diagnostics.
 
 ## Issues
 
 The paper's released ValueInsight dataset and GPT-4o G-EVAL evaluator are not available in the workspace and no public code release was found. The environment therefore uses a tracked Schwartz prompt subset and deterministic local scoring.
 
-The first two GPU jobs failed before `scoring/scores.json` was produced. The third job ran, but the intervention did not measurably change text. No milestone above `method_runs` is claimed yet.
+The first two GPU jobs failed before `scoring/scores.json` was produced. A later job ran but did not measurably change text; subsequent fixes and reruns produced directional positive-editing effects and the current `secondary_claims` milestone.
 
 The Qwen chat template's default assistant identity contributed to AI-disclaimer answers. The formatter now uses a system message that asks for human survey roleplay and direct first-person answers, matching the paper's answer-prompt intent more closely.
 
