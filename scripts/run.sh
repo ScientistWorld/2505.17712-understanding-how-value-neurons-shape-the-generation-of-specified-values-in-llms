@@ -17,7 +17,7 @@ rm -f checkpoints/responses.jsonl scoring/scores.json
 
 REUSE_NEURONS=1 \
 LOCATION_QUESTIONS=8 \
-EVAL_QUESTIONS=4 \
+EVAL_QUESTIONS=6 \
 TOP_K=280 \
 EDIT_NEURONS=80 \
 GAMMA=2.0 \

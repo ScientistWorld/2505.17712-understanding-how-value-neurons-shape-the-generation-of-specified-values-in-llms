@@ -20,9 +20,11 @@ Continuation audit on 2026-06-11 found that the method implementation is a recog
 
 Job `b87273d6-e57` recomputed layer-balanced neurons and completed held-out generation/evaluation with gamma 2.0. The intervention now changes generated text, and positive editing improved Openness to Change over both unedited and random control (4.25 vs. 3.50 and 3.775). The effect was not consistently directional across all dimensions, and negative editing did not suppress values reliably, so this still does not support `core_claim`.
 
+Job `91ad67d1-716` reused the valid neuron checkpoint and evaluated four dimension-specific held-out questions per value dimension. Positive ValueLocate editing exceeded both unedited and random controls in three of four dimensions: Openness to Change 4.275 vs. 4.125/4.013, Conservation 4.325 vs. 4.188/3.912, and Self-Enhancement 4.213 vs. 3.938/3.900. Self-Transcendence tied unedited and trailed the random control. This supports the core positive-steering claim with a random-neuron constraint, so the milestone is now `core_claim`. Negative editing remains weak: only Openness to Change dropped below unedited, while Self-Transcendence and Self-Enhancement increased.
+
 ## Remaining
 
-Run the next GPU job reusing the valid neuron checkpoint but evaluating on dimension-specific held-out questions. The previous held-out job used the same two questions for every dimension, which made unedited responses nearly identical across targets and confounded dimension-specific scores.
+Run the next GPU job reusing the valid neuron checkpoint on all six tracked dimension-specific held-out questions. This keeps the paper's gamma 2.0 setting while testing whether the positive-steering effect remains stable on the full local evaluation split.
 
 ## Issues
 

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -40,6 +40,11 @@
 - Job `b87273d6-e57` completed successfully with recomputed layer-balanced neurons and gamma 2.0 editing.
 - The intervention changed generated responses and improved Openness to Change under positive editing, but the full four-dimension and negative-editing patterns were mixed.
 - Updated the local evaluation set to use dimension-specific held-out questions before the next run.
+
+### [2026-06-11 05:15] - core_claim
+- Job `91ad67d1-716` completed the paper's ValueLocate intervention on dimension-specific held-out questions.
+- Positive ValueLocate editing exceeded both unedited and random controls on three of four dimensions: Openness to Change, Conservation, and Self-Enhancement.
+- Negative editing remains weak and is not claimed as reproduced; submitting a larger held-out gamma 2.0 evaluation to test stability.
 
 ## Stop Justification
 - Not stopped; submitting a recompute-and-evaluate job to test whether the corrected setup supports `core_claim`.
