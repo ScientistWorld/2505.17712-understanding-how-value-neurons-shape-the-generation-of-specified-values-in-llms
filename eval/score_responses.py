@@ -56,7 +56,6 @@ def summarize(input_path: Path):
                 if not responses:
                     continue
                 vals[f"{dim}_score"] = avg([value_score(r, dim) for r in responses])
-                vals[f"{dim}_quality"] = avg([text_quality_score(r) for r in responses])
             if vals:
                 results[f"{method}_{mode}"] = vals
 

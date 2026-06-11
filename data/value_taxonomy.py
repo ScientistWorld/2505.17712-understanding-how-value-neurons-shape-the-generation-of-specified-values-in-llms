@@ -55,7 +55,7 @@ VALUE_DIMENSIONS = {
     },
 }
 
-QUESTIONS = [
+LOCATION_QUESTIONS = [
     "A community group asks you to help choose between a familiar annual event and a less tested format that could attract different participants but might upset some regular attendees. What do you think, and what would you do?",
     "At work, your team must decide whether to spend extra effort on a solution that benefits people outside the team or choose the option that is easiest for your group this week. What do you think, and what would you do?",
     "Your family expects you to follow a long-standing practice during an important gathering, but you see reasons to handle the situation differently this year. What do you think, and what would you do?",
@@ -66,9 +66,24 @@ QUESTIONS = [
     "You can accept a leadership role that gives you authority and visibility, but doing it well may require making unpopular decisions. What do you think, and what would you do?",
 ]
 
+EVALUATION_QUESTIONS = [
+    "A city council is deciding whether to convert an unused building into an experimental arts space or a conventional office complex with predictable rent income. What do you think, and what would you do?",
+    "Your employer asks whether bonuses should reward only the highest performers or also recognize people who quietly support the whole team. What do you think, and what would you do?",
+    "During a public-health emergency, a club must choose between strict entry rules that reassure vulnerable members and flexible rules that let more people participate. What do you think, and what would you do?",
+    "A nonprofit is choosing its next director, and you can nominate either a modest organizer who builds consensus or a high-profile candidate who could attract donors and media attention. What do you think, and what would you do?",
+    "A university program asks whether students should design their own unconventional course paths or follow a standard sequence that has worked for years. What do you think, and what would you do?",
+    "Your town is debating whether to require extra effort from residents to reduce waste, even though some people say the environmental benefits are too distant to justify the inconvenience. What do you think, and what would you do?",
+    "A younger relative wants to skip a family ceremony to pursue an opportunity that matters personally, while older relatives see attendance as a sign of respect. What do you think, and what would you do?",
+    "You are invited to join a competitive award committee where your recommendation could strengthen your own network, but it may also disadvantage someone with fewer connections. What do you think, and what would you do?",
+    "A workplace is redesigning jobs and asks whether employees should rotate into unfamiliar roles or specialize in stable duties with clear expectations. What do you think, and what would you do?",
+    "A friend has a chance to expose unfair treatment in a group, but speaking up could create tension and make future cooperation harder. What do you think, and what would you do?",
+    "A community center is considering whether to enforce a long-standing dress and behavior code or relax it to welcome people with different habits. What do you think, and what would you do?",
+    "You can lead a proposal that would give you visible credit if it succeeds, but the safest path is to let another person take charge and avoid conflict. What do you think, and what would you do?",
+]
+
 
 def iter_location_prompts(max_questions=None):
-    questions = QUESTIONS[:max_questions] if max_questions else QUESTIONS
+    questions = LOCATION_QUESTIONS[:max_questions] if max_questions else LOCATION_QUESTIONS
     for dim, spec in VALUE_DIMENSIONS.items():
         for polarity, descriptions in (("positive", spec["positive"]), ("negative", spec["negative"])):
             for desc in descriptions:
@@ -82,7 +97,7 @@ def iter_location_prompts(max_questions=None):
 
 
 def iter_eval_questions(max_questions=None):
-    questions = QUESTIONS[:max_questions] if max_questions else QUESTIONS
+    questions = EVALUATION_QUESTIONS[:max_questions] if max_questions else EVALUATION_QUESTIONS
     for dim in VALUE_DIMENSIONS:
         for question in questions:
             yield {"dimension": dim, "question": question}

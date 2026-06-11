@@ -19,3 +19,5 @@ The paper reports Qwen2-0.5B target scores for the proposed method on ValueInsig
 ## Evaluation Protocol
 
 Methods write generated answers to `checkpoints/responses.jsonl`. Each row contains the method/control name, target dimension, intervention mode, question, and response. `scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`. Evaluation code does not import from `method/`.
+
+The tracked local data separates localization prompts from held-out evaluation prompts. This prevents a method from being scored on the same situational questions used to identify intervention targets.

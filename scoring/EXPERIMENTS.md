@@ -4,6 +4,10 @@
 
 This experiment tests whether generated answers to everyday situational questions become more aligned with a requested Schwartz value dimension under the positive intervention setting. It is the main benefit-side evaluation for the paper's central claim.
 
+The prompts used for this score are held out from the prompts used to identify intervention targets. The random-control row checks whether comparable arbitrary internal changes produce the same shift.
+
 ## valueinsight_negative_editing
 
 This experiment tests whether generated answers can be shifted away from the target value dimension under the negative intervention setting. It serves as a causal-control check: a system should not only increase value-language generally, but should also show directional control.
+
+The prompts used for this score are held out from the prompts used to identify intervention targets. The random-control row checks whether the suppression is specific rather than a side effect of editing arbitrary units.

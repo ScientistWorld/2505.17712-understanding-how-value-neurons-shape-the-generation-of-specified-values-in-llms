@@ -30,5 +30,11 @@
 - The smoke responses were identical across unedited, random, positive, and negative edits, so this does not yet support the paper's core claim.
 - Fixed the next-run setup by adding a human-role system instruction and layer-balanced neuron selection so top-k ties do not select only layer-0 neurons.
 
+### [2026-06-11 04:59] - method_runs
+- Audited the existing workspace after continuation reset and restored `method_runs` as the honest highest milestone.
+- Confirmed the implementation is the paper's activation-contrast localization and FFN activation-editing algorithm, not a surrogate.
+- Fixed local evaluation leakage by splitting localization prompts from held-out evaluation questions.
+- Cleaned the evaluator output contract so `scores.json` mirrors `reference.json` metrics.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Not stopped; submitting a recompute-and-evaluate job to test whether the corrected setup supports `core_claim`.

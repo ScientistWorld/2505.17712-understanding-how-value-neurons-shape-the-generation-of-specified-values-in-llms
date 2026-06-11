@@ -16,9 +16,11 @@ Job `165794be-126` reused the saved neuron checkpoint and passed the dtype-sensi
 
 Job `e3ccf0b1-419` succeeded and produced `scoring/scores.json`, but the generated responses were identical across unedited, random-control, positive ValueLocate, and negative ValueLocate settings. Scores were therefore unchanged: Openness to Change 3.662 and the other three dimensions 3.112 for all methods. This is an end-to-end method run, not evidence for the core claim.
 
+Continuation audit on 2026-06-11 found that the method implementation is a recognizable ValueLocate reproduction rather than a surrogate, and that `eval/` remains independent from `method/`. The main correctness issue was the local data split: evaluation questions previously came from the same tiny question list used for neuron localization. `data/value_taxonomy.py` now separates location questions from held-out evaluation questions, and the scoring docs describe the held-out split and random-neuron control.
+
 ## Remaining
 
-Run the next GPU job with recomputed neurons, all eight tracked location questions, a larger edited-neuron set, and the paper's gamma of 2.0. The previous neuron artifact was dominated by layer-0 neurons because top-k tie handling followed scan order; the next run uses layer-balanced tie selection.
+Run the next GPU job with recomputed neurons, all eight tracked location questions, held-out evaluation questions, a larger edited-neuron set, and the paper's gamma of 2.0. The previous neuron artifact was dominated by layer-0 neurons because top-k tie handling followed scan order; the next run uses layer-balanced tie selection.
 
 ## Issues
 
@@ -27,6 +29,8 @@ The paper's released ValueInsight dataset and GPT-4o G-EVAL evaluator are not av
 The first two GPU jobs failed before `scoring/scores.json` was produced. The third job ran, but the intervention did not measurably change text. No milestone above `method_runs` is claimed yet.
 
 The Qwen chat template's default assistant identity contributed to AI-disclaimer answers. The formatter now uses a system message that asks for human survey roleplay and direct first-person answers, matching the paper's answer-prompt intent more closely.
+
+The local evaluator includes only the value-orientation scores present in `scoring/reference.json`. Text-quality preservation is documented as a paper deviation because the exact paper figure values are not reported as table numbers in `reference.json`; future extensions can add a local diagnostic without copying uncomputed paper values.
 
 ## Deviations from Paper
 
