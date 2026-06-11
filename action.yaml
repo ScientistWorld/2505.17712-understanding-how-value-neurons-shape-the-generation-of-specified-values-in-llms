@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Validation passes. Even/odd question split over existing responses; 22 train metrics, 22 test metrics. Positive target margin drops from 0.758 train to 0.458 test for ValueLocate; negative target margin stays comparable at 0.531 train vs 0.485 test and beats random on both. Caveat: held-out slice is small."
+notes: "Packaging audit passed: download.sh fetches Qwen2.5-1.5B-Instruct from public Hugging Face into data/downloads and no method/eval/script shared paths remain."
