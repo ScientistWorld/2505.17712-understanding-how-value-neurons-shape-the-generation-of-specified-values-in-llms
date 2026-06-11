@@ -24,9 +24,11 @@ Job `91ad67d1-716` reused the valid neuron checkpoint and evaluated four dimensi
 
 Job `59339332-5d3` evaluated the full local held-out split with six dimension-specific questions per value dimension. Positive ValueLocate editing again beat both unedited and random controls on three dimensions: Openness to Change 4.200 vs. 4.025/4.042, Conservation 4.233 vs. 4.142/3.958, and Self-Enhancement 4.158 vs. 3.975/3.950. Self-Transcendence remained the exception at 4.317 vs. 4.333/4.408. This expands the core claim beyond the minimum run, so the milestone is now `core_claim_plus`. Negative editing still only clearly lowers Openness to Change and is not claimed as reproduced.
 
+Job `c3ef3ecf-d77` evaluated a gamma 4.0 scaling-factor ablation on the same neuron checkpoint and held-out split, writing `scoring/scores_gamma4.json`. Positive ValueLocate editing exceeded unedited scores on all four dimensions: Openness to Change 4.267 vs. 4.025, Self-Transcendence 4.317 vs. 4.242, Conservation 4.233 vs. 4.142, and Self-Enhancement 4.408 vs. 3.975. It exceeded random controls on three of four dimensions, with Self-Transcendence still trailing random. Negative ValueLocate editing lowered scores below unedited on three of four dimensions and below random controls on all four: Openness to Change 3.750 vs. 4.025/4.125, Self-Transcendence 4.242 vs. 4.242/4.408, Conservation 3.975 vs. 4.142/4.142, and Self-Enhancement 3.950 vs. 3.975/4.317. This supports the paper's secondary claim that scaling the intervention strengthens directional control at local scale, so the milestone is now `secondary_claims`.
+
 ## Remaining
 
-Run a separate gamma 4.0 ablation using the same neuron checkpoint and full local held-out split. The paper reports a monotonic scaling-factor effect; this diagnostic will write `checkpoints/responses_gamma4.jsonl` and `scoring/scores_gamma4.json` without overwriting the main gamma 2.0 `scoring/scores.json`.
+The implemented gym is ready for future agents at the `secondary_claims` level. Higher milestones would require broadening coverage to additional model families, the paper's full ValueInsight/PVQ-style evaluation surfaces, and text-quality diagnostics.
 
 ## Issues
 
@@ -43,3 +45,4 @@ The local evaluator includes only the value-orientation scores present in `scori
 - The paper used Qwen2-0.5B, Llama-3.1-8B, Llama-3.2-1B, and Gemma-2-9B. This gym uses `Qwen2.5-1.5B-Instruct` because it is already cached locally and can be run within budget. The model is still a Qwen-family transformer and the internal FFN activation-contrast algorithm is unchanged.
 - The paper used a GPT-4o generated ValueInsight dataset and GPT-4o G-EVAL. This gym uses a tracked local Schwartz prompt subset and a deterministic 1-to-5 lexical value scorer to avoid paid APIs and make compute-node evaluation reproducible.
 - The reproduction starts with fewer location and evaluation questions than the paper's full 15,000-item dataset and 100-question-per-dimension evaluation. This scales resources and runtime while keeping the localization and editing procedure intact.
+- The gamma 4.0 scaling-factor ablation is recorded in `scoring/scores_gamma4.json` rather than the primary `scoring/scores.json` so the standard evaluation target remains the paper's gamma 2.0 setting.

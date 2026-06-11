@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -51,5 +51,10 @@
 - Positive ValueLocate editing again exceeded both unedited and random controls on three of four dimensions at the paper's gamma 2.0 setting.
 - Negative editing remains unreproduced; submitting a separate gamma 4.0 ablation to test the paper's scaling-factor effect without overwriting the gamma 2.0 scores.
 
+### [2026-06-11 05:39] - secondary_claims
+- Job `c3ef3ecf-d77` completed the gamma 4.0 scaling-factor ablation on the same held-out split.
+- Stronger positive editing exceeded unedited responses on all four value dimensions and exceeded random controls on three of four dimensions.
+- Stronger negative editing lowered target-value scores below unedited on three of four dimensions and below random controls on all four, supporting the paper's directional-control and scaling-factor secondary claim at local scale.
+
 ## Stop Justification
-- Not stopped; submitting a recompute-and-evaluate job to test whether the corrected setup supports `core_claim`.
+- Stopping at `secondary_claims`. The core positive steering result is reproduced on the full local held-out split, and the gamma 4.0 ablation adds directional-control evidence. Remaining unreproduced paper coverage includes the full ValueInsight dataset, GPT-4o G-EVAL judging, additional model families, PVQ comparisons, and text-quality figure diagnostics, which require unavailable paid/proprietary resources or more extensive model-scale runs.
