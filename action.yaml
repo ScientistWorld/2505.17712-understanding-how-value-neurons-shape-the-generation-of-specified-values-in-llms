@@ -1,9 +1,9 @@
-# This iteration submits a compute job to run split evaluation.
-# Once you set action to 'submit', STOP immediately.
+# This iteration has completed split evaluation.
+# Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Re-run split evaluation after dropping floor-prone negative direction_control_rate from active metrics."
+notes: "Even/odd question split over existing responses; 22 train metrics, 22 test metrics. Positive target margin drops from 0.758 train to 0.458 test for ValueLocate; negative target margin stays comparable at 0.531 train vs 0.485 test and beats random on both. Caveat: held-out slice is small."
