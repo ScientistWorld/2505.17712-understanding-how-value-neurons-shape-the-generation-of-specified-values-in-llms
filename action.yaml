@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification passed at secondary_claims; method-agnostic docs and reference metrics cleaned, validate.py --compare passes."
+notes: "Final verification passed at secondary_claims; negative-control primary metric fixed and validate.py --compare passes."

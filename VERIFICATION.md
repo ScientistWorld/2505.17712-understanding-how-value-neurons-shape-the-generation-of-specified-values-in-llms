@@ -8,12 +8,13 @@ The workspace started at milestone `secondary_claims`, with a working small-scal
 
 - Minor: `briefing/evaluation.md`, a method-agnostic file, named the reproduced method in the baseline/target description.
 - Minor: `scoring/reference.json` contained one local `target_margin_score` reference value for the proposed method even though that metric is a gym selectivity metric, not a paper-reported table value.
+- Minor: the negative-editing experiment used the paper's absolute G-EVAL score as the primary metric even though the reusable gym evaluates negative control with a deterministic local selectivity scorer; this made train/test validation compare incompatible evaluator scales.
 - Cosmetic: generated `__pycache__` directories were present under workspace code/data directories.
 
 ## Fixes Applied
 
 - Reworded `briefing/evaluation.md` so it describes the response artifact format, candidate methods, and controls generically.
-- Removed the non-paper `target_margin_score` reference value and added notes marking local selectivity metrics as gym-only additions; kept paper-reported G-EVAL table values unchanged.
+- Kept paper-reported G-EVAL table values unchanged, marked local selectivity metrics as gym-only additions, and made `target_margin_score` the primary metric for the negative-control experiment so the gym rewards directional suppression rather than matching the paid evaluator's absolute scale.
 - Reworded `scoring/TARGETS.md` and `scoring/EXPERIMENTS.md` to use generic candidate-method/control language.
 - Removed generated `__pycache__` directories from the workspace.
 - Verified the Hugging Face model page used by `scripts/download.sh` returns HTTP 200.
