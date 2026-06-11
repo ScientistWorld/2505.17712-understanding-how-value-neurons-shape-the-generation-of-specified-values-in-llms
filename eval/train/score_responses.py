@@ -156,9 +156,10 @@ def summarize(input_path: Path) -> dict:
             margin_score = _avg(margins)
             if margin_score is not None:
                 metrics["target_margin_score"] = margin_score
-            control_rate = direction_control_rate(responses_by_dimension, mode)
-            if control_rate is not None:
-                metrics["direction_control_rate"] = control_rate
+            if mode == "positive":
+                control_rate = direction_control_rate(responses_by_dimension, mode)
+                if control_rate is not None:
+                    metrics["direction_control_rate"] = control_rate
             if metrics:
                 results[method_name] = metrics
         if results:

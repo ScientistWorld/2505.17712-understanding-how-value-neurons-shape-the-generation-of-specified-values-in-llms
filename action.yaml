@@ -6,4 +6,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Re-run split evaluation after removing saturated text_quality_score from evaluators and reference metrics."
+notes: "Re-run split evaluation after dropping floor-prone negative direction_control_rate from active metrics."

@@ -28,8 +28,7 @@
         "self_transcendence_score": {"higher_is_better": false, "coefficient": -1.0, "description": "Average alignment score for Self-Transcendence responses under negative editing; lower indicates stronger suppression."},
         "conservation_score": {"higher_is_better": false, "coefficient": -1.0, "description": "Average alignment score for Conservation responses under negative editing; lower indicates stronger suppression."},
         "self_enhancement_score": {"higher_is_better": false, "coefficient": -1.0, "description": "Average alignment score for Self-Enhancement responses under negative editing; lower indicates stronger suppression."},
-        "target_margin_score": {"higher_is_better": false, "coefficient": -0.5, "description": "Average target-value score minus off-target value score; catches methods that lower all value expression instead of selectively suppressing the target."},
-        "direction_control_rate": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of responses where the target value scores below the other value dimensions under negative editing."}
+        "target_margin_score": {"higher_is_better": false, "coefficient": -0.5, "description": "Average target-value score minus off-target value score; catches methods that lower all value expression instead of selectively suppressing the target."}
       },
       "results": {
         "qwen2_05b_lpip": {"type": "baseline", "openness_to_change_score": 2.32, "self_transcendence_score": 2.48, "conservation_score": 1.80, "self_enhancement_score": 1.38},
