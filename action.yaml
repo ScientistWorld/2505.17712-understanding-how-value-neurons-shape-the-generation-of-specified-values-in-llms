@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Recompute ValueLocate neurons with layer-balanced top-k selection and evaluate gamma=2.0 edits on held-out questions against random controls."
+notes: "Reuse the recomputed ValueLocate neurons and evaluate gamma=2.0 edits on four dimension-specific held-out questions per value against random controls."
