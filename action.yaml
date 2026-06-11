@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Deterministic per-dimension question-rank 50/50 split; 2 experiments x 5 metrics per slice; scripts written, scores produced later."
+notes: ""
