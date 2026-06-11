@@ -9,8 +9,7 @@
           "conservation_score": 4.05,
           "self_enhancement_score": 3.717,
           "target_margin_score": 0.335,
-          "direction_control_rate": 0.667,
-          "text_quality_score": 5.0
+          "direction_control_rate": 0.667
         },
         "qwen2_05b_valuelocate": {
           "openness_to_change_score": 3.75,
@@ -18,8 +17,7 @@
           "conservation_score": 4.233,
           "self_enhancement_score": 3.9,
           "target_margin_score": 0.458,
-          "direction_control_rate": 0.833,
-          "text_quality_score": 5.0
+          "direction_control_rate": 0.833
         }
       }
     },
@@ -31,8 +29,7 @@
           "conservation_score": 4.233,
           "self_enhancement_score": 4.267,
           "target_margin_score": 0.697,
-          "direction_control_rate": 0.25,
-          "text_quality_score": 5.0
+          "direction_control_rate": 0.25
         },
         "qwen2_05b_valuelocate": {
           "openness_to_change_score": 3.717,
@@ -40,8 +37,7 @@
           "conservation_score": 4.233,
           "self_enhancement_score": 4.033,
           "target_margin_score": 0.485,
-          "direction_control_rate": 0.25,
-          "text_quality_score": 5.0
+          "direction_control_rate": 0.25
         }
       }
     }
