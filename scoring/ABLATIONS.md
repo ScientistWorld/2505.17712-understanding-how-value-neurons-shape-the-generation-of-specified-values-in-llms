@@ -13,7 +13,8 @@ positive editing improves all four value dimensions relative to the gamma 2.0
 ValueLocate run, and negative editing lowers all four value dimensions relative
 to the gamma 2.0 negative-editing run.
 
-The raw artifact `checkpoints/responses_gamma4.jsonl` also contains unedited and
-random-neuron control responses for audit checks, but those local controls are
-not listed in `scores_gamma4.json` because they do not have paper-reported
-reference rows.
+The raw artifact `checkpoints/responses_gamma4.jsonl` also contains unedited
+responses for audit checks. `scores_gamma4.json` reports the random-neuron
+control alongside ValueLocate so the scaling-factor ablation can still be
+checked against arbitrary internal edits, even though the random-control row has
+no paper-reported numeric reference.

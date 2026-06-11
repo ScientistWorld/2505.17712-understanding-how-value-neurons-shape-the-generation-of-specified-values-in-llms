@@ -1,5 +1,5 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
+# Reproduction job script submitted via the end-of-turn YAML block.
 #
 # This runs inside the compute container with:
 #   - Your workspace mounted at /home/user
@@ -13,5 +13,4 @@ set -e
 
 cd /home/user
 
-bash scripts/evaluate_train.sh /home/user/checkpoints/responses.jsonl /home/user/scoring/scores_train.json
-bash scripts/evaluate_test.sh /home/user/checkpoints/responses.jsonl /home/user/scoring/scores_test.json
+bash scripts/reproduce.sh

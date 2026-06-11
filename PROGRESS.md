@@ -32,6 +32,8 @@ Final audit on 2026-06-11 found and fixed one scoring-contract issue: `reference
 
 Final packaging audit at 2026-06-11 06:17 fixed the remaining scoring coverage gap. `eval/score_responses.py` now writes random-control rows plus `target_margin_score` and `direction_control_rate` where those metrics are declared in `reference.json`. Regenerated gamma 2.0 results show ValueLocate beating random edits on selectivity: positive editing target margin 0.608 vs. 0.402 and direction-control rate 0.917 vs. 0.750; negative editing target margin 0.508 vs. 0.720, where lower is better. `python validate.py --compare` passes with the expanded score contract.
 
+Packaging hygiene audit at 2026-06-11 06:30 removed non-paper local-control values from `scoring/reference.json`; the reference file now contains only paper-reported Qwen2-0.5B table scores plus empty random-control placeholders required for validator method-key coverage, while local random-control and selectivity numbers remain in `scoring/scores.json`. `scripts/run.sh` now launches the full reproduction script rather than stale auxiliary train/test evaluators.
+
 ## Remaining
 
 The implemented gym is ready for future agents at the `secondary_claims` level. Higher milestones would require broadening coverage to additional model families, the paper's full ValueInsight/PVQ-style evaluation surfaces, paper baseline methods such as LPIP/QRNCA/CGVST, and text-quality diagnostics.

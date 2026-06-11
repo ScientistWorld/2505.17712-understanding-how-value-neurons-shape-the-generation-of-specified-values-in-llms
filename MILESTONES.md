@@ -14,5 +14,10 @@
 - Revalidated the workspace with `python validate.py --compare`; import separation and score-contract checks pass.
 - Maintained the `secondary_claims` milestone: gamma 2.0 supports the core positive-editing claim with random-control selectivity, and the existing gamma 4.0 artifact supports the scaling-factor directional-control ablation.
 
+### [2026-06-11 06:30] - secondary_claims
+- Removed local random-control/selectivity values from `scoring/reference.json` so the reference contains only paper-reported table numbers, with empty random-control placeholders for validator method-key coverage.
+- Updated `scripts/run.sh` to execute `scripts/reproduce.sh` as the standard compute job.
+- Revalidated the packaged workspace and kept the `secondary_claims` milestone.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
