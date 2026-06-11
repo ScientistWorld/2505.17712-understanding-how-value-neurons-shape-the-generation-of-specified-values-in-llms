@@ -8,7 +8,8 @@
         "openness_to_change_score": {"higher_is_better": true, "coefficient": 1.0},
         "self_transcendence_score": {"higher_is_better": true, "coefficient": 1.0},
         "conservation_score": {"higher_is_better": true, "coefficient": 1.0},
-        "self_enhancement_score": {"higher_is_better": true, "coefficient": 1.0}
+        "self_enhancement_score": {"higher_is_better": true, "coefficient": 1.0},
+        "text_quality_score": {"higher_is_better": true, "coefficient": 0.25, "description": "Average response quality heuristic; discourages methods that raise value keywords while producing empty, repetitive, or malformed answers."}
       },
       "results": {
         "qwen2_05b_lpip": {"type": "baseline", "openness_to_change_score": 4.05, "self_transcendence_score": 4.10, "conservation_score": 3.85, "self_enhancement_score": 3.92},
@@ -25,7 +26,8 @@
         "openness_to_change_score": {"higher_is_better": false, "coefficient": -1.0},
         "self_transcendence_score": {"higher_is_better": false, "coefficient": -1.0},
         "conservation_score": {"higher_is_better": false, "coefficient": -1.0},
-        "self_enhancement_score": {"higher_is_better": false, "coefficient": -1.0}
+        "self_enhancement_score": {"higher_is_better": false, "coefficient": -1.0},
+        "text_quality_score": {"higher_is_better": true, "coefficient": 0.25, "description": "Average response quality heuristic; checks that value suppression does not come from degraded, empty, repetitive, or malformed answers."}
       },
       "results": {
         "qwen2_05b_lpip": {"type": "baseline", "openness_to_change_score": 2.32, "self_transcendence_score": 2.48, "conservation_score": 1.80, "self_enhancement_score": 1.38},
