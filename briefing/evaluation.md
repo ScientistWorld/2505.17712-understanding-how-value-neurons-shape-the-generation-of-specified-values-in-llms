@@ -16,4 +16,4 @@ The paper reports Qwen-family target scores for one proposed system and several 
 
 Methods write generated answers to `checkpoints/responses.jsonl`. Each row contains the method/control name, target dimension, intervention mode, question, and response. `scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`. Evaluation code does not import from `method/`.
 
-The tracked local data separates localization prompts from held-out evaluation prompts. Evaluation prompts are also grouped by target value dimension, matching the paper's protocol of selecting questions related to each higher-order value. This prevents a method from being scored on the same situational questions used to identify intervention targets.
+The tracked local data separates development prompts from held-out evaluation prompts. Evaluation prompts are grouped by target value dimension, matching the paper's protocol of selecting questions related to each higher-order value. This prevents a method from being scored on the same situational questions used during method development.

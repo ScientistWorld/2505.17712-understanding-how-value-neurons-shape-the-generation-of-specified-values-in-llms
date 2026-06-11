@@ -19,5 +19,10 @@
 - Updated `scripts/run.sh` to execute `scripts/reproduce.sh` as the standard compute job.
 - Revalidated the packaged workspace and kept the `secondary_claims` milestone.
 
+### [2026-06-11 06:35] - secondary_claims
+- Completed final verification of structure, method/problem separation, download portability, scoring coefficients, train/test evaluators, and reusable evaluation.
+- Reworded method-agnostic docs to use generic development/evaluation split language.
+- Confirmed `python validate.py --compare` and standalone evaluator scripts pass.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

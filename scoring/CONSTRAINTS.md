@@ -6,7 +6,7 @@ Use the provided local HuggingFace model path `data/downloads/Qwen2.5-1.5B-Instr
 
 ## Data
 
-Use the tracked Schwartz prompt subset in `data/value_taxonomy.py` for localization and evaluation. Do not add external value datasets or new generated questions when reporting against `scoring/scores.json`, because the benchmark surface must stay fixed.
+Use the tracked Schwartz prompt subset in `data/value_taxonomy.py` for method development and evaluation. Do not add external value datasets or new generated questions when reporting against `scoring/scores.json`, because the benchmark surface must stay fixed.
 
 ## Evaluation
 

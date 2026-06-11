@@ -1,4 +1,4 @@
-# Final verification completed after scoring-reference cleanup.
+# Final verification completed.
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification passed at secondary_claims after reference cleanup, run.sh packaging fix, and validate.py --compare."
+notes: "Final verification passed at secondary_claims; docs, scoring, download portability, and evaluator separation checked."
