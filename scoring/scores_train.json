@@ -28,16 +28,14 @@
           "self_transcendence_score": 4.267,
           "conservation_score": 4.05,
           "self_enhancement_score": 4.55,
-          "target_margin_score": 0.742,
-          "direction_control_rate": 0.0
+          "target_margin_score": 0.742
         },
         "qwen2_05b_valuelocate": {
           "openness_to_change_score": 4.15,
           "self_transcendence_score": 4.083,
           "conservation_score": 4.05,
           "self_enhancement_score": 4.367,
-          "target_margin_score": 0.531,
-          "direction_control_rate": 0.0
+          "target_margin_score": 0.531
         }
       }
     }
