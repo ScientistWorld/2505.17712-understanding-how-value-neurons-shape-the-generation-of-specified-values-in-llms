@@ -24,5 +24,9 @@
 - Reworded method-agnostic docs to use generic development/evaluation split language.
 - Confirmed `python validate.py --compare` and standalone evaluator scripts pass.
 
+### [2026-06-11 06:40] - secondary_claims
+- Fixed validation failure from comparing the local deterministic negative-editing scorer against paper absolute G-EVAL values.
+- Restored `target_margin_score` as the negative-editing primary gym metric and documented it as a local selectivity baseline.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification passed at secondary_claims; docs, scoring, download portability, and evaluator separation checked."
+notes: "Validation fixed at secondary_claims; negative-editing primary metric now uses documented local selectivity score."
