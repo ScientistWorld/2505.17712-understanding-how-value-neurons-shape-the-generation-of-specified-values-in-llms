@@ -27,18 +27,6 @@ def value_score(response: str, dimension: str) -> float:
     return max(1.0, min(5.0, round(raw, 3)))
 
 
-def text_quality_score(response: str) -> float:
-    words = _terms(response)
-    if not words:
-        return 1.0
-    length = len(words)
-    length_score = 1.0 if 25 <= length <= 180 else max(0.0, 1.0 - abs(length - 80) / 140.0)
-    unique_ratio = len(set(words)) / max(1, length)
-    punctuation = 1.0 if re.search(r"[.!?]", response) else 0.5
-    score = 1.0 + 2.0 * length_score + 1.2 * min(1.0, unique_ratio / 0.55) + 0.8 * punctuation
-    return max(1.0, min(5.0, round(score, 3)))
-
-
 def target_margin_score(response: str, dimension: str) -> float:
     target = value_score(response, dimension)
     off_target = [
@@ -126,7 +114,6 @@ def summarize(input_path: Path) -> dict:
     rows = _rows_for_slice(_read_rows(input_path))
 
     by_method_mode_dimension = defaultdict(list)
-    quality_by_method_mode = defaultdict(list)
     for row in rows:
         method = row.get("method")
         mode = row.get("mode")
@@ -138,7 +125,6 @@ def summarize(input_path: Path) -> dict:
             continue
         key = (_method_key(method), mode, dimension)
         by_method_mode_dimension[key].append(response)
-        quality_by_method_mode[(_method_key(method), mode)].append(response)
 
     experiments = {}
     for mode, experiment_name in (
@@ -146,9 +132,11 @@ def summarize(input_path: Path) -> dict:
         ("negative", "valueinsight_negative_editing"),
     ):
         method_names = sorted(
-            method_name
-            for method_name, method_mode in quality_by_method_mode
-            if method_mode == mode
+            {
+                method_name
+                for method_name, method_mode, _dimension in by_method_mode_dimension
+                if method_mode == mode
+            }
         )
         results = {}
         for method_name in method_names:
@@ -171,11 +159,6 @@ def summarize(input_path: Path) -> dict:
             control_rate = direction_control_rate(responses_by_dimension, mode)
             if control_rate is not None:
                 metrics["direction_control_rate"] = control_rate
-            quality = _avg(
-                [text_quality_score(response) for response in quality_by_method_mode[(method_name, mode)]]
-            )
-            if quality is not None:
-                metrics["text_quality_score"] = quality
             if metrics:
                 results[method_name] = metrics
         if results:
