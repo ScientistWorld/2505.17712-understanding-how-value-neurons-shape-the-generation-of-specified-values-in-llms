@@ -8,13 +8,9 @@ The local evaluator uses a deterministic rubric over target and opposite value t
 
 ## Baselines and Targets
 
-The raw generation artifact includes three comparable conditions:
+The raw generation artifact may include multiple comparable conditions: an unmodified model, a random intervention control, and one or more candidate methods. Method names are taken from the `method` field in the response artifact, normalized by the evaluator, and reported under each experiment in `scoring/scores.json`.
 
-- `qwen2_05b_unedited`: no intervention.
-- `qwen2_05b_random_control`: the same number of arbitrary internal units are changed.
-- `qwen2_05b_valuelocate`: the reproduced method's targeted intervention.
-
-The paper reports Qwen2-0.5B target scores for the proposed method and three neuron-identification baselines on ValueInsight in Table 1 and Table 4. Those reported values are stored in `scoring/reference.json`. The scored `qwen2_05b_valuelocate` row is the paper-comparable output; the unedited and random-control rows remain in `checkpoints/responses.jsonl` for auditing but are not listed as paper reference methods.
+The paper reports Qwen-family target scores for one proposed system and several comparison systems on the same positive- and negative-direction evaluation protocol. Those values are stored in `scoring/reference.json` for context. A future method is scored by producing the same response artifact format and running `scripts/evaluate.sh`; it does not need to use the reproduced method code.
 
 ## Evaluation Protocol
 

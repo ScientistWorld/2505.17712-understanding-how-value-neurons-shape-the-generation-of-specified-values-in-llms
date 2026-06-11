@@ -1,4 +1,4 @@
-# This iteration has completed the scoring-contract packaging audit.
+# Final verification completed.
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Secondary-claims reproduction packaged. evaluate.sh now reports ValueLocate and random-control rows with declared selectivity metrics; validate.py --compare passes."
+notes: "Final verification passed at secondary_claims; method-agnostic docs and reference metrics cleaned, validate.py --compare passes."
