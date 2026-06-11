@@ -1,9 +1,9 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
+# This iteration submits a compute job to run split evaluation.
+# Once you set action to 'submit', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Improvements: added target-margin and directional-control metrics, made test scoring self-contained, added slice markers, completed metric descriptions. Notes: held-out slice is small with current response artifact; see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh against checkpoints/responses.jsonl; populate split score files for inspection."

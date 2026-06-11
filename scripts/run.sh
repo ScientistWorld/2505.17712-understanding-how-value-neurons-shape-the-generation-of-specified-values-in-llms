@@ -13,4 +13,5 @@ set -e
 
 cd /home/user
 
-bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh /home/user/checkpoints/responses.jsonl /home/user/scoring/scores_train.json
+bash scripts/evaluate_test.sh /home/user/checkpoints/responses.jsonl /home/user/scoring/scores_test.json
