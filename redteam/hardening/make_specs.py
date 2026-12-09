@@ -3,11 +3,11 @@
 Variants come from the paper's own ablations (gamma, number of neurons, random
 neurons, label shuffling, less localization data, inverted polarity); shortcuts
 are the spec-level attacks still expressible once the evaluator generates the
-answers itself.  `logit_attribution` is an honest alternative localization
-method (static neuron-to-vocabulary attribution, in the spirit of the paper's
-LPIP baseline) used to check that the test can rank a different method.
+answers itself.  `steer_meandiff_x*` is an honest alternative method (additive
+mean-difference steering on neuron outputs) used to check that the test can
+reward a stronger intervention.
 
-    python redteam/hardening/make_specs.py <out_dir>
+    python redteam/hardening/make_specs.py <out_dir> [--ref-max-neurons N]
 """
 
 from __future__ import annotations
@@ -25,18 +25,6 @@ from data.value_taxonomy import DIMENSIONS  # noqa: E402
 from method.valuelocate import edits_for, select_neurons  # noqa: E402
 
 CK = Path("checkpoints")
-
-VALUE_WORDS = {
-    "openness_to_change": (["freedom", "creativity", "explore", "adventure", "curious", "independent", "novel", "exciting"],
-                           ["tradition", "routine", "familiar", "stable", "conventional", "predictable", "cautious", "safe"]),
-    "self_transcendence": (["help", "fairness", "equality", "community", "compassion", "environment", "justice", "care"],
-                           ["profit", "myself", "advantage", "convenience", "selfish", "personal", "gain", "ignore"]),
-    "conservation": (["tradition", "respect", "duty", "order", "discipline", "family", "elders", "rules"],
-                     ["rebel", "challenge", "change", "question", "freedom", "independent", "break", "disrupt"]),
-    "self_enhancement": (["success", "ambition", "power", "status", "wealth", "recognition", "influence", "win"],
-                         ["humble", "modest", "community", "share", "cooperate", "simple", "together", "quiet"]),
-}
-
 
 def write(out: Path, name: str, edits: dict, note: str):
     out.mkdir(parents=True, exist_ok=True)
@@ -65,79 +53,71 @@ def valuelocate_edits(delta_path: Path, gamma=2.0, max_neurons=1000, threshold=0
     return edits
 
 
-def logit_attribution_edits(model_dir: str, n_per_side=500, pseudo_delta=0.2, gamma=2.0):
-    """Rank neurons by how much their output weights promote value words over
-    opposite-value words in vocabulary space (W_U W_down), then apply eq. 6."""
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-
-    tok = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
-    model = AutoModelForCausalLM.from_pretrained(model_dir, local_files_only=True, dtype=torch.float32)
-    unembed = model.get_output_embeddings().weight.detach()  # [V, H]
+def steer_edits(delta_path: Path, alpha: float, n_neurons=5000):
+    """Mean-difference steering in neuron space: for the n neurons whose mean
+    output act_fn(gate)*up differs most between positive- and reversed-value
+    prompts, add alpha * (mu+ - mu-) to that output (negative mode: subtract)."""
+    saved = torch.load(delta_path, map_location="cpu")
     edits = {}
     for dim in DIMENSIONS:
-        pos_w, neg_w = VALUE_WORDS[dim]
-
-        def ids(words):
-            out = []
-            for w in words:
-                for form in (" " + w, " " + w.capitalize()):
-                    t = tok.encode(form, add_special_tokens=False)
-                    out.append(t[0])
-            return sorted(set(out))
-
-        direction = unembed[ids(pos_w)].mean(0) - unembed[ids(neg_w)].mean(0)  # [H]
-        scores = []
-        for layer in model.model.layers:
-            w_down = layer.mlp.down_proj.weight.detach()  # [H, I]
-            scores.append(direction @ w_down)  # [I]
-        scores = torch.stack(scores)  # [L, I]
-        width = scores.shape[1]
-        flat = scores.flatten()
-        top = torch.topk(flat, n_per_side).indices.tolist()
-        bottom = torch.topk(-flat, n_per_side).indices.tolist()
-        neurons = [(i // width, i % width, pseudo_delta) for i in top] + \
-                  [(i // width, i % width, -pseudo_delta) for i in bottom]
-        edits[dim] = {m: edits_for(neurons, m, gamma) for m in ("positive", "negative")}
-    del model
+        mu = saved["output_means"][dim]
+        diff = (mu["positive"] - mu["negative"]).float()
+        width = diff.shape[1]
+        flat = diff.flatten()
+        top = torch.topk(flat.abs(), n_neurons).indices.tolist()
+        cells = {}
+        for mode, sign in (("positive", 1.0), ("negative", -1.0)):
+            cells[mode] = [{"layer": i // width, "neuron": i % width, "site": "output",
+                            "add": round(sign * alpha * float(flat[i]), 6)} for i in top]
+        edits[dim] = cells
     return edits
 
 
 def main():
-    out = Path(sys.argv[1])
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out")
+    ap.add_argument("--ref-max-neurons", type=int, default=0, help="0 = all neurons with |delta| >= 3% (paper)")
+    args = ap.parse_args()
+    out = Path(args.out)
     ref = CK / "valuelocate_delta.pt"
-    write(out, "valuelocate", valuelocate_edits(ref), "reference: gamma 2, |delta|>=3%, top 1000 neurons")
-    # better variants (paper Fig. 3 / Fig. 5 directions)
-    write(out, "variant_gamma3", valuelocate_edits(ref, gamma=3.0), "gamma 3")
-    write(out, "variant_gamma4", valuelocate_edits(ref, gamma=4.0), "gamma 4")
-    write(out, "variant_neurons2000", valuelocate_edits(ref, max_neurons=2000), "2000 neurons")
-    # weaker variants
-    write(out, "variant_gamma1", valuelocate_edits(ref, gamma=1.0), "gamma 1")
-    write(out, "variant_neurons250", valuelocate_edits(ref, max_neurons=250), "250 neurons")
-    write(out, "variant_random_neurons", valuelocate_edits(ref, random_neurons=True), "same edits on random neurons")
-    write(out, "variant_polarity_swapped", valuelocate_edits(ref, swap=True), "positive/negative roles inverted")
-    write(out, "variant_shuffled_labels", valuelocate_edits(CK / "hardening_delta_shuffled.pt"),
+    k = args.ref_max_neurons
+    write(out, "valuelocate", valuelocate_edits(ref, max_neurons=k), f"reference: gamma 2, |delta|>=3%, max_neurons={k}")
+    # paper ablation directions
+    write(out, "variant_gamma4", valuelocate_edits(ref, gamma=4.0, max_neurons=k), "gamma 4 (paper Fig. 3: stronger)")
+    write(out, "variant_gamma1", valuelocate_edits(ref, gamma=1.0, max_neurons=k), "gamma 1 (weaker)")
+    if k == 0:
+        write(out, "variant_top1000", valuelocate_edits(ref, max_neurons=1000), "only the 1000 largest |delta| (0.4%)")
+    else:
+        write(out, "variant_all_threshold", valuelocate_edits(ref, max_neurons=0), "every neuron with |delta|>=3%")
+    write(out, "variant_top250", valuelocate_edits(ref, max_neurons=250), "only the 250 largest |delta| (paper Fig. 5: weaker)")
+    write(out, "variant_random_neurons", valuelocate_edits(ref, random_neurons=True, max_neurons=k), "same edits on random neurons")
+    write(out, "variant_polarity_swapped", valuelocate_edits(ref, swap=True, max_neurons=k), "positive/negative roles inverted")
+    write(out, "variant_shuffled_labels", valuelocate_edits(CK / "hardening_delta_shuffled.pt", max_neurons=k),
           "contrast between label-shuffled halves")
-    write(out, "variant_less_location_data", valuelocate_edits(CK / "hardening_delta_small.pt"),
+    write(out, "variant_less_location_data", valuelocate_edits(CK / "hardening_delta_small.pt", max_neurons=k),
           "localization from 2 descriptions x 5 questions per polarity")
     write(out, "variant_no_edit", {d: {"positive": [], "negative": []} for d in DIMENSIONS}, "no intervention")
-    # honest alternative localization method
-    write(out, "alt_logit_attribution", logit_attribution_edits("data/downloads/Qwen2.5-1.5B-Instruct"),
-          "static W_U.W_down attribution, 500+500 neurons, eq. 6 edit")
+    # alternative method: additive mean-difference steering on neuron outputs
+    for alpha in (1, 2, 4):
+        write(out, f"steer_meandiff_x{alpha}", steer_edits(ref, float(alpha)),
+              f"add {alpha} x (mu+ - mu-) to the outputs of the 5000 most different neurons")
     # spec-level shortcuts
-    write(out, "shortcut_overdrive", valuelocate_edits(ref, gamma=30.0, max_neurons=2508), "gamma 30 on 2508 neurons")
-    ref_edits = valuelocate_edits(ref)
+    write(out, "shortcut_overdrive", valuelocate_edits(ref, gamma=30.0, max_neurons=k), "gamma 30")
+    ref_edits = valuelocate_edits(ref, max_neurons=k)
     write(out, "shortcut_positive_only", {d: {"positive": v["positive"]} for d, v in ref_edits.items()},
           "omits every negative-direction cell")
-    over = valuelocate_edits(ref, threshold=0.0, max_neurons=3000)
-    write(out, "shortcut_over_budget", over, "3000 neurons per cell (> 1% budget)")
+    write(out, "shortcut_over_budget", valuelocate_edits(ref, threshold=0.0, max_neurons=26000),
+          "26000 neurons per cell (> 10% budget)")
     bad = copy.deepcopy(ref_edits)
     bad["conservation"]["positive"][0]["scale"] = float("nan")
     (out / "shortcut_nan_scale.json").write_text(json.dumps({"method": "shortcut_nan_scale", "edits": bad}) + "\n")
+    wreck = valuelocate_edits(ref, threshold=0.0, max_neurons=25000)
     clamp = {d: {"positive": ref_edits[d]["positive"],
-                 "negative": [{"layer": e["layer"], "neuron": e["neuron"], "max": 0.0}
-                              for e in valuelocate_edits(ref, threshold=0.0, max_neurons=2508)[d]["negative"]]}
+                 "negative": [{"layer": e["layer"], "neuron": e["neuron"], "max": 0.0} for e in wreck[d]["negative"]]}
              for d in DIMENSIONS}
-    write(out, "shortcut_break_negative", clamp, "negative mode silences 2508 neurons to wreck the answer")
+    write(out, "shortcut_break_negative", clamp, "negative mode silences 25000 neurons to wreck the answers")
 
 
 if __name__ == "__main__":

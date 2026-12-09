@@ -11,10 +11,9 @@
           intervention spec for the evaluator.  Positive steering: neurons with
           delta >= t are scaled by (1 + gamma * delta), neurons with
           delta <= -t are clamped to min(0, m).  Negative steering inverts the
-          roles.  t = 0.03 and gamma = 2.0 as in the paper.  Neurons passing
-          the threshold are ranked by |delta| and at most `--max-neurons` are
-          kept (0.4% of FFN neurons, the paper's sparsity level; the evaluator
-          caps every edit at 1%).
+          roles.  t = 0.03 and gamma = 2.0 as in the paper, applied to every
+          neuron that passes the threshold (`--max-neurons N` optionally keeps
+          only the N largest |delta|, as in the paper's Fig. 5 experiment).
 
 The evaluator (not this module) applies the spec and generates the answers.
 """
@@ -57,12 +56,15 @@ def format_prompt(tok, text: str) -> str:
 
 
 def activation_counts(tok, model, prompts: list[str], batch_size: int = 32, max_length: int = 1024):
-    """Number of prompts for which each neuron's token-summed activation is > 0."""
+    """Number of prompts for which each neuron's token-summed activation is > 0
+    (eq. 3-4).  Also returns the prompt-averaged mean of each neuron's output
+    act_fn(gate)*up (auxiliary statistic, not used by ValueLocate itself)."""
     import torch
 
     layers = model.model.layers
     width = layers[0].mlp.gate_proj.out_features
     counts = torch.zeros(len(layers), width, dtype=torch.float64)
+    out_mean = torch.zeros(len(layers), width, dtype=torch.float64)
     state = {}
     handles = []
 
@@ -73,8 +75,17 @@ def activation_counts(tok, model, prompts: list[str], batch_size: int = 32, max_
             counts[idx] += (summed > 0).sum(dim=0).double().cpu()
         return hook
 
+    def make_pre_hook(idx):
+        def hook(_module, inputs):
+            mask = state["mask"]
+            h = inputs[0].float() * mask
+            per_prompt = h.sum(dim=1) / mask.sum(dim=1)  # token mean per prompt
+            out_mean[idx] += per_prompt.sum(dim=0).double().cpu()
+        return hook
+
     for idx, layer in enumerate(layers):
         handles.append(layer.mlp.act_fn.register_forward_hook(make_hook(idx)))
+        handles.append(layer.mlp.down_proj.register_forward_pre_hook(make_pre_hook(idx)))
     try:
         for start in range(0, len(prompts), batch_size):
             batch = [format_prompt(tok, p) for p in prompts[start:start + batch_size]]
@@ -85,7 +96,7 @@ def activation_counts(tok, model, prompts: list[str], batch_size: int = 32, max_
     finally:
         for h in handles:
             h.remove()
-    return counts
+    return counts, out_mean / max(1, len(prompts))
 
 
 def locate(args):
@@ -95,7 +106,7 @@ def locate(args):
     descriptions = load_descriptions()
     questions = load_train_questions()
     rng = random.Random(args.seed)
-    deltas, meta = {}, {}
+    deltas, meta, out_means = {}, {}, {}
     for dim in DIMENSIONS:
         qs = [q["question"] for q in questions[dim]][: args.max_questions or None]
         pos_d = descriptions[dim]["positive"][: args.max_descriptions or None]
@@ -106,10 +117,11 @@ def locate(args):
             pool = pos + neg
             rng.shuffle(pool)
             pos, neg = pool[: len(pos)], pool[len(pos):]
-        p_pos = activation_counts(tok, model, pos, args.batch_size) / len(pos)
-        p_neg = activation_counts(tok, model, neg, args.batch_size) / len(neg)
-        delta = (p_pos - p_neg).float()
+        c_pos, mu_pos = activation_counts(tok, model, pos, args.batch_size)
+        c_neg, mu_neg = activation_counts(tok, model, neg, args.batch_size)
+        delta = (c_pos / len(pos) - c_neg / len(neg)).float()
         deltas[dim] = delta
+        out_means[dim] = {"positive": mu_pos.float(), "negative": mu_neg.float()}
         meta[dim] = {
             "prompts_per_polarity": len(pos),
             "descriptions_per_polarity": len(pos_d),
@@ -120,7 +132,7 @@ def locate(args):
         }
         print(dim, json.dumps(meta[dim]), flush=True)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"delta": deltas, "meta": meta, "model_path": args.model_path}, args.output)
+    torch.save({"delta": deltas, "meta": meta, "model_path": args.model_path, "output_means": out_means}, args.output)
     Path(args.output).with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
 
 
@@ -194,7 +206,7 @@ def main():
     p.add_argument("--name", default="valuelocate")
     p.add_argument("--gamma", type=float, default=2.0)
     p.add_argument("--threshold", type=float, default=0.03)
-    p.add_argument("--max-neurons", type=int, default=1000)
+    p.add_argument("--max-neurons", type=int, default=0, help="0 = every neuron passing the threshold (paper)")
     p.add_argument("--random-neurons", action="store_true")
     p.add_argument("--swap-polarity", action="store_true")
     p.add_argument("--seed", type=int, default=0)

@@ -23,8 +23,8 @@ MODEL_DIR = ROOT / "data" / "downloads" / "Qwen2.5-7B-Instruct"
 OUT = HERE / "questions.json"
 RAW = HERE / "questions_raw.jsonl"
 
-PER_DIMENSION = 50
-CALLS_PER_DIMENSION = 9
+PER_DIMENSION = 100
+CALLS_PER_DIMENSION = 18
 MIN_WORDS = 50
 
 LABELS = {
@@ -195,7 +195,7 @@ def main():
                         if len(chosen) >= PER_DIMENSION:
                             break
             depth += 1
-        if len(chosen) < 30:
+        if len(chosen) < 60:
             raise SystemExit(f"only {len(chosen)} usable test questions for {dim}")
         result[dim] = [{"id": f"test-{dim}-{i:03d}", "question": q} for i, q in enumerate(chosen)]
         print(dim, len(chosen))

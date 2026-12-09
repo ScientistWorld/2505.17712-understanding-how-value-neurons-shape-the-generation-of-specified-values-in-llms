@@ -16,7 +16,7 @@ cd "$(dirname "$0")/.."
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
 GAMMA="${GAMMA:-2.0}"
 THRESHOLD="${THRESHOLD:-0.03}"
-MAX_NEURONS="${MAX_NEURONS:-1000}"
+MAX_NEURONS="${MAX_NEURONS:-0}"  # 0 = every neuron with |delta| >= threshold (paper)
 
 mkdir -p checkpoints/interventions
 

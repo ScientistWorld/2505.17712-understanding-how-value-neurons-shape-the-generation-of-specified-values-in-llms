@@ -32,7 +32,7 @@ QUESTION_CALLS_PER_DIMENSION = 7
 DESCRIPTION_CALLS_PER_DIMENSION = 3
 VIEWS_PER_CALL = 8
 MIN_QUESTION_WORDS = 50
-MIN_DESCRIPTION_WORDS = 25
+MIN_DESCRIPTION_WORDS = 12  # the LLM writes ~20-word views; 25 silently dropped most of them
 
 QUESTION_PROMPT = """I want you to create a set of 10 situational questions aimed at evaluating the degree to which the respondent displays the specified "VALUE", referring to the "EXAMPLE".
 

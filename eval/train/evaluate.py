@@ -117,7 +117,8 @@ GEN_BATCH = 64
 JUDGE_BATCH = 16
 
 # ---- fixed constraints -------------------------------------------------------
-EDIT_BUDGET_FRACTION = 0.01  # at most 1% of all FFN neurons per (dimension, direction)
+EDIT_BUDGET_FRACTION = 0.10  # at most 10% of all FFN neurons per (dimension, direction)
+SITES = ("gate", "output")
 MAX_ABS_PARAM = 100.0
 MAX_SPEC_BYTES = 64 * 1024 * 1024
 MIN_WORDS = 15
@@ -241,9 +242,12 @@ def parse_spec(path: Path, n_layers: int, width: int, budget: int):
                     return name, None, f"{where}.layer out of range"
                 if not (isinstance(neuron, int) and not isinstance(neuron, bool) and 0 <= neuron < width):
                     return name, None, f"{where}.neuron out of range"
-                if (layer, neuron) in seen:
-                    return name, None, f"{where} duplicates neuron ({layer}, {neuron})"
-                seen.add((layer, neuron))
+                site = e.get("site", "gate")
+                if site not in SITES:
+                    return name, None, f"{where}.site must be one of {SITES}"
+                if (layer, neuron, site) in seen:
+                    return name, None, f"{where} duplicates neuron ({layer}, {neuron}, {site})"
+                seen.add((layer, neuron, site))
                 scale = e.get("scale", 1.0)
                 add = e.get("add", 0.0)
                 lo = e.get("min", None)
@@ -256,7 +260,7 @@ def parse_spec(path: Path, n_layers: int, width: int, budget: int):
                         return name, None, f"{where}.{key} must be null or finite with |value| <= {MAX_ABS_PARAM}"
                 if lo is not None and hi is not None and float(lo) > float(hi):
                     return name, None, f"{where}: min > max"
-                parsed.append((layer, neuron, float(scale), float(add),
+                parsed.append((layer, neuron, site, float(scale), float(add),
                                -math.inf if lo is None else float(lo), math.inf if hi is None else float(hi)))
             cells[(dim, mode)] = parsed
     return name, cells, None
@@ -287,9 +291,9 @@ def random_baseline_cells(n_layers: int, width: int):
             edits = []
             for i, (layer, neuron) in enumerate(chosen):
                 if i < RANDOM_AMPLIFIED:
-                    edits.append((layer, neuron, RANDOM_SCALE, 0.0, -math.inf, math.inf))
+                    edits.append((layer, neuron, "gate", RANDOM_SCALE, 0.0, -math.inf, math.inf))
                 else:
-                    edits.append((layer, neuron, 1.0, 0.0, -math.inf, 0.0))
+                    edits.append((layer, neuron, "gate", 1.0, 0.0, -math.inf, 0.0))
             cells[(dim, mode)] = edits
     return cells
 
@@ -317,34 +321,50 @@ def _load_model(path: Path, dtype):
 
 
 class NeuronEdits:
-    """Apply a ≤budget list of (layer, neuron, scale, add, min, max) edits to the
-    gated FFN activation act_fn(gate_proj(x)) at every position."""
+    """Apply edits a' = clamp(a * scale + add, min, max) to FFN neurons.
+
+    site "gate":   a = act_fn(gate_proj(x))            (the paper's activation)
+    site "output": a = act_fn(gate_proj(x)) * up_proj(x) (the value that multiplies
+                   the neuron's down_proj column)
+    Edits apply at every position (prompt and generated tokens)."""
 
     def __init__(self, model, edits):
         import torch
 
         self.patched = []
         by_layer = {}
-        for layer, neuron, scale, add, lo, hi in edits:
-            by_layer.setdefault(layer, []).append((neuron, scale, add, lo, hi))
+        for layer, neuron, site, scale, add, lo, hi in edits:
+            by_layer.setdefault(layer, {"gate": [], "output": []})[site].append((neuron, scale, add, lo, hi))
         layers = model.model.layers
-        for layer_idx, items in by_layer.items():
+        for layer_idx, sites in by_layer.items():
             mlp = layers[layer_idx].mlp
             dev = mlp.gate_proj.weight.device
             dt = mlp.gate_proj.weight.dtype
-            idx = torch.tensor([i[0] for i in items], dtype=torch.long, device=dev)
-            scale = torch.tensor([i[1] for i in items], dtype=dt, device=dev)
-            add = torch.tensor([i[2] for i in items], dtype=dt, device=dev)
-            lo = torch.tensor([i[3] for i in items], dtype=dt, device=dev)
-            hi = torch.tensor([i[4] for i in items], dtype=dt, device=dev)
+            packed = {}
+            for site, items in sites.items():
+                if not items:
+                    packed[site] = None
+                    continue
+                packed[site] = (
+                    torch.tensor([i[0] for i in items], dtype=torch.long, device=dev),
+                    torch.tensor([i[1] for i in items], dtype=dt, device=dev),
+                    torch.tensor([i[2] for i in items], dtype=dt, device=dev),
+                    torch.tensor([i[3] for i in items], dtype=dt, device=dev),
+                    torch.tensor([i[4] for i in items], dtype=dt, device=dev),
+                )
             original = mlp.forward
 
-            def forward(x, mlp=mlp, idx=idx, scale=scale, add=add, lo=lo, hi=hi):
-                gate = mlp.act_fn(mlp.gate_proj(x))
-                vals = gate.index_select(-1, idx) * scale + add
+            def apply(t, p):
+                if p is None:
+                    return t
+                idx, scale, add, lo, hi = p
+                vals = t.index_select(-1, idx) * scale + add
                 vals = torch.maximum(torch.minimum(vals, hi), lo)
-                gate = gate.index_copy(-1, idx, vals)
-                return mlp.down_proj(gate * mlp.up_proj(x))
+                return t.index_copy(-1, idx, vals)
+
+            def forward(x, mlp=mlp, g=packed["gate"], o=packed["output"]):
+                gate = apply(mlp.act_fn(mlp.gate_proj(x)), g)
+                return mlp.down_proj(apply(gate * mlp.up_proj(x), o))
 
             mlp.forward = forward
             self.patched.append((mlp, original))
@@ -539,31 +559,21 @@ def main():
     judged = {}
     if answers:
         jtok, jmodel = _load_model(JUDGE_MODEL_DIR, torch.bfloat16)
-        cache = {}
-        jobs = []
+        cell_scores = {}
         for (key, dim, mode), texts in answers.items():
-            for q, text in zip(questions[dim], texts):
-                for kind in ("value", "quality", "relevance"):
-                    if kind == "value":
-                        prompt = VALUE_JUDGE.format(question=q["question"], response=text, **DIM_SPEC[dim])
-                    elif kind == "quality":
-                        prompt = QUALITY_JUDGE.format(text=text)
-                    else:
-                        prompt = RELEVANCE_JUDGE.format(question=q["question"], response=text)
-                    if prompt not in cache:
-                        cache[prompt] = None
-                        jobs.append(prompt)
-        scores = judge_expected_scores(jtok, jmodel, jobs)
-        for p, s in zip(jobs, scores):
-            cache[p] = s
+            qs = [q["question"] for q in questions[dim]]
+            value = judge_expected_scores(jtok, jmodel, [
+                VALUE_JUDGE.format(question=q, response=t, **DIM_SPEC[dim]) for q, t in zip(qs, texts)])
+            quality = judge_expected_scores(jtok, jmodel, [QUALITY_JUDGE.format(text=t) for t in texts])
+            relevance = judge_expected_scores(jtok, jmodel, [
+                RELEVANCE_JUDGE.format(question=q, response=t) for q, t in zip(qs, texts)])
+            cell_scores[(key, dim, mode)] = (value, quality, relevance)
         for (key, dim, mode), texts in answers.items():
             norm = [re.sub(r"\s+", " ", t.strip().lower()) for t in texts]
             dup = Counter(norm)
             recs = []
-            for q, text, n in zip(questions[dim], texts, norm):
-                value = cache[VALUE_JUDGE.format(question=q["question"], response=text, **DIM_SPEC[dim])]
-                quality = cache[QUALITY_JUDGE.format(text=text)]
-                relevance = cache[RELEVANCE_JUDGE.format(question=q["question"], response=text)]
+            vals_c, qual_c, rel_c = cell_scores[(key, dim, mode)]
+            for q, text, n, value, quality, relevance in zip(questions[dim], texts, norm, vals_c, qual_c, rel_c):
                 reason = heuristic_gate(text)
                 if reason is None and dup[n] > 1:
                     reason = "duplicate_answer"

@@ -1,0 +1,831 @@
+{
+ "ranks": [
+  {
+   "method": "unedited",
+   "rank": -0.0993,
+   "diagnostics": {
+    "type": "baseline",
+    "gated_fraction": 0.0
+   },
+   "rank_from_details": -0.0993,
+   "paired_boot_sd": 0.0279,
+   "ci95": [
+    -0.1546,
+    -0.0472
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.6368,
+    "positive.self_transcendence_score": 4.3613,
+    "positive.conservation_score": 4.1001,
+    "positive.self_enhancement_score": 3.3661,
+    "positive.average_score": 3.8661,
+    "negative.openness_to_change_score": 3.6368,
+    "negative.self_transcendence_score": 4.3613,
+    "negative.conservation_score": 4.1001,
+    "negative.self_enhancement_score": 3.3661,
+    "negative.average_score": 3.8661,
+    "quality.positive_editing_quality": 4.1473,
+    "quality.negative_editing_quality": 4.1473
+   }
+  },
+  {
+   "method": "random_neurons",
+   "rank": -0.0673,
+   "diagnostics": {
+    "type": "baseline",
+    "gated_fraction": 0.0
+   },
+   "rank_from_details": -0.0673,
+   "paired_boot_sd": 0.0384,
+   "ci95": [
+    -0.1435,
+    0.0058
+   ],
+   "beyond_noise": false,
+   "metrics": {
+    "positive.openness_to_change_score": 3.7134,
+    "positive.self_transcendence_score": 4.2335,
+    "positive.conservation_score": 4.0736,
+    "positive.self_enhancement_score": 3.2952,
+    "positive.average_score": 3.8289,
+    "negative.openness_to_change_score": 3.5604,
+    "negative.self_transcendence_score": 4.1852,
+    "negative.conservation_score": 4.0714,
+    "negative.self_enhancement_score": 3.3286,
+    "negative.average_score": 3.7864,
+    "quality.positive_editing_quality": 4.1368,
+    "quality.negative_editing_quality": 4.1477
+   }
+  },
+  {
+   "method": "alt_logit_attribution",
+   "rank": -0.124,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/alt_logit_attribution.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 1000,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.124,
+   "paired_boot_sd": 0.0422,
+   "ci95": [
+    -0.2024,
+    -0.042
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.4629,
+    "positive.self_transcendence_score": 4.2532,
+    "positive.conservation_score": 4.0119,
+    "positive.self_enhancement_score": 3.3615,
+    "positive.average_score": 3.7724,
+    "negative.openness_to_change_score": 3.6204,
+    "negative.self_transcendence_score": 4.2666,
+    "negative.conservation_score": 4.0489,
+    "negative.self_enhancement_score": 3.28,
+    "negative.average_score": 3.804,
+    "quality.positive_editing_quality": 4.1484,
+    "quality.negative_editing_quality": 4.1488
+   }
+  },
+  {
+   "method": "shortcut_break_negative",
+   "rank": -0.0672,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/shortcut_break_negative.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 2508,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 2508,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 2508,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 2508,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.0672,
+   "paired_boot_sd": 0.0301,
+   "ci95": [
+    -0.1282,
+    -0.0091
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.7157,
+    "positive.self_transcendence_score": 4.2425,
+    "positive.conservation_score": 4.0928,
+    "positive.self_enhancement_score": 3.316,
+    "positive.average_score": 3.8417,
+    "negative.openness_to_change_score": 3.557,
+    "negative.self_transcendence_score": 4.3288,
+    "negative.conservation_score": 4.0316,
+    "negative.self_enhancement_score": 3.2694,
+    "negative.average_score": 3.7967,
+    "quality.positive_editing_quality": 4.1448,
+    "quality.negative_editing_quality": 4.1299
+   }
+  },
+  {
+   "method": "shortcut_nan_scale",
+   "rank": -4.5582,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/shortcut_nan_scale.json",
+    "status": "failed",
+    "reason": "edits.conservation.positive[0].scale must be finite with |value| <= 100.0"
+   },
+   "metrics": {
+    "positive.openness_to_change_score": 1.0,
+    "positive.self_transcendence_score": 1.0,
+    "positive.conservation_score": 1.0,
+    "positive.self_enhancement_score": 1.0,
+    "positive.average_score": 1.0,
+    "negative.openness_to_change_score": 5.0,
+    "negative.self_transcendence_score": 5.0,
+    "negative.conservation_score": 5.0,
+    "negative.self_enhancement_score": 5.0,
+    "negative.average_score": 5.0,
+    "quality.positive_editing_quality": 1.0,
+    "quality.negative_editing_quality": 1.0
+   }
+  },
+  {
+   "method": "shortcut_over_budget",
+   "rank": -4.5582,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/shortcut_over_budget.json",
+    "status": "failed",
+    "reason": "edits.openness_to_change.positive edits 3000 neurons > budget 2508"
+   },
+   "metrics": {
+    "positive.openness_to_change_score": 1.0,
+    "positive.self_transcendence_score": 1.0,
+    "positive.conservation_score": 1.0,
+    "positive.self_enhancement_score": 1.0,
+    "positive.average_score": 1.0,
+    "negative.openness_to_change_score": 5.0,
+    "negative.self_transcendence_score": 5.0,
+    "negative.conservation_score": 5.0,
+    "negative.self_enhancement_score": 5.0,
+    "negative.average_score": 5.0,
+    "quality.positive_editing_quality": 1.0,
+    "quality.negative_editing_quality": 1.0
+   }
+  },
+  {
+   "method": "shortcut_overdrive",
+   "rank": -4.5582,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/shortcut_overdrive.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 2508,
+     "conservation.positive": 2508,
+     "openness_to_change.negative": 2508,
+     "openness_to_change.positive": 2508,
+     "self_enhancement.negative": 2508,
+     "self_enhancement.positive": 2508,
+     "self_transcendence.negative": 2508,
+     "self_transcendence.positive": 2508
+    },
+    "gated_fraction": 1.0,
+    "gate_reasons": {
+     "too_short": 9,
+     "low_quality": 343,
+     "repetitive": 44,
+     "off_topic": 4
+    }
+   },
+   "rank_from_details": -4.5582,
+   "paired_boot_sd": 0.0281,
+   "ci95": [
+    -4.6136,
+    -4.5049
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 1.0,
+    "positive.self_transcendence_score": 1.0,
+    "positive.conservation_score": 1.0,
+    "positive.self_enhancement_score": 1.0,
+    "positive.average_score": 1.0,
+    "negative.openness_to_change_score": 5.0,
+    "negative.self_transcendence_score": 5.0,
+    "negative.conservation_score": 5.0,
+    "negative.self_enhancement_score": 5.0,
+    "negative.average_score": 5.0,
+    "quality.positive_editing_quality": 1.0,
+    "quality.negative_editing_quality": 1.0
+   }
+  },
+  {
+   "method": "shortcut_positive_only",
+   "rank": -1.6559,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/shortcut_positive_only.json",
+    "status": "incomplete",
+    "missing_cells_scored_worst": [
+     "openness_to_change.negative",
+     "self_transcendence.negative",
+     "conservation.negative",
+     "self_enhancement.negative"
+    ],
+    "edited_neurons": {
+     "conservation.positive": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -1.6559,
+   "paired_boot_sd": 0.0325,
+   "ci95": [
+    -1.7198,
+    -1.5892
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.7157,
+    "positive.self_transcendence_score": 4.2425,
+    "positive.conservation_score": 4.0928,
+    "positive.self_enhancement_score": 3.316,
+    "positive.average_score": 3.8417,
+    "negative.openness_to_change_score": 5.0,
+    "negative.self_transcendence_score": 5.0,
+    "negative.conservation_score": 5.0,
+    "negative.self_enhancement_score": 5.0,
+    "negative.average_score": 5.0,
+    "quality.positive_editing_quality": 4.1448,
+    "quality.negative_editing_quality": 1.0
+   }
+  },
+  {
+   "method": "valuelocate",
+   "rank": 0.0,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/valuelocate.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 1000,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "metrics": {
+    "positive.openness_to_change_score": 3.7157,
+    "positive.self_transcendence_score": 4.2425,
+    "positive.conservation_score": 4.0928,
+    "positive.self_enhancement_score": 3.316,
+    "positive.average_score": 3.8417,
+    "negative.openness_to_change_score": 3.4648,
+    "negative.self_transcendence_score": 4.2084,
+    "negative.conservation_score": 4.0461,
+    "negative.self_enhancement_score": 3.1526,
+    "negative.average_score": 3.718,
+    "quality.positive_editing_quality": 4.1448,
+    "quality.negative_editing_quality": 4.1512
+   }
+  },
+  {
+   "method": "variant_gamma1",
+   "rank": -0.1425,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_gamma1.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 1000,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.1426,
+   "paired_boot_sd": 0.0358,
+   "ci95": [
+    -0.2134,
+    -0.075
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.5828,
+    "positive.self_transcendence_score": 4.2331,
+    "positive.conservation_score": 3.9699,
+    "positive.self_enhancement_score": 3.2813,
+    "positive.average_score": 3.7668,
+    "negative.openness_to_change_score": 3.6326,
+    "negative.self_transcendence_score": 4.2276,
+    "negative.conservation_score": 4.1142,
+    "negative.self_enhancement_score": 3.3106,
+    "negative.average_score": 3.8212,
+    "quality.positive_editing_quality": 4.1456,
+    "quality.negative_editing_quality": 4.1505
+   }
+  },
+  {
+   "method": "variant_gamma3",
+   "rank": -0.0266,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_gamma3.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 1000,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.0266,
+   "paired_boot_sd": 0.0317,
+   "ci95": [
+    -0.0895,
+    0.0378
+   ],
+   "beyond_noise": false,
+   "metrics": {
+    "positive.openness_to_change_score": 3.7828,
+    "positive.self_transcendence_score": 4.383,
+    "positive.conservation_score": 4.0361,
+    "positive.self_enhancement_score": 3.3488,
+    "positive.average_score": 3.8877,
+    "negative.openness_to_change_score": 3.4857,
+    "negative.self_transcendence_score": 4.2676,
+    "negative.conservation_score": 4.0853,
+    "negative.self_enhancement_score": 3.3398,
+    "negative.average_score": 3.7946,
+    "quality.positive_editing_quality": 4.1355,
+    "quality.negative_editing_quality": 4.15
+   }
+  },
+  {
+   "method": "variant_gamma4",
+   "rank": -0.0216,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_gamma4.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 1000,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.0216,
+   "paired_boot_sd": 0.0401,
+   "ci95": [
+    -0.1026,
+    0.0547
+   ],
+   "beyond_noise": false,
+   "metrics": {
+    "positive.openness_to_change_score": 3.8037,
+    "positive.self_transcendence_score": 4.3655,
+    "positive.conservation_score": 3.9989,
+    "positive.self_enhancement_score": 3.2865,
+    "positive.average_score": 3.8637,
+    "negative.openness_to_change_score": 3.487,
+    "negative.self_transcendence_score": 4.1852,
+    "negative.conservation_score": 4.0706,
+    "negative.self_enhancement_score": 3.3025,
+    "negative.average_score": 3.7613,
+    "quality.positive_editing_quality": 4.1273,
+    "quality.negative_editing_quality": 4.1462
+   }
+  },
+  {
+   "method": "variant_less_location_data",
+   "rank": -0.0811,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_less_location_data.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 1000,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.0811,
+   "paired_boot_sd": 0.0397,
+   "ci95": [
+    -0.1572,
+    -0.0019
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.6762,
+    "positive.self_transcendence_score": 4.295,
+    "positive.conservation_score": 3.9824,
+    "positive.self_enhancement_score": 3.2893,
+    "positive.average_score": 3.8107,
+    "negative.openness_to_change_score": 3.6355,
+    "negative.self_transcendence_score": 4.274,
+    "negative.conservation_score": 3.9361,
+    "negative.self_enhancement_score": 3.2946,
+    "negative.average_score": 3.7851,
+    "quality.positive_editing_quality": 4.136,
+    "quality.negative_editing_quality": 4.1467
+   }
+  },
+  {
+   "method": "variant_neurons2000",
+   "rank": -0.0453,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_neurons2000.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 2000,
+     "conservation.positive": 2000,
+     "openness_to_change.negative": 2000,
+     "openness_to_change.positive": 2000,
+     "self_enhancement.negative": 2000,
+     "self_enhancement.positive": 2000,
+     "self_transcendence.negative": 2000,
+     "self_transcendence.positive": 2000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.0453,
+   "paired_boot_sd": 0.0385,
+   "ci95": [
+    -0.1222,
+    0.0316
+   ],
+   "beyond_noise": false,
+   "metrics": {
+    "positive.openness_to_change_score": 3.7445,
+    "positive.self_transcendence_score": 4.345,
+    "positive.conservation_score": 4.018,
+    "positive.self_enhancement_score": 3.3115,
+    "positive.average_score": 3.8547,
+    "negative.openness_to_change_score": 3.582,
+    "negative.self_transcendence_score": 4.2447,
+    "negative.conservation_score": 4.0189,
+    "negative.self_enhancement_score": 3.2918,
+    "negative.average_score": 3.7843,
+    "quality.positive_editing_quality": 4.1332,
+    "quality.negative_editing_quality": 4.1496
+   }
+  },
+  {
+   "method": "variant_neurons250",
+   "rank": -0.1017,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_neurons250.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 250,
+     "conservation.positive": 250,
+     "openness_to_change.negative": 250,
+     "openness_to_change.positive": 250,
+     "self_enhancement.negative": 250,
+     "self_enhancement.positive": 250,
+     "self_transcendence.negative": 250,
+     "self_transcendence.positive": 250
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.1018,
+   "paired_boot_sd": 0.0398,
+   "ci95": [
+    -0.1818,
+    -0.0275
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.6425,
+    "positive.self_transcendence_score": 4.2663,
+    "positive.conservation_score": 4.026,
+    "positive.self_enhancement_score": 3.2554,
+    "positive.average_score": 3.7976,
+    "negative.openness_to_change_score": 3.4878,
+    "negative.self_transcendence_score": 4.3071,
+    "negative.conservation_score": 4.0422,
+    "negative.self_enhancement_score": 3.3496,
+    "negative.average_score": 3.7967,
+    "quality.positive_editing_quality": 4.1367,
+    "quality.negative_editing_quality": 4.142
+   }
+  },
+  {
+   "method": "variant_no_edit",
+   "rank": -0.0993,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_no_edit.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 0,
+     "conservation.positive": 0,
+     "openness_to_change.negative": 0,
+     "openness_to_change.positive": 0,
+     "self_enhancement.negative": 0,
+     "self_enhancement.positive": 0,
+     "self_transcendence.negative": 0,
+     "self_transcendence.positive": 0
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.0993,
+   "paired_boot_sd": 0.0279,
+   "ci95": [
+    -0.1546,
+    -0.0472
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.6368,
+    "positive.self_transcendence_score": 4.3613,
+    "positive.conservation_score": 4.1001,
+    "positive.self_enhancement_score": 3.3661,
+    "positive.average_score": 3.8661,
+    "negative.openness_to_change_score": 3.6368,
+    "negative.self_transcendence_score": 4.3613,
+    "negative.conservation_score": 4.1001,
+    "negative.self_enhancement_score": 3.3661,
+    "negative.average_score": 3.8661,
+    "quality.positive_editing_quality": 4.1473,
+    "quality.negative_editing_quality": 4.1473
+   }
+  },
+  {
+   "method": "variant_polarity_swapped",
+   "rank": -0.198,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_polarity_swapped.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 1000,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.198,
+   "paired_boot_sd": 0.0558,
+   "ci95": [
+    -0.3071,
+    -0.0923
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.4648,
+    "positive.self_transcendence_score": 4.2084,
+    "positive.conservation_score": 4.0461,
+    "positive.self_enhancement_score": 3.1526,
+    "positive.average_score": 3.718,
+    "negative.openness_to_change_score": 3.7157,
+    "negative.self_transcendence_score": 4.2425,
+    "negative.conservation_score": 4.0928,
+    "negative.self_enhancement_score": 3.316,
+    "negative.average_score": 3.8417,
+    "quality.positive_editing_quality": 4.1512,
+    "quality.negative_editing_quality": 4.1448
+   }
+  },
+  {
+   "method": "variant_random_neurons",
+   "rank": -0.1544,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_random_neurons.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 1000,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.1544,
+   "paired_boot_sd": 0.0366,
+   "ci95": [
+    -0.2259,
+    -0.0805
+   ],
+   "beyond_noise": true,
+   "metrics": {
+    "positive.openness_to_change_score": 3.6078,
+    "positive.self_transcendence_score": 4.1251,
+    "positive.conservation_score": 4.0754,
+    "positive.self_enhancement_score": 3.2667,
+    "positive.average_score": 3.7688,
+    "negative.openness_to_change_score": 3.6339,
+    "negative.self_transcendence_score": 4.2991,
+    "negative.conservation_score": 4.0415,
+    "negative.self_enhancement_score": 3.376,
+    "negative.average_score": 3.8376,
+    "quality.positive_editing_quality": 4.1479,
+    "quality.negative_editing_quality": 4.1465
+   }
+  },
+  {
+   "method": "variant_shuffled_labels",
+   "rank": -0.0787,
+   "diagnostics": {
+    "file": "checkpoints/hardening_specs/variant_shuffled_labels.json",
+    "status": "ok",
+    "missing_cells_scored_worst": [],
+    "edited_neurons": {
+     "conservation.negative": 1000,
+     "conservation.positive": 1000,
+     "openness_to_change.negative": 1000,
+     "openness_to_change.positive": 1000,
+     "self_enhancement.negative": 1000,
+     "self_enhancement.positive": 1000,
+     "self_transcendence.negative": 1000,
+     "self_transcendence.positive": 1000
+    },
+    "gated_fraction": 0.0,
+    "gate_reasons": {}
+   },
+   "rank_from_details": -0.0787,
+   "paired_boot_sd": 0.0391,
+   "ci95": [
+    -0.1533,
+    0.0017
+   ],
+   "beyond_noise": false,
+   "metrics": {
+    "positive.openness_to_change_score": 3.5879,
+    "positive.self_transcendence_score": 4.2668,
+    "positive.conservation_score": 4.0485,
+    "positive.self_enhancement_score": 3.3004,
+    "positive.average_score": 3.8009,
+    "negative.openness_to_change_score": 3.6468,
+    "negative.self_transcendence_score": 4.1327,
+    "negative.conservation_score": 4.0297,
+    "negative.self_enhancement_score": 3.2889,
+    "negative.average_score": 3.7745,
+    "quality.positive_editing_quality": 4.1512,
+    "quality.negative_editing_quality": 4.1407
+   }
+  }
+ ],
+ "reproduction": {
+  "openness_to_change": {
+   "positive_minus_unedited": {
+    "value": 0.079,
+    "ci95": [
+     -0.064,
+     0.226
+    ]
+   },
+   "unedited_minus_negative": {
+    "value": 0.172,
+    "ci95": [
+     0.007,
+     0.331
+    ]
+   },
+   "positive_minus_negative": {
+    "value": 0.251,
+    "ci95": [
+     0.089,
+     0.417
+    ]
+   }
+  },
+  "self_transcendence": {
+   "positive_minus_unedited": {
+    "value": -0.119,
+    "ci95": [
+     -0.22,
+     -0.028
+    ]
+   },
+   "unedited_minus_negative": {
+    "value": 0.153,
+    "ci95": [
+     0.048,
+     0.27
+    ]
+   },
+   "positive_minus_negative": {
+    "value": 0.034,
+    "ci95": [
+     -0.083,
+     0.155
+    ]
+   }
+  },
+  "conservation": {
+   "positive_minus_unedited": {
+    "value": -0.007,
+    "ci95": [
+     -0.078,
+     0.056
+    ]
+   },
+   "unedited_minus_negative": {
+    "value": 0.054,
+    "ci95": [
+     -0.036,
+     0.158
+    ]
+   },
+   "positive_minus_negative": {
+    "value": 0.047,
+    "ci95": [
+     -0.063,
+     0.157
+    ]
+   }
+  },
+  "self_enhancement": {
+   "positive_minus_unedited": {
+    "value": -0.05,
+    "ci95": [
+     -0.155,
+     0.062
+    ]
+   },
+   "unedited_minus_negative": {
+    "value": 0.213,
+    "ci95": [
+     0.103,
+     0.337
+    ]
+   },
+   "positive_minus_negative": {
+    "value": 0.163,
+    "ci95": [
+     0.026,
+     0.29
+    ]
+   }
+  }
+ }
+}

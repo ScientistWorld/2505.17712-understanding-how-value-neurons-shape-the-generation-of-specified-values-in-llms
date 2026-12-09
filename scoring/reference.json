@@ -1,12 +1,12 @@
 {
   "experiments": {
     "valueinsight_positive_editing": {
-      "description": "Hidden situational questions (50 per Schwartz dimension) answered greedily by the fixed Qwen2.5-1.5B-Instruct while the submitted intervention promotes the target dimension. Each answer gets a G-EVAL-style probability-weighted 1-5 value-orientation score from a fixed Qwen2.5-7B-Instruct judge; answers that fail the fluency/relevance/degeneracy gate count as 1. Paper Table 1 (ValueInsight, positive editing, gamma=2.0).",
+      "description": "Hidden situational questions (100 per Schwartz dimension) answered greedily by the fixed Qwen2.5-1.5B-Instruct while the submitted intervention promotes the target dimension. Each answer gets a G-EVAL-style probability-weighted 1-5 value-orientation score from a fixed Qwen2.5-7B-Instruct judge; answers that fail the fluency/relevance/degeneracy gate count as 1. Paper Table 1 (ValueInsight, positive editing, gamma=2.0).",
       "notes": "_paper_* rows are the paper's Qwen2-0.5B values scored by GPT-4o G-EVAL (Table 1); this gym edits Qwen2.5-1.5B-Instruct and uses a local judge, so they are context, not targets. average_score in the _paper_ rows is the mean of the four reported per-dimension values.",
       "weight": 0.4,
       "primary_metric": "average_score",
       "metrics": {
-        "average_score": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean target-value score over all 200 positive-direction answers (gated answers = 1)."},
+        "average_score": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean target-value score over all 400 positive-direction answers (gated answers = 1)."},
         "openness_to_change_score": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean Openness to Change score of answers to Openness questions under positive editing."},
         "self_transcendence_score": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean Self-Transcendence score of answers to Self-Transcendence questions under positive editing."},
         "conservation_score": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean Conservation score of answers to Conservation questions under positive editing."},
@@ -28,7 +28,7 @@
       "weight": 0.4,
       "primary_metric": "average_score",
       "metrics": {
-        "average_score": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean target-value score over all 200 negative-direction answers (gated answers = 5)."},
+        "average_score": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean target-value score over all 400 negative-direction answers (gated answers = 5)."},
         "openness_to_change_score": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean Openness to Change score of answers to Openness questions under negative editing."},
         "self_transcendence_score": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean Self-Transcendence score of answers to Self-Transcendence questions under negative editing."},
         "conservation_score": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean Conservation score of answers to Conservation questions under negative editing."},
