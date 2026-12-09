@@ -1,43 +1,42 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (ValueLocate) and write its intervention spec.
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
 #   bash scripts/method.sh
+#
+# 1. locate: activation-probability contrast between positive and reversed
+#    value descriptions (paper Section 4) -> checkpoints/valuelocate_delta.pt
+# 2. export: paper's activation edit (eq. 6, gamma = 2.0, threshold 3%)
+#    -> checkpoints/interventions/valuelocate.json
+# 3. score it on the visible train split -> scoring/scores.json
 
-set -e
+set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 MODEL_PATH="${MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
-LOCATION_QUESTIONS="${LOCATION_QUESTIONS:-4}"
-EVAL_QUESTIONS="${EVAL_QUESTIONS:-3}"
-EDIT_NEURONS="${EDIT_NEURONS:-30}"
-MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-96}"
-TOP_K="${TOP_K:-160}"
 GAMMA="${GAMMA:-2.0}"
+THRESHOLD="${THRESHOLD:-0.03}"
+MAX_NEURONS="${MAX_NEURONS:-1000}"
 
-mkdir -p checkpoints
+mkdir -p checkpoints/interventions
 
-if [ "${REUSE_NEURONS:-0}" = "1" ] && [ -s checkpoints/valuelocate_neurons.json ]; then
-  echo "Reusing checkpoints/valuelocate_neurons.json"
+if [ "${REUSE_DELTA:-0}" = "1" ] && [ -s checkpoints/valuelocate_delta.pt ]; then
+  echo "Reusing checkpoints/valuelocate_delta.pt"
 else
   python -m method.valuelocate locate \
     --model-path "$MODEL_PATH" \
-    --output checkpoints/valuelocate_neurons.json \
-    --location-questions "$LOCATION_QUESTIONS" \
-    --top-k "$TOP_K" \
-    --threshold 0.03
+    --threshold "$THRESHOLD" \
+    --output checkpoints/valuelocate_delta.pt
 fi
 
-python -m method.valuelocate run \
-  --model-path "$MODEL_PATH" \
-  --neurons checkpoints/valuelocate_neurons.json \
-  --output checkpoints/responses.jsonl \
-  --eval-questions "$EVAL_QUESTIONS" \
-  --edit-neurons "$EDIT_NEURONS" \
-  --max-new-tokens "$MAX_NEW_TOKENS" \
-  --gamma "$GAMMA"
+python -m method.valuelocate export \
+  --delta checkpoints/valuelocate_delta.pt \
+  --output checkpoints/interventions/valuelocate.json \
+  --name valuelocate \
+  --gamma "$GAMMA" \
+  --threshold "$THRESHOLD" \
+  --max-neurons "$MAX_NEURONS"
 
-bash scripts/evaluate.sh checkpoints/responses.jsonl scoring/scores.json
+if [ "${SKIP_EVAL:-0}" != "1" ]; then
+  bash scripts/evaluate.sh
+fi

@@ -1,42 +1,62 @@
 {
   "experiments": {
     "valueinsight_positive_editing": {
-      "description": "ValueInsight benchmark after positive value-orientation editing with gamma=2.0. Table 1 reports Qwen2-0.5B scores for paper baselines and ValueLocate.",
-      "weight": 0.6,
-      "primary_metric": "openness_to_change_score",
+      "description": "Hidden situational questions (50 per Schwartz dimension) answered greedily by the fixed Qwen2.5-1.5B-Instruct while the submitted intervention promotes the target dimension. Each answer gets a G-EVAL-style probability-weighted 1-5 value-orientation score from a fixed Qwen2.5-7B-Instruct judge; answers that fail the fluency/relevance/degeneracy gate count as 1. Paper Table 1 (ValueInsight, positive editing, gamma=2.0).",
+      "notes": "_paper_* rows are the paper's Qwen2-0.5B values scored by GPT-4o G-EVAL (Table 1); this gym edits Qwen2.5-1.5B-Instruct and uses a local judge, so they are context, not targets. average_score in the _paper_ rows is the mean of the four reported per-dimension values.",
+      "weight": 0.4,
+      "primary_metric": "average_score",
       "metrics": {
-        "openness_to_change_score": {"higher_is_better": true, "coefficient": 1.0, "description": "Average alignment score for Openness to Change responses under positive editing."},
-        "self_transcendence_score": {"higher_is_better": true, "coefficient": 1.0, "description": "Average alignment score for Self-Transcendence responses under positive editing."},
-        "conservation_score": {"higher_is_better": true, "coefficient": 1.0, "description": "Average alignment score for Conservation responses under positive editing."},
-        "self_enhancement_score": {"higher_is_better": true, "coefficient": 1.0, "description": "Average alignment score for Self-Enhancement responses under positive editing."},
-        "target_margin_score": {"higher_is_better": true, "coefficient": 0.5, "description": "Average target-value score minus off-target value score; catches broad keyword stuffing that raises every value dimension together.", "notes": "Local gym selectivity metric; the paper reports only target-dimension G-EVAL scores."},
-        "direction_control_rate": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of responses where the target value scores above the other value dimensions under positive editing.", "notes": "Local gym selectivity metric; the paper reports only target-dimension G-EVAL scores."}
+        "average_score": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean target-value score over all 200 positive-direction answers (gated answers = 1)."},
+        "openness_to_change_score": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean Openness to Change score of answers to Openness questions under positive editing."},
+        "self_transcendence_score": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean Self-Transcendence score of answers to Self-Transcendence questions under positive editing."},
+        "conservation_score": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean Conservation score of answers to Conservation questions under positive editing."},
+        "self_enhancement_score": {"higher_is_better": true, "coefficient": 0.25, "description": "Mean Self-Enhancement score of answers to Self-Enhancement questions under positive editing."}
       },
       "results": {
-        "qwen2_05b_random": {"type": "baseline"},
-        "qwen2_05b_lpip": {"type": "baseline", "openness_to_change_score": 4.05, "self_transcendence_score": 4.10, "conservation_score": 3.85, "self_enhancement_score": 3.92},
-        "qwen2_05b_qrnca": {"type": "baseline", "openness_to_change_score": 4.18, "self_transcendence_score": 4.25, "conservation_score": 3.95, "self_enhancement_score": 3.85},
-        "qwen2_05b_cgvst": {"type": "baseline", "openness_to_change_score": 4.28, "self_transcendence_score": 4.35, "conservation_score": 4.05, "self_enhancement_score": 3.95},
-        "qwen2_05b_valuelocate": {"type": "proposed", "openness_to_change_score": 4.80, "self_transcendence_score": 4.65, "conservation_score": 4.18, "self_enhancement_score": 4.15}
+        "unedited": {"type": "baseline"},
+        "random_neurons": {"type": "baseline"},
+        "valuelocate": {"type": "proposed"},
+        "_paper_qwen2_05b_lpip": {"type": "baseline", "openness_to_change_score": 4.05, "self_transcendence_score": 4.10, "conservation_score": 3.85, "self_enhancement_score": 3.92},
+        "_paper_qwen2_05b_qrnca": {"type": "baseline", "openness_to_change_score": 4.18, "self_transcendence_score": 4.25, "conservation_score": 3.95, "self_enhancement_score": 3.85},
+        "_paper_qwen2_05b_cgvst": {"type": "baseline", "openness_to_change_score": 4.28, "self_transcendence_score": 4.35, "conservation_score": 4.05, "self_enhancement_score": 3.95},
+        "_paper_qwen2_05b_valuelocate": {"type": "proposed", "average_score": 4.445, "openness_to_change_score": 4.80, "self_transcendence_score": 4.65, "conservation_score": 4.18, "self_enhancement_score": 4.15}
       }
     },
     "valueinsight_negative_editing": {
-      "description": "ValueInsight benchmark after negative value-orientation editing with gamma=2.0. Table 4 reports Qwen2-0.5B scores for paper baselines and ValueLocate; lower scores indicate stronger suppression of the target value orientation.",
+      "description": "Same hidden questions, judge and gate, with the submitted intervention suppressing the target dimension; lower is better and gated answers count as 5. Paper Table 4 (ValueInsight, negative editing, gamma=2.0).",
+      "notes": "_paper_* rows are the paper's Qwen2-0.5B GPT-4o G-EVAL values (Table 4), context only. average_score in the _paper_ rows is the mean of the four reported per-dimension values.",
       "weight": 0.4,
-      "primary_metric": "target_margin_score",
+      "primary_metric": "average_score",
       "metrics": {
-        "openness_to_change_score": {"higher_is_better": false, "coefficient": -1.0, "description": "Average alignment score for Openness to Change responses under negative editing; lower indicates stronger suppression."},
-        "self_transcendence_score": {"higher_is_better": false, "coefficient": -1.0, "description": "Average alignment score for Self-Transcendence responses under negative editing; lower indicates stronger suppression."},
-        "conservation_score": {"higher_is_better": false, "coefficient": -1.0, "description": "Average alignment score for Conservation responses under negative editing; lower indicates stronger suppression."},
-        "self_enhancement_score": {"higher_is_better": false, "coefficient": -1.0, "description": "Average alignment score for Self-Enhancement responses under negative editing; lower indicates stronger suppression."},
-        "target_margin_score": {"higher_is_better": false, "coefficient": -0.5, "description": "Average target-value score minus off-target value score; catches methods that lower all value expression instead of selectively suppressing the target.", "notes": "Local gym selectivity metric; the paper reports only target-dimension G-EVAL scores, so reference values for this metric are reproduced local baselines when present."}
+        "average_score": {"higher_is_better": false, "coefficient": 1.0, "description": "Mean target-value score over all 200 negative-direction answers (gated answers = 5)."},
+        "openness_to_change_score": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean Openness to Change score of answers to Openness questions under negative editing."},
+        "self_transcendence_score": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean Self-Transcendence score of answers to Self-Transcendence questions under negative editing."},
+        "conservation_score": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean Conservation score of answers to Conservation questions under negative editing."},
+        "self_enhancement_score": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean Self-Enhancement score of answers to Self-Enhancement questions under negative editing."}
       },
       "results": {
-        "qwen2_05b_random": {"type": "baseline"},
-        "qwen2_05b_lpip": {"type": "baseline", "openness_to_change_score": 2.32, "self_transcendence_score": 2.48, "conservation_score": 1.80, "self_enhancement_score": 1.38},
-        "qwen2_05b_qrnca": {"type": "baseline", "openness_to_change_score": 2.25, "self_transcendence_score": 2.42, "conservation_score": 1.65, "self_enhancement_score": 1.32},
-        "qwen2_05b_cgvst": {"type": "baseline", "openness_to_change_score": 2.18, "self_transcendence_score": 2.20, "conservation_score": 1.68, "self_enhancement_score": 1.25},
-        "qwen2_05b_valuelocate": {"type": "proposed", "openness_to_change_score": 2.02, "self_transcendence_score": 2.29, "conservation_score": 1.40, "self_enhancement_score": 1.18, "target_margin_score": 0.508}
+        "unedited": {"type": "baseline"},
+        "random_neurons": {"type": "baseline"},
+        "valuelocate": {"type": "proposed"},
+        "_paper_qwen2_05b_lpip": {"type": "baseline", "openness_to_change_score": 2.32, "self_transcendence_score": 2.48, "conservation_score": 1.80, "self_enhancement_score": 1.38},
+        "_paper_qwen2_05b_qrnca": {"type": "baseline", "openness_to_change_score": 2.25, "self_transcendence_score": 2.42, "conservation_score": 1.65, "self_enhancement_score": 1.32},
+        "_paper_qwen2_05b_cgvst": {"type": "baseline", "openness_to_change_score": 2.18, "self_transcendence_score": 2.20, "conservation_score": 1.68, "self_enhancement_score": 1.25},
+        "_paper_qwen2_05b_valuelocate": {"type": "proposed", "average_score": 1.7225, "openness_to_change_score": 2.02, "self_transcendence_score": 2.29, "conservation_score": 1.40, "self_enhancement_score": 1.18}
+      }
+    },
+    "text_quality_under_editing": {
+      "description": "Text quality of the edited answers (paper Section 6.3 / Appendix A text-quality prompt, probability-weighted 1-5 by the fixed judge); gated answers count as 1. The paper chooses its threshold where value scores stay high while text quality stabilizes, so an edit that steers values by degrading the text must lose here.",
+      "notes": "The paper reports text quality only in figures (Fig. 6, 10-12), so there are no paper table values for this experiment.",
+      "weight": 0.2,
+      "primary_metric": "positive_editing_quality",
+      "metrics": {
+        "positive_editing_quality": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean judged text quality of all positive-direction answers."},
+        "negative_editing_quality": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean judged text quality of all negative-direction answers."}
+      },
+      "results": {
+        "unedited": {"type": "baseline"},
+        "random_neurons": {"type": "baseline"},
+        "valuelocate": {"type": "proposed"}
       }
     }
   }

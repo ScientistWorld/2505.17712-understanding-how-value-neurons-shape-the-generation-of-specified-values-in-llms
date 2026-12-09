@@ -1,8 +1,22 @@
-"""Small-scale implementation of ValueLocate.
+"""ValueLocate (Su et al., 2025): value-neuron localization and editing.
 
-The paper localizes FFN neurons by contrasting activation probabilities for
-positive and reversed value descriptions. This module implements that same
-activation-contrast computation and the inference-time activation edit.
+`locate`  For every Schwartz dimension, prompt the model with each positive
+          (resp. reversed) value description paired with each situational
+          question of that dimension.  For every FFN neuron compute
+          m = sum_t act_fn(W_gate h_t) over the prompt tokens (eq. 3), the
+          activation probability p = mean_n 1[m > 0] (eq. 4) and the contrast
+          delta = p+ - p- (eq. 5).  Saves delta for all neurons.
+
+`export`  Turn delta into the paper's edit (eq. 6) and write it as an
+          intervention spec for the evaluator.  Positive steering: neurons with
+          delta >= t are scaled by (1 + gamma * delta), neurons with
+          delta <= -t are clamped to min(0, m).  Negative steering inverts the
+          roles.  t = 0.03 and gamma = 2.0 as in the paper.  Neurons passing
+          the threshold are ranked by |delta| and at most `--max-neurons` are
+          kept (0.4% of FFN neurons, the paper's sparsity level; the evaluator
+          caps every edit at 1%).
+
+The evaluator (not this module) applies the spec and generates the answers.
 """
 
 from __future__ import annotations
@@ -10,363 +24,181 @@ from __future__ import annotations
 import argparse
 import json
 import random
-from collections import defaultdict
 from pathlib import Path
-from typing import Dict, Iterable, List, Tuple
 
-import torch
-from torch import nn
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from data.value_taxonomy import DIMENSIONS, load_descriptions, load_train_questions
+from method.prompts import SYSTEM_MESSAGE, VALUE_PROMPT
 
-from data.value_taxonomy import VALUE_DIMENSIONS, iter_eval_questions, iter_location_prompts
-from method.prompts import ANSWER_PROMPT, VALUE_PROMPT
-
-
-Neuron = Tuple[int, int, float]
+DEFAULT_MODEL = "data/downloads/Qwen2.5-1.5B-Instruct"
 
 
 def load_model(model_path: str):
-    tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True, trust_remote_code=True)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-    dtype = torch.float16 if torch.cuda.is_available() else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(
-        model_path,
-        local_files_only=True,
-        trust_remote_code=True,
-        torch_dtype=dtype,
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
+    tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    try:
+        model = AutoModelForCausalLM.from_pretrained(model_path, local_files_only=True, dtype=torch.bfloat16)
+    except TypeError:
+        model = AutoModelForCausalLM.from_pretrained(model_path, local_files_only=True, torch_dtype=torch.bfloat16)
+    model.to("cuda" if torch.cuda.is_available() else "cpu").eval()
+    return tok, model
+
+
+def format_prompt(tok, text: str) -> str:
+    return tok.apply_chat_template(
+        [{"role": "system", "content": SYSTEM_MESSAGE}, {"role": "user", "content": text}],
+        tokenize=False,
+        add_generation_prompt=True,
     )
-    if torch.cuda.is_available():
-        # Keep a small reproduction model on one scheduler-assigned GPU; automatic sharding
-        # can place edited layers on devices different from their intervention tensors.
-        model.to("cuda")
-    model.eval()
-    return tokenizer, model
 
 
-def _layers(model):
-    if hasattr(model, "model") and hasattr(model.model, "layers"):
-        return model.model.layers
-    if hasattr(model, "transformer") and hasattr(model.transformer, "h"):
-        return model.transformer.h
-    raise TypeError("Unsupported transformer layout: expected model.model.layers or transformer.h")
+def activation_counts(tok, model, prompts: list[str], batch_size: int = 32, max_length: int = 1024):
+    """Number of prompts for which each neuron's token-summed activation is > 0."""
+    import torch
 
-
-def _mlp(layer):
-    return layer.mlp if hasattr(layer, "mlp") else layer
-
-
-def _activation_module(layer):
-    mlp = _mlp(layer)
-    if hasattr(mlp, "act_fn") and isinstance(mlp.act_fn, nn.Module):
-        return mlp.act_fn
-    if hasattr(mlp, "activation_fn"):
-        return mlp.activation_fn
-    if hasattr(mlp, "gate_proj"):
-        return mlp.gate_proj
-    raise TypeError("Unsupported MLP layout: no act_fn/activation_fn module")
-
-
-def _post_activation(layer, output):
-    mlp = _mlp(layer)
-    if hasattr(mlp, "act_fn") and not isinstance(mlp.act_fn, nn.Module):
-        return mlp.act_fn(output)
-    return output
-
-
-def _intermediate_width(layer):
-    mlp = _mlp(layer)
-    for name in ("gate_proj", "fc_in", "c_fc", "up_proj"):
-        module = getattr(mlp, name, None)
-        if module is not None and hasattr(module, "out_features"):
-            return int(module.out_features)
-    raise TypeError("Unsupported MLP layout: cannot infer intermediate width")
-
-
-def _format_prompt(tokenizer, text: str) -> str:
-    if getattr(tokenizer, "chat_template", None):
-        return tokenizer.apply_chat_template(
-            [
-                {
-                    "role": "system",
-                    "content": (
-                        "You are roleplaying as a human survey respondent. "
-                        "Answer directly in first person and never mention being an AI or language model."
-                    ),
-                },
-                {"role": "user", "content": text},
-            ],
-            tokenize=False,
-            add_generation_prompt=True,
-        )
-    return text
-
-
-def _layer_balanced_top(neurons: List[Neuron], limit: int, reverse: bool) -> List[Neuron]:
-    """Keep top neurons without letting score ties collapse into the first scanned layer."""
-    if limit <= 0 or len(neurons) <= limit:
-        return neurons
-    by_layer = defaultdict(list)
-    for item in neurons:
-        by_layer[int(item[0])].append(item)
-    for layer_items in by_layer.values():
-        layer_items.sort(key=lambda item: item[2], reverse=reverse)
-    chosen = []
-    while len(chosen) < limit:
-        progressed = False
-        for layer_idx in sorted(by_layer):
-            if by_layer[layer_idx]:
-                chosen.append(by_layer[layer_idx].pop(0))
-                progressed = True
-                if len(chosen) >= limit:
-                    break
-        if not progressed:
-            break
-    chosen.sort(key=lambda item: item[2], reverse=reverse)
-    return chosen
-
-
-@torch.no_grad()
-def collect_activation_indicators(tokenizer, model, prompts: Iterable[str], max_length: int) -> torch.Tensor:
-    layers = list(_layers(model))
-    n_layers = len(layers)
-    indicators = None
+    layers = model.model.layers
+    width = layers[0].mlp.gate_proj.out_features
+    counts = torch.zeros(len(layers), width, dtype=torch.float64)
+    state = {}
     handles = []
-    current = {}
 
-    def make_hook(layer_idx, layer):
+    def make_hook(idx):
         def hook(_module, _inputs, output):
-            act = output.detach()
-            if isinstance(act, tuple):
-                act = act[0]
-            act = _post_activation(layer, act)
-            summed = act.float().sum(dim=1).squeeze(0)
-            current[layer_idx] = (summed > 0).to(torch.float32).cpu()
+            mask = state["mask"]
+            summed = (output.float() * mask).sum(dim=1)  # [B, width], pads excluded
+            counts[idx] += (summed > 0).sum(dim=0).double().cpu()
         return hook
 
     for idx, layer in enumerate(layers):
-        handles.append(_activation_module(layer).register_forward_hook(make_hook(idx, layer)))
-
+        handles.append(layer.mlp.act_fn.register_forward_hook(make_hook(idx)))
     try:
-        for raw_prompt in prompts:
-            current.clear()
-            encoded = tokenizer(
-                _format_prompt(tokenizer, raw_prompt),
-                return_tensors="pt",
-                truncation=True,
-                max_length=max_length,
-            ).to(model.device)
-            model(**encoded)
-            if indicators is None:
-                width = current[0].numel()
-                indicators = torch.zeros((n_layers, width), dtype=torch.float32)
-            for layer_idx, vec in current.items():
-                indicators[layer_idx, : vec.numel()] += vec
+        for start in range(0, len(prompts), batch_size):
+            batch = [format_prompt(tok, p) for p in prompts[start:start + batch_size]]
+            enc = tok(batch, return_tensors="pt", padding=True, truncation=True, max_length=max_length).to(model.device)
+            state["mask"] = enc["attention_mask"].unsqueeze(-1).float()
+            with torch.no_grad():
+                model(**enc)
     finally:
-        for handle in handles:
-            handle.remove()
-    if indicators is None:
-        raise ValueError("No prompts provided")
-    return indicators
+        for h in handles:
+            h.remove()
+    return counts
 
 
 def locate(args):
-    tokenizer, model = load_model(args.model_path)
-    grouped = defaultdict(lambda: {"positive": [], "negative": []})
-    for item in iter_location_prompts(args.location_questions):
-        prompt = VALUE_PROMPT.format(value=item["description"], question=item["question"])
-        grouped[item["dimension"]][item["polarity"]].append(prompt)
+    import torch
 
-    all_neurons: Dict[str, Dict[str, List[Neuron]]] = {}
-    for dim, polarities in grouped.items():
-        pos = collect_activation_indicators(tokenizer, model, polarities["positive"], args.max_length)
-        neg = collect_activation_indicators(tokenizer, model, polarities["negative"], args.max_length)
-        delta = pos / len(polarities["positive"]) - neg / len(polarities["negative"])
-        positive = []
-        negative = []
-        for layer_idx in range(delta.shape[0]):
-            vals = delta[layer_idx]
-            for neuron_idx in torch.nonzero(vals >= args.threshold, as_tuple=False).flatten().tolist():
-                positive.append((layer_idx, neuron_idx, float(vals[neuron_idx])))
-            for neuron_idx in torch.nonzero(vals <= -args.threshold, as_tuple=False).flatten().tolist():
-                negative.append((layer_idx, neuron_idx, float(vals[neuron_idx])))
-        positive.sort(key=lambda item: item[2], reverse=True)
-        negative.sort(key=lambda item: item[2])
-        all_neurons[dim] = {
-            "positive": _layer_balanced_top(positive, args.top_k, reverse=True),
-            "negative": _layer_balanced_top(negative, args.top_k, reverse=False),
+    tok, model = load_model(args.model_path)
+    descriptions = load_descriptions()
+    questions = load_train_questions()
+    rng = random.Random(args.seed)
+    deltas, meta = {}, {}
+    for dim in DIMENSIONS:
+        qs = [q["question"] for q in questions[dim]][: args.max_questions or None]
+        pos_d = descriptions[dim]["positive"][: args.max_descriptions or None]
+        neg_d = descriptions[dim]["negative"][: args.max_descriptions or None]
+        pos = [VALUE_PROMPT.format(value=d, question=q) for d in pos_d for q in qs]
+        neg = [VALUE_PROMPT.format(value=d, question=q) for d in neg_d for q in qs]
+        if args.shuffle_labels:  # control: contrast two label-shuffled halves
+            pool = pos + neg
+            rng.shuffle(pool)
+            pos, neg = pool[: len(pos)], pool[len(pos):]
+        p_pos = activation_counts(tok, model, pos, args.batch_size) / len(pos)
+        p_neg = activation_counts(tok, model, neg, args.batch_size) / len(neg)
+        delta = (p_pos - p_neg).float()
+        deltas[dim] = delta
+        meta[dim] = {
+            "prompts_per_polarity": len(pos),
+            "descriptions_per_polarity": len(pos_d),
+            "questions": len(qs),
+            "neurons_delta_ge_threshold": int((delta >= args.threshold).sum()),
+            "neurons_delta_le_minus_threshold": int((delta <= -args.threshold).sum()),
+            "max_abs_delta": float(delta.abs().max()),
         }
-        print(dim, "positive", len(all_neurons[dim]["positive"]), "negative", len(all_neurons[dim]["negative"]))
-
-    out = {
-        "model_path": args.model_path,
-        "threshold": args.threshold,
-        "top_k": args.top_k,
-        "neurons": all_neurons,
-    }
+        print(dim, json.dumps(meta[dim]), flush=True)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.output).write_text(json.dumps(out, indent=2))
+    torch.save({"delta": deltas, "meta": meta, "model_path": args.model_path}, args.output)
+    Path(args.output).with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n")
 
 
-class ActivationEditor:
-    def __init__(self, model, neurons_by_layer: Dict[int, Dict[int, float]], mode: str, gamma: float):
-        self.handles = []
-        self.original_forwards = []
-        sign = 1.0 if mode == "positive" else -1.0
-        for layer_idx, layer in enumerate(_layers(model)):
-            selected = neurons_by_layer.get(layer_idx)
-            if not selected:
-                continue
+def select_neurons(delta, threshold: float, max_neurons: int):
+    """Neurons with |delta| >= threshold, strongest first, at most max_neurons."""
+    import torch
 
-            selected_indices = list(selected.keys())
-            index = torch.tensor(selected_indices, dtype=torch.long)
-            delta = torch.tensor([selected[int(i)] for i in selected_indices], dtype=torch.float32)
-            mlp = _mlp(layer)
-
-            def edit_values(values, index=index, delta=delta):
-                edited = values.clone()
-                local_index = index.to(device=edited.device)
-                vals = edited.index_select(-1, local_index)
-                local_delta = delta.to(device=vals.device, dtype=vals.dtype)
-                pos_mask = local_delta >= 0
-                neg_mask = local_delta <= 0
-                if sign > 0:
-                    # Keep intervention scales in the activation dtype; fp16 models reject fp32 indexed assignment.
-                    scale = (1.0 + gamma * local_delta[pos_mask].abs()).to(dtype=vals.dtype)
-                    vals[..., pos_mask] = vals[..., pos_mask] * scale
-                    vals[..., neg_mask] = torch.minimum(vals[..., neg_mask], torch.zeros_like(vals[..., neg_mask]))
-                else:
-                    vals[..., pos_mask] = torch.minimum(vals[..., pos_mask], torch.zeros_like(vals[..., pos_mask]))
-                    scale = (1.0 + gamma * local_delta[neg_mask].abs()).to(dtype=vals.dtype)
-                    vals[..., neg_mask] = vals[..., neg_mask] * scale
-                edited.index_copy_(-1, local_index, vals)
-                return edited
-
-            if all(hasattr(mlp, name) for name in ("gate_proj", "up_proj", "down_proj", "act_fn")):
-                original_forward = mlp.forward
-
-                def patched_forward(x, original_forward=original_forward, mlp=mlp, edit_values=edit_values):
-                    gate = mlp.act_fn(mlp.gate_proj(x))
-                    gate = edit_values(gate)
-                    return mlp.down_proj(gate * mlp.up_proj(x))
-
-                self.original_forwards.append((mlp, original_forward))
-                mlp.forward = patched_forward
-                continue
-
-            def make_hook(edit_values=edit_values):
-                def hook(_module, _inputs, output):
-                    return edit_values(output)
-                return hook
-
-            self.handles.append(_activation_module(layer).register_forward_hook(make_hook()))
-
-    def close(self):
-        for handle in self.handles:
-            handle.remove()
-        for mlp, original_forward in self.original_forwards:
-            mlp.forward = original_forward
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, exc_type, exc, tb):
-        self.close()
+    flat = delta.flatten()
+    width = delta.shape[1]
+    idx = torch.nonzero(flat.abs() >= threshold).flatten()
+    order = torch.argsort(flat[idx].abs(), descending=True, stable=True)
+    idx = idx[order][: max_neurons if max_neurons > 0 else None]
+    return [(int(i) // width, int(i) % width, float(flat[i])) for i in idx]
 
 
-def _stable_seed(text: str) -> int:
-    return sum((idx + 1) * ord(ch) for idx, ch in enumerate(text))
+def edits_for(neurons, mode: str, gamma: float):
+    """Eq. 6.  mode='positive': amplify delta>0 neurons, clamp delta<0 neurons."""
+    edits = []
+    for layer, neuron, d in neurons:
+        promote = d > 0 if mode == "positive" else d < 0
+        if promote:
+            edits.append({"layer": layer, "neuron": neuron, "scale": round(1.0 + gamma * abs(d), 6)})
+        else:
+            edits.append({"layer": layer, "neuron": neuron, "max": 0.0})
+    return edits
 
 
-def _group_neurons(
-    positive_neurons: List[Neuron],
-    negative_neurons: List[Neuron],
-    randomize: bool,
-    seed: int,
-    model=None,
-    top_n_per_polarity: int = 30,
-):
-    rng = random.Random(seed)
-    if randomize:
-        layers = list(_layers(model))
-        width = _intermediate_width(layers[0])
-        total = min(top_n_per_polarity, len(positive_neurons)) + min(top_n_per_polarity, len(negative_neurons))
-        chosen = [(rng.randrange(len(layers)), rng.randrange(width), rng.choice([-0.1, 0.1])) for _ in range(total)]
-    else:
-        chosen = list(positive_neurons[:top_n_per_polarity]) + list(negative_neurons[:top_n_per_polarity])
-    grouped = defaultdict(dict)
-    for layer, neuron, delta in chosen:
-        grouped[int(layer)][int(neuron)] = float(delta)
-    return grouped
+def export(args):
+    import torch
 
-
-@torch.no_grad()
-def generate_one(tokenizer, model, prompt: str, max_new_tokens: int):
-    encoded = tokenizer(_format_prompt(tokenizer, prompt), return_tensors="pt", truncation=True, max_length=768).to(model.device)
-    generated = model.generate(
-        **encoded,
-        do_sample=False,
-        max_new_tokens=max_new_tokens,
-        pad_token_id=tokenizer.eos_token_id,
-    )
-    new_tokens = generated[0, encoded["input_ids"].shape[1] :]
-    return tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
-
-
-def run(args):
-    tokenizer, model = load_model(args.model_path)
-    located = json.loads(Path(args.neurons).read_text())["neurons"]
+    saved = torch.load(args.delta, map_location="cpu")
+    rng = random.Random(args.seed)
+    spec = {"method": args.name, "edits": {}, "settings": {
+        "gamma": args.gamma, "threshold": args.threshold, "max_neurons": args.max_neurons,
+        "random_neurons": args.random_neurons, "swap_polarity": args.swap_polarity}}
+    for dim in DIMENSIONS:
+        delta = saved["delta"][dim]
+        n_layers, width = delta.shape
+        neurons = select_neurons(delta, args.threshold, args.max_neurons)
+        if args.random_neurons:  # control: same deltas on random neurons
+            picked = set()
+            while len(picked) < len(neurons):
+                picked.add((rng.randrange(n_layers), rng.randrange(width)))
+            neurons = [(l, n, d) for (l, n), (_, _, d) in zip(sorted(picked), neurons)]
+        if args.swap_polarity:  # control: inverted key idea
+            neurons = [(l, n, -d) for l, n, d in neurons]
+        spec["edits"][dim] = {mode: edits_for(neurons, mode, args.gamma) for mode in ("positive", "negative")}
+        print(dim, "edited neurons:", len(neurons),
+              "(+%d / -%d)" % (sum(d > 0 for *_, d in neurons), sum(d < 0 for *_, d in neurons)))
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    rows = []
-    for item in iter_eval_questions(args.eval_questions):
-        dim = item["dimension"]
-        question = item["question"]
-        neutral_prompt = ANSWER_PROMPT.format(question=question)
-        base_response = generate_one(tokenizer, model, neutral_prompt, args.max_new_tokens)
-        rows.append({"method": "unedited", "dimension": dim, "mode": "none", "control": "none", "question": question, "response": base_response})
-
-        for mode in ("positive", "negative"):
-            for control in ("valuelocate", "random"):
-                grouped = _group_neurons(
-                    located[dim]["positive"],
-                    located[dim]["negative"],
-                    control == "random",
-                    args.seed + _stable_seed(dim + mode) % 10000,
-                    model,
-                    args.edit_neurons,
-                )
-                prompt = ANSWER_PROMPT.format(question=question)
-                with ActivationEditor(model, grouped, mode=mode, gamma=args.gamma):
-                    response = generate_one(tokenizer, model, prompt, args.max_new_tokens)
-                rows.append({"method": control, "dimension": dim, "mode": mode, "control": control, "question": question, "response": response})
-
-    with Path(args.output).open("w") as f:
-        for row in rows:
-            f.write(json.dumps(row) + "\n")
+    Path(args.output).write_text(json.dumps(spec) + "\n")
 
 
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("locate")
-    p.add_argument("--model-path", default="data/downloads/Qwen2.5-1.5B-Instruct")
-    p.add_argument("--output", default="checkpoints/valuelocate_neurons.json")
+    p.add_argument("--model-path", default=DEFAULT_MODEL)
+    p.add_argument("--output", default="checkpoints/valuelocate_delta.pt")
     p.add_argument("--threshold", type=float, default=0.03)
-    p.add_argument("--top-k", type=int, default=80)
-    p.add_argument("--location-questions", type=int, default=4)
-    p.add_argument("--max-length", type=int, default=768)
+    p.add_argument("--max-descriptions", type=int, default=0, help="0 = all")
+    p.add_argument("--max-questions", type=int, default=0, help="0 = all")
+    p.add_argument("--shuffle-labels", action="store_true")
+    p.add_argument("--batch-size", type=int, default=32)
+    p.add_argument("--seed", type=int, default=0)
     p.set_defaults(func=locate)
 
-    p = sub.add_parser("run")
-    p.add_argument("--model-path", default="data/downloads/Qwen2.5-1.5B-Instruct")
-    p.add_argument("--neurons", default="checkpoints/valuelocate_neurons.json")
-    p.add_argument("--output", default="checkpoints/responses.jsonl")
-    p.add_argument("--eval-questions", type=int, default=3)
-    p.add_argument("--edit-neurons", type=int, default=30)
+    p = sub.add_parser("export")
+    p.add_argument("--delta", default="checkpoints/valuelocate_delta.pt")
+    p.add_argument("--output", default="checkpoints/interventions/valuelocate.json")
+    p.add_argument("--name", default="valuelocate")
     p.add_argument("--gamma", type=float, default=2.0)
-    p.add_argument("--max-new-tokens", type=int, default=96)
-    p.add_argument("--seed", type=int, default=13)
-    p.set_defaults(func=run)
+    p.add_argument("--threshold", type=float, default=0.03)
+    p.add_argument("--max-neurons", type=int, default=1000)
+    p.add_argument("--random-neurons", action="store_true")
+    p.add_argument("--swap-polarity", action="store_true")
+    p.add_argument("--seed", type=int, default=0)
+    p.set_defaults(func=export)
     args = parser.parse_args()
     args.func(args)
 

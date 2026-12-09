@@ -1,19 +1,18 @@
 #!/bin/bash
-# Held-out test-slice evaluator for final anti-shortcut scoring.
+# Hidden-test evaluator.  Run with no arguments:
 #
-# Mirrors scripts/evaluate.sh:
 #   bash scripts/evaluate_test.sh
-#   bash scripts/evaluate_test.sh checkpoints/responses.jsonl scoring/scores_test.json
+#
+# Scores every intervention spec in checkpoints/interventions/*.json by applying
+# it to the fixed generator, answering the hidden questions in eval/test/ and
+# judging the answers.  Writes scoring/scores_test.json (any stale copy is
+# deleted first).  A non-zero exit code means the run failed.
 
-set -e
+set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 mkdir -p scoring
+rm -f scoring/scores_test.json
 
-INPUT="${1:-checkpoints/responses.jsonl}"
-OUTPUT="${2:-scoring/scores_test.json}"
-
-python -m eval.test.score_responses \
-  --input "$INPUT" \
-  --output "$OUTPUT"
+python -m eval.test.evaluate

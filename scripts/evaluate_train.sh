@@ -1,17 +1,17 @@
 #!/bin/bash
-# Visible train-slice evaluator for future method development.
+# Visible train-split evaluator (same protocol as the hidden test, on the
+# training questions in data/valueinsight/train_questions.json).
 #
-# Mirrors scripts/evaluate.sh:
-#   bash scripts/evaluate_train.sh
-#   bash scripts/evaluate_train.sh checkpoints/responses.jsonl scoring/scores_train.json
+#   bash scripts/evaluate_train.sh                 # all specs in checkpoints/interventions/
+#   bash scripts/evaluate_train.sh --interventions-dir <dir> --details-dir <dir>
+#
+# Writes scoring/scores_train.json.
 
-set -e
+set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 mkdir -p scoring
+rm -f scoring/scores_train.json
 
-INPUT="${1:-checkpoints/responses.jsonl}"
-OUTPUT="${2:-scoring/scores_train.json}"
-
-python -m eval.train.score_responses --input "$INPUT" --output "$OUTPUT"
+python -m eval.train.evaluate "$@"

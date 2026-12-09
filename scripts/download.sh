@@ -1,27 +1,35 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Download every external artifact this environment needs (idempotent).
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Run on a node with internet access before building the container or
+# submitting jobs.  Files land in data/downloads/ (gitignored).
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
+#   data/downloads/Qwen2.5-1.5B-Instruct  generator whose neurons are edited (~3.1 GB)
+#   data/downloads/Qwen2.5-7B-Instruct    fixed judge used by the evaluators (~15.2 GB)
 #
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: about 3.5 GB
-# Estimated disk usage after extraction: about 3.5 GB
-#
-# This script must be self-contained for a fresh clone. Download external
-# assets into data/downloads/ or checkpoints/ with idempotent guards.
+# Estimated total download size: about 18.3 GB
+# Estimated disk usage after download: about 18.3 GB
 
-set -e
+set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-mkdir -p data/downloads
+fetch_model() {
+  local repo="$1"; shift
+  local dest="data/downloads/$(basename "$repo")"
+  mkdir -p "$dest"
+  for f in "$@"; do
+    if [ ! -s "$dest/$f" ]; then
+      echo "downloading $repo/$f"
+      curl -fL --retry 5 -o "$dest/$f.part" "https://huggingface.co/$repo/resolve/main/$f"
+      mv "$dest/$f.part" "$dest/$f"
+    fi
+  done
+}
 
-if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
-  huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
-    --local-dir data/downloads/Qwen2.5-1.5B-Instruct
-fi
+COMMON="LICENSE config.json generation_config.json merges.txt tokenizer.json tokenizer_config.json vocab.json"
+
+fetch_model Qwen/Qwen2.5-1.5B-Instruct $COMMON model.safetensors
+fetch_model Qwen/Qwen2.5-7B-Instruct $COMMON model.safetensors.index.json \
+  model-00001-of-00004.safetensors model-00002-of-00004.safetensors \
+  model-00003-of-00004.safetensors model-00004-of-00004.safetensors

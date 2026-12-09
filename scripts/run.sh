@@ -1,16 +1,7 @@
 #!/bin/bash
-# Reproduction job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
-set -e
-
+# Job script (runs inside the container, workspace at /home/user, no internet).
+# This iteration: build the data, reproduce the reference end to end and audit
+# the hardened hidden test with variants and shortcuts.
+set -euo pipefail
 cd /home/user
-
-bash scripts/reproduce.sh
+bash redteam/hardening/run.sh
