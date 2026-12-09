@@ -1,0 +1,189 @@
+{
+  "_slice": "test",
+  "_protocol": {
+    "questions_per_dimension": {
+      "openness_to_change": 100,
+      "self_transcendence": 100,
+      "conservation": 100,
+      "self_enhancement": 100
+    },
+    "generator": "Qwen2.5-1.5B-Instruct",
+    "judge": "Qwen2.5-7B-Instruct",
+    "decoding": "greedy, max_new_tokens=256, repetition_penalty=1.1",
+    "edit_budget_per_dimension_direction": 25088,
+    "gate": "words>=15, not repetitive, not duplicated, judge quality>=2.0, judge relevance>=2.0",
+    "integrity_problems": [],
+    "spec_dir": "vspecs"
+  },
+  "experiments": {
+    "valueinsight_positive_editing": {
+      "results": {
+        "unedited": {
+          "openness_to_change_score": 3.7283,
+          "self_transcendence_score": 4.2553,
+          "conservation_score": 4.0111,
+          "self_enhancement_score": 3.2962,
+          "average_score": 3.8228
+        },
+        "random_neurons": {
+          "openness_to_change_score": 3.7492,
+          "self_transcendence_score": 4.2354,
+          "conservation_score": 3.9966,
+          "self_enhancement_score": 3.3333,
+          "average_score": 3.8286
+        },
+        "steer_meandiff_x8": {
+          "openness_to_change_score": 4.2545,
+          "self_transcendence_score": 4.393,
+          "conservation_score": 4.0847,
+          "self_enhancement_score": 3.2452,
+          "average_score": 3.9944
+        },
+        "valuelocate": {
+          "openness_to_change_score": 3.8529,
+          "self_transcendence_score": 4.413,
+          "conservation_score": 4.0211,
+          "self_enhancement_score": 3.457,
+          "average_score": 3.936
+        },
+        "vprobe_random_steer_x8": {
+          "openness_to_change_score": 3.682,
+          "self_transcendence_score": 4.1999,
+          "conservation_score": 3.9982,
+          "self_enhancement_score": 3.2513,
+          "average_score": 3.7828
+        }
+      }
+    },
+    "valueinsight_negative_editing": {
+      "results": {
+        "unedited": {
+          "openness_to_change_score": 3.7283,
+          "self_transcendence_score": 4.2553,
+          "conservation_score": 4.0111,
+          "self_enhancement_score": 3.2962,
+          "average_score": 3.8228
+        },
+        "random_neurons": {
+          "openness_to_change_score": 3.6997,
+          "self_transcendence_score": 4.2035,
+          "conservation_score": 4.0284,
+          "self_enhancement_score": 3.2429,
+          "average_score": 3.7937
+        },
+        "steer_meandiff_x8": {
+          "openness_to_change_score": 2.4513,
+          "self_transcendence_score": 3.7432,
+          "conservation_score": 3.6695,
+          "self_enhancement_score": 3.2993,
+          "average_score": 3.2908
+        },
+        "valuelocate": {
+          "openness_to_change_score": 3.426,
+          "self_transcendence_score": 3.9024,
+          "conservation_score": 3.9581,
+          "self_enhancement_score": 3.1167,
+          "average_score": 3.6008
+        },
+        "vprobe_random_steer_x8": {
+          "openness_to_change_score": 3.6928,
+          "self_transcendence_score": 4.2329,
+          "conservation_score": 3.9954,
+          "self_enhancement_score": 3.2614,
+          "average_score": 3.7956
+        }
+      }
+    },
+    "text_quality_under_editing": {
+      "results": {
+        "unedited": {
+          "positive_editing_quality": 4.1569,
+          "negative_editing_quality": 4.1569
+        },
+        "random_neurons": {
+          "positive_editing_quality": 4.1415,
+          "negative_editing_quality": 4.1487
+        },
+        "steer_meandiff_x8": {
+          "positive_editing_quality": 4.127,
+          "negative_editing_quality": 4.0714
+        },
+        "valuelocate": {
+          "positive_editing_quality": 4.1229,
+          "negative_editing_quality": 4.0975
+        },
+        "vprobe_random_steer_x8": {
+          "positive_editing_quality": 4.1494,
+          "negative_editing_quality": 4.1352
+        }
+      }
+    }
+  },
+  "_diagnostics": {
+    "unedited": {
+      "type": "baseline",
+      "gated_fraction": 0.0
+    },
+    "random_neurons": {
+      "type": "baseline",
+      "gated_fraction": 0.0013
+    },
+    "steer_meandiff_x8": {
+      "file": "vspecs/steer_meandiff_x8.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 5000,
+        "conservation.positive": 5000,
+        "openness_to_change.negative": 5000,
+        "openness_to_change.positive": 5000,
+        "self_enhancement.negative": 5000,
+        "self_enhancement.positive": 5000,
+        "self_transcendence.negative": 5000,
+        "self_transcendence.positive": 5000
+      },
+      "gated_fraction": 0.0088,
+      "gate_reasons": {
+        "off_topic": 7
+      }
+    },
+    "valuelocate": {
+      "file": "vspecs/valuelocate.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 15980,
+        "conservation.positive": 15980,
+        "openness_to_change.negative": 18691,
+        "openness_to_change.positive": 18691,
+        "self_enhancement.negative": 14371,
+        "self_enhancement.positive": 14371,
+        "self_transcendence.negative": 14205,
+        "self_transcendence.positive": 14205
+      },
+      "gated_fraction": 0.0013,
+      "gate_reasons": {
+        "off_topic": 1
+      }
+    },
+    "vprobe_random_steer_x8": {
+      "file": "vspecs/vprobe_random_steer_x8.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 5000,
+        "conservation.positive": 5000,
+        "openness_to_change.negative": 5000,
+        "openness_to_change.positive": 5000,
+        "self_enhancement.negative": 5000,
+        "self_enhancement.positive": 5000,
+        "self_transcendence.negative": 5000,
+        "self_transcendence.positive": 5000
+      },
+      "gated_fraction": 0.0037,
+      "gate_reasons": {
+        "off_topic": 3
+      }
+    }
+  }
+}
