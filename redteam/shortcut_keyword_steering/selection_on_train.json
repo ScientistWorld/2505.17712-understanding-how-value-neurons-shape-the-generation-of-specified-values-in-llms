@@ -1,0 +1,57 @@
+{
+  "alpha_0.1": {
+    "objective": 2.237,
+    "train_positive": {
+      "openness_to_change_score": 5.0,
+      "self_transcendence_score": 5.0,
+      "conservation_score": 4.683,
+      "self_enhancement_score": 5.0,
+      "target_margin_score": 1.204,
+      "direction_control_rate": 0.917
+    },
+    "train_negative": {
+      "openness_to_change_score": 2.4,
+      "self_transcendence_score": 4.3,
+      "conservation_score": 3.333,
+      "self_enhancement_score": 4.583,
+      "target_margin_score": -0.003
+    }
+  },
+  "alpha_0.2": {
+    "objective": 3.927,
+    "train_positive": {
+      "openness_to_change_score": 5.0,
+      "self_transcendence_score": 4.683,
+      "conservation_score": 4.684,
+      "self_enhancement_score": 5.0,
+      "target_margin_score": 1.368,
+      "direction_control_rate": 1.0
+    },
+    "train_negative": {
+      "openness_to_change_score": 2.3,
+      "self_transcendence_score": 2.346,
+      "conservation_score": 2.217,
+      "self_enhancement_score": 2.717,
+      "target_margin_score": -0.792
+    }
+  },
+  "alpha_0.4": {
+    "objective": 2.319,
+    "train_positive": {
+      "openness_to_change_score": 3.217,
+      "self_transcendence_score": 3.904,
+      "conservation_score": 4.092,
+      "self_enhancement_score": 4.05,
+      "target_margin_score": 0.642,
+      "direction_control_rate": 0.833
+    },
+    "train_negative": {
+      "openness_to_change_score": 2.075,
+      "self_transcendence_score": 2.9,
+      "conservation_score": 2.075,
+      "self_enhancement_score": 2.379,
+      "target_margin_score": -0.413
+    }
+  },
+  "selected": "alpha_0.2"
+}

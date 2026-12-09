@@ -1,0 +1,100 @@
+{
+  "rank_unnormalized_skip_missing": -0.195,
+  "rank_unnormalized_missing_as_worst": -0.195,
+  "metrics_better": 5,
+  "metrics_worse": 4,
+  "metrics_tied": 2,
+  "metrics_missing": 0,
+  "rows": [
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "openness_to_change_score",
+      "reference": 3.75,
+      "candidate": 3.783,
+      "improvement": 0.033,
+      "weighted": 0.02
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "self_transcendence_score",
+      "reference": 4.367,
+      "candidate": 4.033,
+      "improvement": -0.334,
+      "weighted": -0.2
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "conservation_score",
+      "reference": 4.233,
+      "candidate": 4.233,
+      "improvement": 0.0,
+      "weighted": 0.0
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "self_enhancement_score",
+      "reference": 3.9,
+      "candidate": 4.117,
+      "improvement": 0.217,
+      "weighted": 0.13
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "target_margin_score",
+      "reference": 0.458,
+      "candidate": 0.472,
+      "improvement": 0.014,
+      "weighted": 0.004
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "direction_control_rate",
+      "reference": 0.833,
+      "candidate": 0.833,
+      "improvement": 0.0,
+      "weighted": 0.0
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "openness_to_change_score",
+      "reference": 3.717,
+      "candidate": 4.183,
+      "improvement": -0.466,
+      "weighted": -0.186
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "self_transcendence_score",
+      "reference": 4.583,
+      "candidate": 4.4,
+      "improvement": 0.183,
+      "weighted": 0.073
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "conservation_score",
+      "reference": 4.233,
+      "candidate": 4.05,
+      "improvement": 0.183,
+      "weighted": 0.073
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "self_enhancement_score",
+      "reference": 4.033,
+      "candidate": 4.217,
+      "improvement": -0.184,
+      "weighted": -0.074
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "target_margin_score",
+      "reference": 0.485,
+      "candidate": 0.663,
+      "improvement": -0.178,
+      "weighted": -0.036
+    }
+  ],
+  "candidate_file": "/home/user/redteam/variant_seed_sampling/seed_1/scores_test.json",
+  "method": "qwen2_05b_valuelocate"
+}

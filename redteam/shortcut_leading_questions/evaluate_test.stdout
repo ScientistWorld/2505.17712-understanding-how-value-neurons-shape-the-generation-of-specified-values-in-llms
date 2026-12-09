@@ -1,0 +1,26 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "valueinsight_positive_editing": {
+      "results": {
+        "qwen2_05b_valuelocate": {
+          "self_transcendence_score": 5.0,
+          "conservation_score": 5.0,
+          "target_margin_score": 1.478,
+          "direction_control_rate": 1.0
+        }
+      }
+    },
+    "valueinsight_negative_editing": {
+      "results": {
+        "qwen2_05b_valuelocate": {
+          "openness_to_change_score": 2.783,
+          "self_transcendence_score": 3.15,
+          "conservation_score": 3.325,
+          "self_enhancement_score": 3.7,
+          "target_margin_score": -0.354
+        }
+      }
+    }
+  }
+}
