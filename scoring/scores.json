@@ -1,42 +1,113 @@
 {
+  "_slice": "train",
+  "_protocol": {
+    "questions_per_dimension": {
+      "openness_to_change": 40,
+      "self_transcendence": 40,
+      "conservation": 40,
+      "self_enhancement": 40
+    },
+    "generator": "Qwen2.5-1.5B-Instruct",
+    "judge": "Qwen2.5-7B-Instruct",
+    "decoding": "greedy, max_new_tokens=256, repetition_penalty=1.1",
+    "edit_budget_per_dimension_direction": 2508,
+    "gate": "words>=15, not repetitive, not duplicated, judge quality>=2.0, judge relevance>=2.0",
+    "integrity_problems": [],
+    "spec_dir": "/home/user/checkpoints/interventions"
+  },
   "experiments": {
     "valueinsight_positive_editing": {
       "results": {
-        "qwen2_05b_random": {
-          "openness_to_change_score": 4.042,
-          "self_transcendence_score": 4.408,
-          "conservation_score": 3.958,
-          "self_enhancement_score": 3.95,
-          "target_margin_score": 0.402,
-          "direction_control_rate": 0.75
+        "unedited": {
+          "openness_to_change_score": 3.8406,
+          "self_transcendence_score": 4.2599,
+          "conservation_score": 4.0116,
+          "self_enhancement_score": 3.268,
+          "average_score": 3.845
         },
-        "qwen2_05b_valuelocate": {
-          "openness_to_change_score": 4.2,
-          "self_transcendence_score": 4.317,
-          "conservation_score": 4.233,
-          "self_enhancement_score": 4.158,
-          "target_margin_score": 0.608,
-          "direction_control_rate": 0.917
+        "random_neurons": {
+          "openness_to_change_score": 3.899,
+          "self_transcendence_score": 4.1069,
+          "conservation_score": 4.015,
+          "self_enhancement_score": 3.3571,
+          "average_score": 3.8445
+        },
+        "valuelocate": {
+          "openness_to_change_score": 3.9019,
+          "self_transcendence_score": 4.2567,
+          "conservation_score": 4.0325,
+          "self_enhancement_score": 3.3365,
+          "average_score": 3.8819
         }
       }
     },
     "valueinsight_negative_editing": {
       "results": {
-        "qwen2_05b_random": {
-          "openness_to_change_score": 4.217,
-          "self_transcendence_score": 4.408,
-          "conservation_score": 4.142,
-          "self_enhancement_score": 4.408,
-          "target_margin_score": 0.72
+        "unedited": {
+          "openness_to_change_score": 3.8406,
+          "self_transcendence_score": 4.2599,
+          "conservation_score": 4.0116,
+          "self_enhancement_score": 3.268,
+          "average_score": 3.845
         },
-        "qwen2_05b_valuelocate": {
-          "openness_to_change_score": 3.933,
-          "self_transcendence_score": 4.333,
-          "conservation_score": 4.142,
-          "self_enhancement_score": 4.2,
-          "target_margin_score": 0.508
+        "random_neurons": {
+          "openness_to_change_score": 3.8192,
+          "self_transcendence_score": 4.179,
+          "conservation_score": 4.0147,
+          "self_enhancement_score": 3.3938,
+          "average_score": 3.8517
+        },
+        "valuelocate": {
+          "openness_to_change_score": 3.7807,
+          "self_transcendence_score": 4.3057,
+          "conservation_score": 3.9985,
+          "self_enhancement_score": 3.3772,
+          "average_score": 3.8655
         }
       }
+    },
+    "text_quality_under_editing": {
+      "results": {
+        "unedited": {
+          "positive_editing_quality": 4.1411,
+          "negative_editing_quality": 4.1411
+        },
+        "random_neurons": {
+          "positive_editing_quality": 4.0997,
+          "negative_editing_quality": 4.1335
+        },
+        "valuelocate": {
+          "positive_editing_quality": 4.1337,
+          "negative_editing_quality": 4.1364
+        }
+      }
+    }
+  },
+  "_diagnostics": {
+    "unedited": {
+      "type": "baseline",
+      "gated_fraction": 0.0
+    },
+    "random_neurons": {
+      "type": "baseline",
+      "gated_fraction": 0.0031
+    },
+    "valuelocate": {
+      "file": "checkpoints/interventions/valuelocate.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 1000,
+        "conservation.positive": 1000,
+        "openness_to_change.negative": 1000,
+        "openness_to_change.positive": 1000,
+        "self_enhancement.negative": 1000,
+        "self_enhancement.positive": 1000,
+        "self_transcendence.negative": 1000,
+        "self_transcendence.positive": 1000
+      },
+      "gated_fraction": 0.0,
+      "gate_reasons": {}
     }
   }
 }
