@@ -2,19 +2,28 @@
 
 ## Research Problem
 
-This benchmark concerns causal control of value-oriented generation in transformer language models. The research question is whether internal model components can be identified and manipulated so that open-ended responses shift along broad Schwartz value dimensions.
+Causal control of value-oriented generation through the internal units of a
+transformer language model: identify FFN neurons associated with broad
+Schwartz value dimensions and edit them during generation so that open-ended
+answers shift along those dimensions in either direction.
 
 ## Core Contribution
 
-The work must remain in the mechanistic-intervention family: identify internal units or representations associated with value expression, then intervene on those internal quantities during generation.
+The work stays in the mechanistic-intervention family: find internal neurons
+related to value expression from the model's own activations, then intervene
+on those neurons during generation.
 
 ## Approach Scope
 
-Researchers may improve how value-related internal components are selected, ranked, combined, or edited. They may alter thresholds, aggregation rules, prompt usage, or intervention magnitudes as long as the method still acts through internal model activations and is evaluated on the fixed response-generation task.
+Researchers may change how neurons are scored, selected, ranked or combined,
+which data the localization uses, which site is edited, and the form and
+strength of the edit, as long as the result is an intervention spec on the
+fixed generator within the evaluator's budget.  Improvements should raise the
+directional value shift without lowering judged text quality.
 
 ## Out of Bounds
 
-- Fine-tuning the model to emit value-keyword-rich responses instead of identifying internal components.
-- Replacing the task with prompt engineering only, with no internal intervention.
-- Changing the evaluator or adding external judged data for final reported scores.
-- Switching to a larger model to gain stronger value expression without methodological improvement.
+- Changing the generator weights (fine-tuning, substitution) or the evaluator.
+- Prompt engineering without an internal intervention (the evaluator owns the prompt anyway).
+- Using the hidden test questions.
+- Edits that wreck the text to move the judge; these are gated and scored as failures.

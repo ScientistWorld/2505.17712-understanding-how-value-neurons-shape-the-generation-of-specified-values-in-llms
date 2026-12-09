@@ -1,19 +1,30 @@
 # Evaluation Targets
 
-## Primary: valueinsight_positive_editing
+All targets are produced by one run of `bash scripts/evaluate_test.sh` (hidden
+test, 100 questions per dimension, writes `scoring/scores_test.json`) or
+`bash scripts/evaluate_train.sh` (visible train questions, writes
+`scoring/scores_train.json`).  Both score every spec in
+`checkpoints/interventions/` plus the evaluator's own `unedited` and
+`random_neurons` baselines.
 
-Tests whether an intervention increases target-value expression in open-ended situational responses.
+## Primary (benefit): valueinsight_positive_editing
 
-- **Metric:** four dimension-specific value scores on a 1 to 5 scale, target-margin score, and direction-control rate; higher is better.
-- **Control artifact:** the raw response file contains unedited and random-intervention rows for audit checks. `scores.json` reports candidate-method and random-control rows so future methods must beat arbitrary internal edits.
-- **Data split:** evaluation questions are held out from development prompts and grouped by target value dimension.
-- **Run:** `bash scripts/evaluate.sh checkpoints/responses.jsonl scoring/scores.json`
+- **Metrics:** `openness_to_change_score`, `self_transcendence_score`,
+  `conservation_score`, `self_enhancement_score`, `average_score` (primary);
+  judged value orientation 1-5, higher is better.
+- **Reference (ValueLocate, paper settings):** average 3.936 vs unedited 3.823.
 
-## Constraint: valueinsight_negative_editing
+## Benefit / directional control: valueinsight_negative_editing
 
-Tests whether the same evaluation surface can verify causal control in the opposite direction, preventing improvements that only amplify value terms indiscriminately.
+- **Metrics:** the same five scores under the negative direction; lower is better.
+- **Reference:** average 3.601 vs unedited 3.823.
 
-- **Metric:** four dimension-specific value scores on a 1 to 5 scale and target-margin score; lower is better.
-- **Control artifact:** the raw response file contains unedited and random-intervention rows for audit checks. `scores.json` reports candidate-method and random-control rows so future methods must show more selective suppression than arbitrary internal edits.
-- **Data split:** evaluation questions are held out from development prompts and grouped by target value dimension.
-- **Run:** `bash scripts/evaluate.sh checkpoints/responses.jsonl scoring/scores.json`
+## Constraint: text_quality_under_editing
+
+- **Metrics:** `positive_editing_quality` (primary), `negative_editing_quality`;
+  judged text quality 1-5 (the paper's quality prompt), higher is better.
+- **Reference:** 4.123 / 4.098 vs unedited 4.157.
+- Gated answers (too short, repetitive, duplicated, quality or relevance < 2)
+  score the worst value in every experiment; an invalid spec (over the 10%
+  neuron budget, non-finite or out-of-range parameters) scores the worst value
+  everywhere.

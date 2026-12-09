@@ -28,5 +28,10 @@
 - Fixed validation failure from comparing the local deterministic negative-editing scorer against paper absolute G-EVAL values.
 - Restored `target_margin_score` as the negative-editing primary gym metric and documented it as a local selectivity baseline.
 
+### [2026-12-09] - secondary_claims (hardening iteration)
+- Rebuilt the evaluation around intervention specs generated and judged inside the evaluator (fixed Qwen2.5-1.5B-Instruct generator, local Qwen2.5-7B-Instruct G-EVAL-style judge, 100 hidden questions per dimension, gate + text-quality constraint).
+- Reference restored to the paper's settings (every neuron with |delta| >= 3%, gamma 2): hidden test positive 3.936 / negative 3.601 vs unedited 3.823, quality 4.12 / 4.10 vs 4.16; positive > unedited > negative in all four dimensions; random neurons, shuffled labels, inverted polarity and fewer neurons all score below it beyond noise (paper Fig. 5/6 directions).
+- Not reproduced: the gamma dose-response (paper Fig. 3); Conservation shows no significant effect.  Details in `HARDENING.md`.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

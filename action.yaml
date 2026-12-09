@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening job 2: regenerate descriptions + 100 hidden questions/dim, ValueLocate with the paper's all-|delta|>=3% rule (pre-registered train-split fallback to top-1000), official train/test runs, then 18 variants/shortcuts (incl. mean-difference steering) through the hidden test with paired bootstrap ranks."
+notes: "Headroom job (~45 min): 5 stronger honest candidates (mean-difference steering x6/x8/x4 on 10k neurons, ValueLocate + steering x2/x4) scored on the train split; the train-selected one (pre-registered) plus all others scored on the hidden test with paired bootstrap ranks vs the reference."

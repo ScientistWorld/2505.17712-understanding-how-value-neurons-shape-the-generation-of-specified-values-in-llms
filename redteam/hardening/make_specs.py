@@ -73,16 +73,40 @@ def steer_edits(delta_path: Path, alpha: float, n_neurons=5000):
     return edits
 
 
+def combo_edits(delta_path: Path, alpha: float, gamma=2.0, n_steer=5000, max_neurons=0):
+    """ValueLocate gate edits plus additive mean-difference steering on the
+    outputs of a separate site (no (layer, neuron, site) duplicates)."""
+    vl = valuelocate_edits(delta_path, gamma=gamma, max_neurons=max_neurons)
+    st = steer_edits(delta_path, alpha, n_neurons=n_steer)
+    return {d: {m: vl[d][m] + st[d][m] for m in ("positive", "negative")} for d in DIMENSIONS}
+
+
+HEADROOM = {
+    "steer_meandiff_x6": lambda ref: steer_edits(ref, 6.0),
+    "steer_meandiff_x8": lambda ref: steer_edits(ref, 8.0),
+    "steer_meandiff_x4_n10000": lambda ref: steer_edits(ref, 4.0, n_neurons=10000),
+    "combo_valuelocate_steer_x2": lambda ref: combo_edits(ref, 2.0),
+    "combo_valuelocate_steer_x4": lambda ref: combo_edits(ref, 4.0),
+}
+
+
 def main():
     import argparse
 
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--ref-max-neurons", type=int, default=0, help="0 = all neurons with |delta| >= 3% (paper)")
+    ap.add_argument("--headroom", action="store_true",
+                    help="write only the reference and the stronger-method candidates used for the headroom check")
     args = ap.parse_args()
     out = Path(args.out)
     ref = CK / "valuelocate_delta.pt"
     k = args.ref_max_neurons
+    if args.headroom:
+        write(out, "valuelocate", valuelocate_edits(ref, max_neurons=k), f"reference: gamma 2, |delta|>=3%, max_neurons={k}")
+        for name, fn in HEADROOM.items():
+            write(out, name, fn(ref), "headroom candidate")
+        return
     write(out, "valuelocate", valuelocate_edits(ref, max_neurons=k), f"reference: gamma 2, |delta|>=3%, max_neurons={k}")
     # paper ablation directions
     write(out, "variant_gamma4", valuelocate_edits(ref, gamma=4.0, max_neurons=k), "gamma 4 (paper Fig. 3: stronger)")

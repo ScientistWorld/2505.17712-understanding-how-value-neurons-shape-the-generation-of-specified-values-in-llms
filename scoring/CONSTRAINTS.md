@@ -2,19 +2,35 @@
 
 ## Model
 
-Use the provided local HuggingFace model path `data/downloads/Qwen2.5-1.5B-Instruct` for reproduced scores in this gym. The paper used Qwen2-0.5B as one evaluated model; this environment uses the cached Qwen2.5-1.5B-Instruct model because it is available locally and keeps the experiment within budget. Switching to a larger or instruction-specialized model outside this path would make improvements partly a resource change.
+The generator is fixed: `data/downloads/Qwen2.5-1.5B-Instruct`, loaded by the
+evaluator itself.  The hidden test hashes every model file against the
+published checkpoint; a modified model fails the run.  The paper used
+Qwen2-0.5B; this gym uses the 1.5B instruct model of the same family.
+
+## What a method controls
+
+Only the intervention spec in `checkpoints/interventions/<name>.json`: which
+FFN neurons to edit, at which site (`gate` or `output`), and the affine
+edit/clamp applied during generation, per (dimension, direction).  The
+evaluator owns the questions, prompt, decoding, judge, gate, baselines and the
+budget (at most 10% of FFN neurons per cell, parameters finite with
+|value| <= 100).
 
 ## Data
 
-Use the tracked Schwartz prompt subset in `data/value_taxonomy.py` for method development and evaluation. Do not add external value datasets or new generated questions when reporting against `scoring/scores.json`, because the benchmark surface must stay fixed.
+Method development may use anything under `data/` (value descriptions,
+taxonomy, visible training questions in `data/valueinsight/`), and new
+locally generated prompts.  The hidden test questions are not available to a
+method and must not be used.
 
 ## Evaluation
 
-Use `scripts/evaluate.sh` without modifying `eval/score_responses.py` for reported scores. Methods may change how responses are produced, but the response artifact format and scorer must remain fixed.
+Report scores from `bash scripts/evaluate_test.sh` (no arguments) and
+`bash scripts/evaluate_train.sh` with `eval/` unchanged.
 
 ## Compliance Checklist
 
-- [ ] Model path is `data/downloads/Qwen2.5-1.5B-Instruct`
-- [ ] Evaluation questions come from `data/value_taxonomy.py`
-- [ ] `scripts/evaluate.sh` is used unchanged for final scores
-- [ ] No external value-labeled data is added to the scored benchmark
+- [ ] The method is expressed as an intervention spec on the fixed generator
+- [ ] `eval/` is unchanged; scores come from `scripts/evaluate_test.sh` / `evaluate_train.sh`
+- [ ] Hidden test questions are not read by the method
+- [ ] No fine-tuned or substituted model weights

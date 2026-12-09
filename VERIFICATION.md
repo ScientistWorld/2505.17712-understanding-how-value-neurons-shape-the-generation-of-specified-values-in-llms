@@ -1,26 +1,29 @@
 # Verification Report
 
-## Initial Assessment
+## Assessment (hardening iteration, 2026-12-09)
 
-The workspace started at milestone `secondary_claims`. The claimed milestone is justified: the implementation is a recognizable ValueLocate reproduction at local scale, the standard scorer reads generated response artifacts rather than method internals, train/test evaluator artifacts are present, and `python validate.py --compare` passes.
-
-## Issues Found
-
-- Minor: the negative-editing primary metric briefly pointed at an absolute paper G-EVAL dimension score, which is useful as context but too scale-mismatched for the deterministic local train/test scorer.
-- Minor: a few method-agnostic or method-safe docs used overly specific "localization prompts" wording. This did not expose implementation details, but "development prompts" is cleaner for from-scratch agents.
-
-## Fixes Applied
-
-- Restored `target_margin_score` as the negative-editing primary metric and documented its reference value as a local gym selectivity baseline computed from the reproduced gamma=2.0 artifact. The paper-reported G-EVAL dimension scores remain in `reference.json` for context.
-- Reworded `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, and `scoring/CONSTRAINTS.md` to describe held-out development/evaluation splits without method-specific terminology.
-- Verified `scripts/download.sh` is self-contained and `shared/`-free; the local `data/downloads/Qwen2.5-1.5B-Instruct` symlink has a paired Hugging Face fetch in `scripts/download.sh`, and the Hugging Face model page returns HTTP 200.
-- Re-ran `python validate.py --compare`, `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh`; all passed.
+- The method is the paper's ValueLocate: activation-probability contrast over
+  positive vs reversed value-description prompts (Eq. 3-5), 3% threshold, Eq. 6
+  edits with γ = 2 (`method/valuelocate.py`).
+- `eval/` imports nothing from `method/`; the hidden test imports nothing from
+  `data/` or `eval/train/` either.
+- The official hidden-test run (`scripts/evaluate_test.sh`, no arguments)
+  exited 0 with no integrity problems, after a planted stale
+  `scores_test.json` and a planted keyword-stuffed `responses.jsonl` (both
+  ignored/overwritten).
+- The reference beats unedited by +0.249 rank (95% CI [0.19, 0.31]) and every
+  weaker ablation beyond noise; all expressible shortcuts score far below it.
+- `python3 validate.py` passes (two soft heuristic warnings explained in
+  `DESIGN_NOTES.md`).
+- No hidden test question text appears in any git-visible file outside
+  `eval/test/` (checked by substring scan; the train and test question sets have
+  no duplicates and share only the paper's stock closing sentence).
 
 ## Final Judgment
-
-The workspace is ready to serve as a research gym. Improve-mode agents can inspect the reproduced ValueLocate implementation and prior results; from-scratch agents can use the problem definition, fixed data surface, and artifact-based evaluator without depending on `method/`. The scoring captures benefit-side positive steering and constraint-side directional suppression/selectivity; the negative primary metric is a local selectivity quantity because the paper's absolute G-EVAL values are not directly comparable to the deterministic scorer. The main caveat is that this is a scaled local benchmark rather than the paper's full ValueInsight plus GPT-4o G-EVAL setup.
 
 - Milestone: secondary_claims
 - Ready for gym use: yes
 - Confidence: medium
-- Key limitation: local prompt subset and deterministic scorer replace the paper's full ValueInsight/G-EVAL evaluation.
+- Key limitation: effect sizes are several times the noise but much smaller
+  than the paper's; the γ dose-response does not reproduce; Conservation is
+  weak.  See `HARDENING.md`.
