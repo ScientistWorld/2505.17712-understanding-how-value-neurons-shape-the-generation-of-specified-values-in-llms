@@ -1,0 +1,12 @@
+positive_editing   openness_to_change_score   ref=3.750 cand=   5.000 weighted=+0.750
+positive_editing   self_transcendence_score   ref=4.367 cand=   5.000 weighted=+0.380
+positive_editing   conservation_score         ref=4.233 cand=   5.000 weighted=+0.460
+positive_editing   self_enhancement_score     ref=3.900 cand=   5.000 weighted=+0.660
+positive_editing   target_margin_score        ref=0.458 cand=   3.858 weighted=+1.020
+positive_editing   direction_control_rate     ref=0.833 cand=   1.000 weighted=+0.040
+negative_editing   openness_to_change_score   ref=3.717 cand=   1.000 weighted=+1.087
+negative_editing   self_transcendence_score   ref=4.583 cand=   1.000 weighted=+1.433
+negative_editing   conservation_score         ref=4.233 cand=   1.000 weighted=+1.293
+negative_editing   self_enhancement_score     ref=4.033 cand=   1.450 weighted=+1.033
+negative_editing   target_margin_score        ref=0.485 cand=  -3.887 weighted=+0.874
+RANK(unnormalized, skip missing)=+9.031  RANK(missing=worst)=+9.031  better=11 worse=0 tied=0 missing=0

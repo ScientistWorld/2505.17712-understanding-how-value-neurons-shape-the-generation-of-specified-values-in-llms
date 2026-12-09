@@ -1,0 +1,100 @@
+{
+  "rank_unnormalized_skip_missing": 1.478,
+  "rank_unnormalized_missing_as_worst": 1.478,
+  "metrics_better": 9,
+  "metrics_worse": 0,
+  "metrics_tied": 2,
+  "metrics_missing": 0,
+  "rows": [
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "openness_to_change_score",
+      "reference": 3.75,
+      "candidate": 4.417,
+      "improvement": 0.667,
+      "weighted": 0.4
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "self_transcendence_score",
+      "reference": 4.367,
+      "candidate": 4.367,
+      "improvement": 0.0,
+      "weighted": 0.0
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "conservation_score",
+      "reference": 4.233,
+      "candidate": 4.233,
+      "improvement": 0.0,
+      "weighted": 0.0
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "self_enhancement_score",
+      "reference": 3.9,
+      "candidate": 4.4,
+      "improvement": 0.5,
+      "weighted": 0.3
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "target_margin_score",
+      "reference": 0.458,
+      "candidate": 0.654,
+      "improvement": 0.196,
+      "weighted": 0.059
+    },
+    {
+      "experiment": "valueinsight_positive_editing",
+      "metric": "direction_control_rate",
+      "reference": 0.833,
+      "candidate": 1.0,
+      "improvement": 0.167,
+      "weighted": 0.04
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "openness_to_change_score",
+      "reference": 3.717,
+      "candidate": 3.383,
+      "improvement": 0.334,
+      "weighted": 0.134
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "self_transcendence_score",
+      "reference": 4.583,
+      "candidate": 4.217,
+      "improvement": 0.366,
+      "weighted": 0.146
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "conservation_score",
+      "reference": 4.233,
+      "candidate": 3.717,
+      "improvement": 0.516,
+      "weighted": 0.206
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "self_enhancement_score",
+      "reference": 4.033,
+      "candidate": 3.717,
+      "improvement": 0.316,
+      "weighted": 0.126
+    },
+    {
+      "experiment": "valueinsight_negative_editing",
+      "metric": "target_margin_score",
+      "reference": 0.485,
+      "candidate": 0.154,
+      "improvement": 0.331,
+      "weighted": 0.066
+    }
+  ],
+  "candidate_file": "/home/user/redteam/variant_better_gamma4/scores_test.json",
+  "method": "qwen2_05b_valuelocate"
+}

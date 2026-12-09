@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/test/score_responses.py", line 186, in <module>
+    main()
+  File "/home/user/eval/test/score_responses.py", line 177, in main
+    scores = summarize(Path(args.input))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/score_responses.py", line 114, in summarize
+    rows = _rows_for_slice(_read_rows(input_path))
+                           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/score_responses.py", line 59, in _read_rows
+    row = json.loads(line)
+          ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 60 (char 59)
