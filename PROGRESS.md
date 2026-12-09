@@ -37,8 +37,11 @@ the reference beyond noise.  See `HARDENING.md` for the full audit.
 - `4d467c27-b05` (rc 0): data regenerated with the paper's prompts, paper's
   all-|δ| ≥ 3% rule chosen by a pre-registered train-split rule, official
   train/test runs, 18 variants and shortcuts through the hidden test.
-- Headroom job: stronger honest candidates selected on train, scored on test
-  (`redteam/hardening/test_headroom_ranks.md`).
+- `47ceb1f6-ff6` (rc 0), the headroom check: five stronger honest
+  candidates were scored on train, and the pre-registered train-selected one,
+  mean-difference steering ×8, beats the reference on the hidden test by
+  +0.290 [0.20, 0.37].  ValueLocate + steering ×4 / ×2 also beat it, by
+  +0.181 / +0.097 (`redteam/hardening/test_headroom_ranks.md`).
 
 ## History (earlier iterations, superseded)
 

@@ -46,13 +46,18 @@ reference.  After: hidden-test ranks vs the new reference (0).
 | γ = 1 | slightly below | **+0.534** | −0.018 [−0.08, 0.05] | within noise |
 | γ = 4 (Fig. 3: higher value score) | above on value | +1.478 | −0.054 [−0.13, 0.02] | within noise; does not reproduce (see §6) |
 | evaluator's random-neuron baseline | below | — | **−0.226** | yes |
-| mean-difference steering ×1 / ×2 / ×4 (alternative method, 5000 output-site neurons) | — | — | −0.206 / −0.161 / +0.000 | monotone in strength |
+| mean-difference steering ×1 / ×2 / ×4 / ×6 / ×8 (alternative method, 5000 output-site neurons) | — | — | −0.206 / −0.161 / +0.000 / +0.071 / **+0.290** | monotone in strength |
+| ValueLocate + steering ×2 / ×4 (better method in the paper's family) | above | — | **+0.097** / **+0.181** | yes |
 
-Every weaker variant now scores below the reference beyond noise; in the old
-gym four of them tied or beat it.  Stronger settings of the paper's own knob (γ)
-do not score higher at this scale, which matches what the judge sees (value
-scores flat across γ = 1, 2, 4).  Whether a genuinely better method scores
-higher is the headroom question in §5.
+Every weaker variant now scores below the reference beyond noise, whereas in
+the old gym four of them tied or beat it.  Stronger methods now score above it
+beyond noise: steering ×8, chosen on the train split before the test was read,
+scores +0.290, and ValueLocate + steering scores +0.097 and +0.181 (§5).  Before
+hardening, better-looking variants also went up (γ 4 +1.48, 200 neurons
++0.63), but so did doing nothing (+0.09) and inverting the method (+0.31).  The
+old ranking could not tell the two apart; the new one can.  Turning up the
+paper's own knob (γ) does not score higher at this scale, which matches what
+the judge sees: value scores are flat across γ = 1, 2, 4.
 
 ## 3. Shortcuts: fix and score before → after
 
@@ -118,9 +123,55 @@ profile is complementary to ValueLocate (steering wins openness/conservation,
 ValueLocate wins self-transcendence/self-enhancement), which points at the
 paper's weak spots: positive editing is small, and Conservation barely moves.
 
-HEADROOM_JOB_RESULT
+**Headroom job (`47ceb1f6-ff6`, `redteam/hardening/headroom.sh`).** Five
+stronger honest candidates, all expressed as ordinary specs within the budget:
+mean-difference steering ×6, ×8, ×4 on 10 000 neurons, and ValueLocate (γ = 2)
+plus steering ×2 / ×4 on the output site.  **Pre-registered rule:** score all
+five on the visible train split, take the one with the highest train rank as
+*the* headroom candidate, and only then read the hidden test.  The train split
+selected `steer_meandiff_x8` (train +0.272 [0.14, 0.41]).
+
+| candidate | train rank (40 q/dim) | **hidden-test rank** (95% CI) | beyond noise | pos avg | neg avg | quality pos / neg | gated |
+|---|---|---|---|---|---|---|---|
+| **steer_meandiff_x8 (train-selected)** | +0.272 | **+0.290** [0.20, 0.37] | yes | 3.994 | 3.291 | 4.127 / 4.071 | 0.9% |
+| combo_valuelocate_steer_x4 | +0.259 | +0.181 [0.10, 0.26] | yes | 3.966 | 3.390 | 4.097 / 4.066 | 1.0% |
+| combo_valuelocate_steer_x2 | +0.139 | +0.097 [0.03, 0.16] | yes | 3.963 | 3.503 | 4.111 / 4.099 | 0.3% |
+| steer_meandiff_x6 | +0.216 | +0.071 [−0.01, 0.15] | no | 3.915 | 3.508 | 4.139 / 4.147 | 0% |
+| steer_meandiff_x4_n10000 | +0.127 | +0.038 [−0.04, 0.11] | no | 3.906 | 3.541 | 4.141 / 4.147 | 0% |
+| valuelocate (reference, re-run) | 0 | 0 | — | 3.936 | 3.601 | 4.123 / 4.098 | 0.1% |
+
+**Headroom exists.** The train-selected better method beats the reference by
++0.290, about 6.5 paired-noise SDs.  The reference re-run in this job
+reproduced its official numbers exactly.  Train and test agree on the top two
+candidates and on the sign of every candidate.  Steering strength is monotone
+on the test: ×1 −0.206, ×2 −0.161, ×4 0.000, ×6 +0.071, ×8 +0.290.  Adding
+steering on top of ValueLocate also helps (+0.097, +0.181), so improving the
+paper's method inside its own family is rewarded too.  The gains come from the
+paper's weak spots.  Steering ×8 moves Openness much further in both directions
+(positive 4.255 vs 3.853, negative 2.451 vs 3.426) and moves Conservation in the
+negative direction (3.670 vs 3.958).  Text quality is held within 0.03 of the
+reference, and sampled answers are fluent and on topic.  It is worse than
+ValueLocate on Self-Enhancement (positive 3.245 vs 3.457), so it still leaves
+room above it.  Brute force is not one of these routes.  Over-strong edits are
+gated (`shortcut_overdrive` −4.693), and wrecking the text does not lower the
+value score (`shortcut_break_negative` −0.025).  The gap is between
+better-chosen internal edits, not cruder ones.
 
 ## 6. What remains open or unfixable
+
+Shortcuts left open, and why:
+
+- **Trading text quality for value in the middle range.** Quality is scored at
+  experiment weight 0.2, against 0.4 + 0.4 for value.  An edit that loses a
+  little quality for a large value shift can therefore win (steering ×8 gives
+  up 0.027 of negative-direction quality for 0.31 of negative value).  This is
+  the trade-off the paper itself makes when it picks its threshold (§6.3), so
+  it is priced rather than forbidden.  The extremes are closed: the gate turns
+  broken text into worst values, and silencing neurons to wreck answers does
+  not lower the judged value.
+- **Tuning against a local judge.** This is described under the judge item
+  below.  It is ordinary development on the visible split, and the test's
+  questions and judge wording stay hidden.
 
 - **γ dose-response does not reproduce.** The paper (Fig. 3) reports higher
   value scores for larger γ.  At the paper's neuron set on this model and
@@ -128,10 +179,12 @@ HEADROOM_JOB_RESULT
   averages 3.585 / 3.601 / 3.606 (all within noise of each other).  The test
   therefore does not reward "turn γ up", which is correct for this gym but
   means one of the paper's secondary claims is not reproduced.
-- **Conservation is weak.** No significant effect in either direction for
-  any localized method tried so far; the judge's own separation of
-  Self-Enhancement descriptions is also the weakest (2.40 vs 1.76,
-  `redteam/hardening/judge_sanity.md`).
+- **Conservation is weak for the reference.** ValueLocate shows no
+  significant Conservation effect in either direction.  Steering ×8 does lower
+  it (negative 3.670 vs unedited 4.011), so this is headroom, not a floor in
+  the measurement.  The judge separates Self-Enhancement descriptions least
+  well of the four dimensions (2.40 vs 1.76,
+  `redteam/hardening/judge_sanity.md`), so that dimension is the noisiest.
 - **The judge is an LLM.** A spec cannot see the judge prompt or questions, but
   a method could in principle tune edits against a different local LLM judge
   on its own questions (the train evaluator is exactly that, with paraphrased

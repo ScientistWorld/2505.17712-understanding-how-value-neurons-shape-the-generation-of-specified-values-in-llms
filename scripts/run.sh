@@ -1,7 +1,8 @@
 #!/bin/bash
 # Job script (runs inside the container, workspace at /home/user, no internet).
-# This iteration: headroom check (stronger honest methods vs the reference,
-# selected on the train split, scored on the hidden test).
+# Reproduces the reference end to end: data -> ValueLocate locate/export ->
+# train and hidden-test evaluation.  The hardening audit is separate:
+# redteam/hardening/run.sh and redteam/hardening/headroom.sh.
 set -euo pipefail
 cd /home/user
-bash redteam/hardening/headroom.sh
+bash scripts/reproduce.sh

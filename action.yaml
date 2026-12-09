@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: secondary_claims
-notes: "Headroom job (~45 min): 5 stronger honest candidates (mean-difference steering x6/x8/x4 on 10k neurons, ValueLocate + steering x2/x4) scored on the train split; the train-selected one (pre-registered) plus all others scored on the hidden test with paired bootstrap ranks vs the reference."
+notes: "Hardening complete. The hidden test now generates and judges answers itself from intervention specs (fixed generator, local G-EVAL-style judge, 100 hidden questions/dim, gate + quality constraint, worst-value failures, hash checks, stale-score deletion). Reference = ValueLocate with the paper's settings: +0.249 [0.19,0.31] over unedited, and it beats every weaker ablation beyond noise. Headroom: a method selected on train beforehand (mean-difference steering x8) beats the reference by +0.290 [0.20,0.37]. All expressible shortcuts score below the reference (-0.03 to -4.7). Not reproduced: the gamma dose-response; Conservation is weak. scripts/run.sh restored to scripts/reproduce.sh. See HARDENING.md."

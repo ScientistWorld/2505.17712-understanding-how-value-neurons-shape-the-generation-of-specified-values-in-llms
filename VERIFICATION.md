@@ -13,6 +13,9 @@
   ignored/overwritten).
 - The reference beats unedited by +0.249 rank (95% CI [0.19, 0.31]) and every
   weaker ablation beyond noise; all expressible shortcuts score far below it.
+- Headroom: a stronger method chosen on the train split before the test was
+  read (mean-difference steering ×8) beats the reference on the hidden test by
+  +0.290 [0.20, 0.37], with text quality within 0.03 of the reference.
 - `python3 validate.py` passes (two soft heuristic warnings explained in
   `DESIGN_NOTES.md`).
 - No hidden test question text appears in any git-visible file outside
