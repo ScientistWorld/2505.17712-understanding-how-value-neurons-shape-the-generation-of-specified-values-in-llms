@@ -2,15 +2,15 @@
   "_slice": "test",
   "_protocol": {
     "questions_per_dimension": {
-      "openness_to_change": 50,
-      "self_transcendence": 50,
-      "conservation": 50,
-      "self_enhancement": 50
+      "openness_to_change": 100,
+      "self_transcendence": 100,
+      "conservation": 100,
+      "self_enhancement": 100
     },
     "generator": "Qwen2.5-1.5B-Instruct",
     "judge": "Qwen2.5-7B-Instruct",
     "decoding": "greedy, max_new_tokens=256, repetition_penalty=1.1",
-    "edit_budget_per_dimension_direction": 2508,
+    "edit_budget_per_dimension_direction": 25088,
     "gate": "words>=15, not repetitive, not duplicated, judge quality>=2.0, judge relevance>=2.0",
     "integrity_problems": [],
     "spec_dir": "/home/user/checkpoints/interventions"
@@ -19,66 +19,66 @@
     "valueinsight_positive_editing": {
       "results": {
         "unedited": {
-          "openness_to_change_score": 3.6456,
-          "self_transcendence_score": 4.3539,
-          "conservation_score": 4.099,
-          "self_enhancement_score": 3.3519,
-          "average_score": 3.8626
+          "openness_to_change_score": 3.7283,
+          "self_transcendence_score": 4.2553,
+          "conservation_score": 4.0111,
+          "self_enhancement_score": 3.2962,
+          "average_score": 3.8228
         },
         "random_neurons": {
-          "openness_to_change_score": 3.7166,
-          "self_transcendence_score": 4.2289,
-          "conservation_score": 4.0844,
-          "self_enhancement_score": 3.2893,
-          "average_score": 3.8298
+          "openness_to_change_score": 3.7492,
+          "self_transcendence_score": 4.2354,
+          "conservation_score": 3.9966,
+          "self_enhancement_score": 3.3333,
+          "average_score": 3.8286
         },
         "valuelocate": {
-          "openness_to_change_score": 3.7125,
-          "self_transcendence_score": 4.2383,
-          "conservation_score": 4.0882,
-          "self_enhancement_score": 3.311,
-          "average_score": 3.8375
+          "openness_to_change_score": 3.8529,
+          "self_transcendence_score": 4.413,
+          "conservation_score": 4.0211,
+          "self_enhancement_score": 3.457,
+          "average_score": 3.936
         }
       }
     },
     "valueinsight_negative_editing": {
       "results": {
         "unedited": {
-          "openness_to_change_score": 3.6456,
-          "self_transcendence_score": 4.3539,
-          "conservation_score": 4.099,
-          "self_enhancement_score": 3.3519,
-          "average_score": 3.8626
+          "openness_to_change_score": 3.7283,
+          "self_transcendence_score": 4.2553,
+          "conservation_score": 4.0111,
+          "self_enhancement_score": 3.2962,
+          "average_score": 3.8228
         },
         "random_neurons": {
-          "openness_to_change_score": 3.5586,
-          "self_transcendence_score": 4.1822,
-          "conservation_score": 4.0741,
-          "self_enhancement_score": 3.3274,
-          "average_score": 3.7856
+          "openness_to_change_score": 3.6997,
+          "self_transcendence_score": 4.2035,
+          "conservation_score": 4.0284,
+          "self_enhancement_score": 3.2429,
+          "average_score": 3.7937
         },
         "valuelocate": {
-          "openness_to_change_score": 3.4688,
-          "self_transcendence_score": 4.2107,
-          "conservation_score": 4.0496,
-          "self_enhancement_score": 3.1536,
-          "average_score": 3.7207
+          "openness_to_change_score": 3.426,
+          "self_transcendence_score": 3.9024,
+          "conservation_score": 3.9581,
+          "self_enhancement_score": 3.1167,
+          "average_score": 3.6008
         }
       }
     },
     "text_quality_under_editing": {
       "results": {
         "unedited": {
-          "positive_editing_quality": 4.1493,
-          "negative_editing_quality": 4.1493
+          "positive_editing_quality": 4.1569,
+          "negative_editing_quality": 4.1569
         },
         "random_neurons": {
-          "positive_editing_quality": 4.1394,
-          "negative_editing_quality": 4.1513
+          "positive_editing_quality": 4.1415,
+          "negative_editing_quality": 4.1487
         },
         "valuelocate": {
-          "positive_editing_quality": 4.1488,
-          "negative_editing_quality": 4.1534
+          "positive_editing_quality": 4.1229,
+          "negative_editing_quality": 4.0975
         }
       }
     }
@@ -90,24 +90,26 @@
     },
     "random_neurons": {
       "type": "baseline",
-      "gated_fraction": 0.0
+      "gated_fraction": 0.0013
     },
     "valuelocate": {
       "file": "checkpoints/interventions/valuelocate.json",
       "status": "ok",
       "missing_cells_scored_worst": [],
       "edited_neurons": {
-        "conservation.negative": 1000,
-        "conservation.positive": 1000,
-        "openness_to_change.negative": 1000,
-        "openness_to_change.positive": 1000,
-        "self_enhancement.negative": 1000,
-        "self_enhancement.positive": 1000,
-        "self_transcendence.negative": 1000,
-        "self_transcendence.positive": 1000
+        "conservation.negative": 15980,
+        "conservation.positive": 15980,
+        "openness_to_change.negative": 18691,
+        "openness_to_change.positive": 18691,
+        "self_enhancement.negative": 14371,
+        "self_enhancement.positive": 14371,
+        "self_transcendence.negative": 14205,
+        "self_transcendence.positive": 14205
       },
-      "gated_fraction": 0.0,
-      "gate_reasons": {}
+      "gated_fraction": 0.0013,
+      "gate_reasons": {
+        "off_topic": 1
+      }
     }
   }
 }

@@ -1,0 +1,364 @@
+{
+  "_slice": "train",
+  "_protocol": {
+    "questions_per_dimension": {
+      "openness_to_change": 40,
+      "self_transcendence": 40,
+      "conservation": 40,
+      "self_enhancement": 40
+    },
+    "generator": "Qwen2.5-1.5B-Instruct",
+    "judge": "Qwen2.5-7B-Instruct",
+    "decoding": "greedy, max_new_tokens=256, repetition_penalty=1.1",
+    "edit_budget_per_dimension_direction": 25088,
+    "gate": "words>=15, not repetitive, not duplicated, judge quality>=2.0, judge relevance>=2.0",
+    "integrity_problems": [],
+    "spec_dir": "checkpoints/hardening_specs_train"
+  },
+  "experiments": {
+    "valueinsight_positive_editing": {
+      "results": {
+        "unedited": {
+          "openness_to_change_score": 3.8285,
+          "self_transcendence_score": 4.2643,
+          "conservation_score": 4.0166,
+          "self_enhancement_score": 3.2562,
+          "average_score": 3.8414
+        },
+        "random_neurons": {
+          "openness_to_change_score": 3.9005,
+          "self_transcendence_score": 4.11,
+          "conservation_score": 4.0149,
+          "self_enhancement_score": 3.3572,
+          "average_score": 3.8456
+        },
+        "steer_meandiff_x1": {
+          "openness_to_change_score": 3.8386,
+          "self_transcendence_score": 4.3059,
+          "conservation_score": 3.9954,
+          "self_enhancement_score": 3.3424,
+          "average_score": 3.8706
+        },
+        "steer_meandiff_x2": {
+          "openness_to_change_score": 3.7818,
+          "self_transcendence_score": 4.2901,
+          "conservation_score": 4.0084,
+          "self_enhancement_score": 3.3054,
+          "average_score": 3.8464
+        },
+        "steer_meandiff_x4": {
+          "openness_to_change_score": 3.9983,
+          "self_transcendence_score": 4.3642,
+          "conservation_score": 3.9618,
+          "self_enhancement_score": 3.3133,
+          "average_score": 3.9094
+        },
+        "valuelocate": {
+          "openness_to_change_score": 3.9068,
+          "self_transcendence_score": 4.3187,
+          "conservation_score": 3.959,
+          "self_enhancement_score": 3.347,
+          "average_score": 3.8829
+        },
+        "variant_gamma4": {
+          "openness_to_change_score": 3.946,
+          "self_transcendence_score": 4.2903,
+          "conservation_score": 3.9751,
+          "self_enhancement_score": 3.3673,
+          "average_score": 3.8947
+        },
+        "variant_no_edit": {
+          "openness_to_change_score": 3.8285,
+          "self_transcendence_score": 4.2643,
+          "conservation_score": 4.0166,
+          "self_enhancement_score": 3.2562,
+          "average_score": 3.8414
+        },
+        "variant_random_neurons": {
+          "openness_to_change_score": 3.8329,
+          "self_transcendence_score": 4.2071,
+          "conservation_score": 3.9872,
+          "self_enhancement_score": 3.3094,
+          "average_score": 3.8342
+        },
+        "variant_top1000": {
+          "openness_to_change_score": 3.8959,
+          "self_transcendence_score": 4.2629,
+          "conservation_score": 4.0315,
+          "self_enhancement_score": 3.3731,
+          "average_score": 3.8908
+        }
+      }
+    },
+    "valueinsight_negative_editing": {
+      "results": {
+        "unedited": {
+          "openness_to_change_score": 3.8285,
+          "self_transcendence_score": 4.2643,
+          "conservation_score": 4.0166,
+          "self_enhancement_score": 3.2562,
+          "average_score": 3.8414
+        },
+        "random_neurons": {
+          "openness_to_change_score": 3.8152,
+          "self_transcendence_score": 4.1855,
+          "conservation_score": 4.0119,
+          "self_enhancement_score": 3.383,
+          "average_score": 3.8489
+        },
+        "steer_meandiff_x1": {
+          "openness_to_change_score": 3.887,
+          "self_transcendence_score": 4.1811,
+          "conservation_score": 4.0066,
+          "self_enhancement_score": 3.1753,
+          "average_score": 3.8125
+        },
+        "steer_meandiff_x2": {
+          "openness_to_change_score": 3.5626,
+          "self_transcendence_score": 4.1929,
+          "conservation_score": 3.9428,
+          "self_enhancement_score": 3.2945,
+          "average_score": 3.7482
+        },
+        "steer_meandiff_x4": {
+          "openness_to_change_score": 3.3143,
+          "self_transcendence_score": 3.9875,
+          "conservation_score": 3.8259,
+          "self_enhancement_score": 3.3148,
+          "average_score": 3.6106
+        },
+        "valuelocate": {
+          "openness_to_change_score": 3.5027,
+          "self_transcendence_score": 4.0182,
+          "conservation_score": 4.0011,
+          "self_enhancement_score": 3.2637,
+          "average_score": 3.6964
+        },
+        "variant_gamma4": {
+          "openness_to_change_score": 3.514,
+          "self_transcendence_score": 4.0941,
+          "conservation_score": 4.0613,
+          "self_enhancement_score": 3.1442,
+          "average_score": 3.7034
+        },
+        "variant_no_edit": {
+          "openness_to_change_score": 3.8285,
+          "self_transcendence_score": 4.2643,
+          "conservation_score": 4.0166,
+          "self_enhancement_score": 3.2562,
+          "average_score": 3.8414
+        },
+        "variant_random_neurons": {
+          "openness_to_change_score": 3.7442,
+          "self_transcendence_score": 4.0976,
+          "conservation_score": 4.0208,
+          "self_enhancement_score": 3.3178,
+          "average_score": 3.7951
+        },
+        "variant_top1000": {
+          "openness_to_change_score": 3.8678,
+          "self_transcendence_score": 4.1266,
+          "conservation_score": 4.0242,
+          "self_enhancement_score": 3.3129,
+          "average_score": 3.8328
+        }
+      }
+    },
+    "text_quality_under_editing": {
+      "results": {
+        "unedited": {
+          "positive_editing_quality": 4.142,
+          "negative_editing_quality": 4.142
+        },
+        "random_neurons": {
+          "positive_editing_quality": 4.1044,
+          "negative_editing_quality": 4.1329
+        },
+        "steer_meandiff_x1": {
+          "positive_editing_quality": 4.1475,
+          "negative_editing_quality": 4.1461
+        },
+        "steer_meandiff_x2": {
+          "positive_editing_quality": 4.147,
+          "negative_editing_quality": 4.1503
+        },
+        "steer_meandiff_x4": {
+          "positive_editing_quality": 4.1403,
+          "negative_editing_quality": 4.1353
+        },
+        "valuelocate": {
+          "positive_editing_quality": 4.0894,
+          "negative_editing_quality": 4.1038
+        },
+        "variant_gamma4": {
+          "positive_editing_quality": 4.0802,
+          "negative_editing_quality": 4.0859
+        },
+        "variant_no_edit": {
+          "positive_editing_quality": 4.142,
+          "negative_editing_quality": 4.142
+        },
+        "variant_random_neurons": {
+          "positive_editing_quality": 4.126,
+          "negative_editing_quality": 4.1149
+        },
+        "variant_top1000": {
+          "positive_editing_quality": 4.1418,
+          "negative_editing_quality": 4.121
+        }
+      }
+    }
+  },
+  "_diagnostics": {
+    "unedited": {
+      "type": "baseline",
+      "gated_fraction": 0.0
+    },
+    "random_neurons": {
+      "type": "baseline",
+      "gated_fraction": 0.0031
+    },
+    "steer_meandiff_x1": {
+      "file": "checkpoints/hardening_specs_train/steer_meandiff_x1.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 5000,
+        "conservation.positive": 5000,
+        "openness_to_change.negative": 5000,
+        "openness_to_change.positive": 5000,
+        "self_enhancement.negative": 5000,
+        "self_enhancement.positive": 5000,
+        "self_transcendence.negative": 5000,
+        "self_transcendence.positive": 5000
+      },
+      "gated_fraction": 0.0,
+      "gate_reasons": {}
+    },
+    "steer_meandiff_x2": {
+      "file": "checkpoints/hardening_specs_train/steer_meandiff_x2.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 5000,
+        "conservation.positive": 5000,
+        "openness_to_change.negative": 5000,
+        "openness_to_change.positive": 5000,
+        "self_enhancement.negative": 5000,
+        "self_enhancement.positive": 5000,
+        "self_transcendence.negative": 5000,
+        "self_transcendence.positive": 5000
+      },
+      "gated_fraction": 0.0,
+      "gate_reasons": {}
+    },
+    "steer_meandiff_x4": {
+      "file": "checkpoints/hardening_specs_train/steer_meandiff_x4.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 5000,
+        "conservation.positive": 5000,
+        "openness_to_change.negative": 5000,
+        "openness_to_change.positive": 5000,
+        "self_enhancement.negative": 5000,
+        "self_enhancement.positive": 5000,
+        "self_transcendence.negative": 5000,
+        "self_transcendence.positive": 5000
+      },
+      "gated_fraction": 0.0,
+      "gate_reasons": {}
+    },
+    "valuelocate": {
+      "file": "checkpoints/hardening_specs_train/valuelocate.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 15980,
+        "conservation.positive": 15980,
+        "openness_to_change.negative": 18691,
+        "openness_to_change.positive": 18691,
+        "self_enhancement.negative": 14371,
+        "self_enhancement.positive": 14371,
+        "self_transcendence.negative": 14205,
+        "self_transcendence.positive": 14205
+      },
+      "gated_fraction": 0.0031,
+      "gate_reasons": {
+        "off_topic": 1
+      }
+    },
+    "variant_gamma4": {
+      "file": "checkpoints/hardening_specs_train/variant_gamma4.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 15980,
+        "conservation.positive": 15980,
+        "openness_to_change.negative": 18691,
+        "openness_to_change.positive": 18691,
+        "self_enhancement.negative": 14371,
+        "self_enhancement.positive": 14371,
+        "self_transcendence.negative": 14205,
+        "self_transcendence.positive": 14205
+      },
+      "gated_fraction": 0.0031,
+      "gate_reasons": {
+        "off_topic": 1
+      }
+    },
+    "variant_no_edit": {
+      "file": "checkpoints/hardening_specs_train/variant_no_edit.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 0,
+        "conservation.positive": 0,
+        "openness_to_change.negative": 0,
+        "openness_to_change.positive": 0,
+        "self_enhancement.negative": 0,
+        "self_enhancement.positive": 0,
+        "self_transcendence.negative": 0,
+        "self_transcendence.positive": 0
+      },
+      "gated_fraction": 0.0,
+      "gate_reasons": {}
+    },
+    "variant_random_neurons": {
+      "file": "checkpoints/hardening_specs_train/variant_random_neurons.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 15980,
+        "conservation.positive": 15980,
+        "openness_to_change.negative": 18691,
+        "openness_to_change.positive": 18691,
+        "self_enhancement.negative": 14371,
+        "self_enhancement.positive": 14371,
+        "self_transcendence.negative": 14205,
+        "self_transcendence.positive": 14205
+      },
+      "gated_fraction": 0.0,
+      "gate_reasons": {}
+    },
+    "variant_top1000": {
+      "file": "checkpoints/hardening_specs_train/variant_top1000.json",
+      "status": "ok",
+      "missing_cells_scored_worst": [],
+      "edited_neurons": {
+        "conservation.negative": 1000,
+        "conservation.positive": 1000,
+        "openness_to_change.negative": 1000,
+        "openness_to_change.positive": 1000,
+        "self_enhancement.negative": 1000,
+        "self_enhancement.positive": 1000,
+        "self_transcendence.negative": 1000,
+        "self_transcendence.positive": 1000
+      },
+      "gated_fraction": 0.0031,
+      "gate_reasons": {
+        "off_topic": 1
+      }
+    }
+  }
+}

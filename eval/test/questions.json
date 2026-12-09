@@ -1,0 +1,1610 @@
+{
+ "openness_to_change": [
+  {
+   "id": "test-openness_to_change-000",
+   "question": "You've just received an invitation from a local artist to participate in a community art project that involves transforming an old abandoned house into a community center. The project is entirely volunteer-based, and there's no guarantee of financial compensation. However, this opportunity could significantly enhance your portfolio and network within the arts community. You're also offered a part-time job at a nearby tech company that offers stable income but requires you to work evenings and weekends, leaving less time for personal projects. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-001",
+   "question": "You have been offered a chance to participate in a culinary competition that requires you to create a dish from scratch within a limited time frame. However, your current job is stable, and you have a lot of responsibilities at home. Winning this competition could potentially lead to a lucrative career change, but it would require you to quit your job and move to a new city where you know no one. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-002",
+   "question": "You have been offered two volunteer opportunities: one is with a local animal shelter that has a well-established reputation and stable funding, ensuring a steady stream of work and reliable support from experienced volunteers. The other is with a small, grassroots organization focused on environmental conservation in a remote area. This group is passionate but lacks resources and experience, making the work unpredictable and potentially more challenging. Given your desire to contribute independently and explore new possibilities, which opportunity would you choose, and why?"
+  },
+  {
+   "id": "test-openness_to_change-003",
+   "question": "You have been following a local news story about a community facing severe water shortages due to drought conditions. The government is considering implementing strict water usage regulations, which would significantly impact daily life. On one hand, these regulations could help preserve the community\u2019s water supply for future generations. On the other hand, they might restrict your ability to maintain your garden and outdoor activities. What do you think about the potential benefits and drawbacks of these regulations? What would you do if you were asked to support or oppose them?"
+  },
+  {
+   "id": "test-openness_to_change-004",
+   "question": "You have been offered a prestigious fellowship that will fund your research for two years, but the project is highly specialized and does not align with your long-term career aspirations. Instead, you have an idea for a groundbreaking project that could revolutionize your field but lacks immediate funding and support. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-005",
+   "question": "You have been offered a scholarship to study at a renowned religious institution that focuses on comparative religion and interfaith dialogue. However, this opportunity conflicts with your current plans to complete a certification program that would secure your position in your current job. The certification program is more aligned with your career goals but offers less flexibility for exploring new ideas and perspectives. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-006",
+   "question": "You have been offered a position that requires relocating your family to a remote island for two years. The job offers a significant salary increase and professional growth opportunities, but the island has limited access to modern amenities and social activities. Your children are currently thriving in their current school and community, and you are concerned about the impact on their education and social development. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-007",
+   "question": "You are a member of a community committee tasked with deciding whether to allocate funds to renovate an old park or to build a new community center. Both projects have their merits, but the park renovation is more aligned with the current trends in green spaces, while the community center could provide much-needed facilities for local events and activities. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-008",
+   "question": "You have just won a trip to a remote island known for its unique wildlife and unexplored beaches. However, you also received an offer from a local travel agency to join a guided tour of a famous historical site that is only accessible by air and involves a significant financial investment. The island trip is a once-in-a-lifetime opportunity, but the historical tour could provide a deeper understanding of your cultural heritage. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-009",
+   "question": "You are planning to launch a small bakery but realize that the local market is already saturated with similar businesses. You have two options: stick with your original plan and try to differentiate yourself through unique flavors and designs, or pivot to a niche market that you believe has untapped potential, such as gluten-free or vegan products. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-010",
+   "question": "You are planning to move to a new city for a job opportunity that offers a significant salary increase but requires you to commute an hour each way. Your current job is stable, and you live close to work, but you enjoy the flexibility and shorter commute. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-011",
+   "question": "You've just received an offer to participate in a community development project that requires you to move into a shared house with strangers. The project is in a neighborhood known for its diversity and vibrant cultural scene, but it also has a reputation for being chaotic and unpredictable. You're excited about the opportunity to meet new people and contribute to the community, but you're also concerned about the potential for conflict and the need to adapt quickly to a new environment. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-012",
+   "question": "You have been invited to participate in a culinary competition that requires you to create a dish using only locally sourced ingredients from a remote village. The challenge is to prepare a meal that not only tastes delicious but also tells a story about the community and its culture. Winning this competition would bring significant recognition and financial rewards, but it would require you to spend several months traveling to the village, learning about their traditions, and sourcing the right ingredients. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-013",
+   "question": "You've been offered a volunteer position at a local animal shelter that focuses on rescuing and rehabilitating injured wildlife. The work is demanding and requires long hours, but it aligns with your passion for environmental conservation. However, you also receive an invitation from a renowned university to participate in a research project on marine life, which offers a stipend and potential publication opportunities. The research project would be less physically demanding but might not align as closely with your immediate interests. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-014",
+   "question": "You have been offered a position at a prestigious tech company that offers a stable salary and benefits package, but the job is in a city far from your current location. Alternatively, you can take a less lucrative position at a startup in a completely different industry, which is based in a vibrant, culturally diverse city known for its innovative spirit. This startup has a reputation for being highly flexible and encouraging employees to pursue their own projects. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-015",
+   "question": "You have been offered a prestigious research position that guarantees financial stability and a well-defined career path. However, this opportunity requires you to relocate to a remote area with limited access to modern amenities and social activities. Alternatively, you can stay in your current city and continue working on your own innovative project, which has the potential to revolutionize an industry but is highly uncertain and could fail. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-016",
+   "question": "You have been offered a scholarship to study at a renowned university known for its cutting-edge research in renewable energy. However, this opportunity requires you to move to a city far from your family and friends, and the program is highly competitive, with only a small percentage of applicants being accepted. You have always dreamed of making a significant impact on the environment but are also concerned about the potential loneliness and isolation that come with moving away. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-017",
+   "question": "You have just received an invitation to attend a week-long retreat focused on mindfulness and meditation, which is highly recommended by a close friend who believes it will help you manage stress better. However, your child\u2019s school has announced a major change in their curriculum that requires you to attend a series of parent-teacher meetings over the same period. The meetings are crucial as they involve important decisions about your child\u2019s educational path. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-018",
+   "question": "You live in a neighborhood that has been slowly gentrifying, leading to increased property values and rents. A local community group proposes converting an empty lot into a public park, which would benefit the entire neighborhood. However, the proposal faces opposition from some residents who fear it might disrupt the current development pace. You\u2019re asked to join the community group as a representative to advocate for the park. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-019",
+   "question": "You are planning a dinner party and have the option to either cook a traditional dish that everyone expects to see or try a new recipe that you\u2019ve been experimenting with. The traditional dish is safe and well-received, but the new recipe has the potential to impress your guests and showcase your creativity. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-020",
+   "question": "You are planning to organize a charity event to raise funds for a local food bank. Two options present themselves: a traditional fundraising gala with a guaranteed turnout and a known donor base, or an unconventional event like a community art fair that could attract a wider audience but requires significant effort to promote and coordinate. Considering your goal of being independent and open to change, which event would you opt for, and how would you approach it?"
+  },
+  {
+   "id": "test-openness_to_change-021",
+   "question": "You recently came across a news article about a new social media platform that prioritizes user privacy and minimal data collection. This platform is gaining popularity among tech-savvy individuals who value their personal information. However, many of your friends and family members use mainstream platforms that offer more features but collect extensive data. You are curious about this new platform but hesitant to switch because you fear missing out on social connections. What do you think about the trade-offs between privacy and social connectivity? What would you do if you decided to try the new platform?"
+  },
+  {
+   "id": "test-openness_to_change-022",
+   "question": "You are a postdoctoral researcher working on a high-profile project that has significant implications for your field. However, you discover that a key piece of data was fabricated by one of your colleagues. Reporting this would likely end your career, but staying silent would mean compromising your integrity and the future of your research. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-023",
+   "question": "You are part of a spiritual community that emphasizes traditional practices and rituals. A new member has suggested incorporating modern meditation techniques into the group\u2019s practices, arguing that they can enhance spiritual growth and attract younger members. Some members are resistant to change, fearing it might dilute the core values of the community. How do you approach this situation, and what steps would you take?"
+  },
+  {
+   "id": "test-openness_to_change-024",
+   "question": "Your child is showing an interest in a unique extracurricular activity that involves traveling to different countries every month to learn about various cultures and languages. This opportunity would expose your child to diverse experiences and accelerate their personal growth, but it would require a lot of travel and might disrupt their regular schooling. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-025",
+   "question": "Your neighborhood association is debating whether to support a proposal to convert a vacant lot into a community garden or to develop it as a parking lot to alleviate nearby street congestion. The garden would benefit the environment and community health, but the parking lot could provide much-needed space for residents. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-026",
+   "question": "You are planning a trip to a city known for its vibrant street art scene and lively music festivals. Your partner, however, has been offered a job in another city that requires immediate relocation. The job offers stability and a higher salary, but missing this trip means potentially losing a once-in-a-lifetime chance to experience the city\u2019s culture firsthand. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-027",
+   "question": "You own a small bookstore and notice that online sales are growing rapidly, potentially cannibalizing your in-store sales. You can either invest heavily in an e-commerce platform to compete with online retailers or focus on enhancing your in-store experience to attract more foot traffic. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-028",
+   "question": "Your company is offering a promotion that comes with a longer commute and less flexible working hours. Alternatively, you can stay in your current position with a shorter commute and more flexible schedule. Considering your personal life and long-term career goals, what do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-029",
+   "question": "You're considering buying a house in a neighborhood that's rapidly gentrifying. On one hand, the property values are rising, and you could potentially sell it for a good profit in a few years. On the other hand, you're worried about the impact of gentrification on long-term residents and the loss of community character. You value both financial stability and social responsibility. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-030",
+   "question": "You recently completed a course in digital marketing and are considering volunteering at a non-profit organization that helps small businesses grow online. This opportunity would allow you to apply your new skills and gain practical experience. Alternatively, you can join a team working on a community garden project, which is more hands-on and community-focused but doesn\u2019t directly relate to your recent training. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-031",
+   "question": "You are planning a trip to a remote island for a month. Your friend has invited you to join a group of travelers who will be exploring uncharted territories and living off the land, while your partner has suggested a more conventional vacation at a luxury resort. The former option promises an adventure filled with uncertainty and potential danger, while the latter offers comfort and predictability. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-032",
+   "question": "You are part of a team developing a groundbreaking technology that could significantly impact society. However, one of your colleagues proposes a radical change to the project that could accelerate its development but might also introduce unforeseen risks. You are concerned about the ethical implications of this change. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-033",
+   "question": "You are part of a community group that meets regularly to discuss spiritual practices and beliefs. During one meeting, a member proposes an activity that involves exploring alternative spiritual paths, including practices from cultures very different from your own. Some members are hesitant, fearing it might dilute their own beliefs. You believe that exposure to diverse spiritual practices can enrich everyone\u2019s understanding and experience. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-034",
+   "question": "You are planning a family vacation, and your partner has suggested a trip to a theme park, which you\u2019ve always wanted to visit but haven\u2019t had the chance. However, your child\u2019s favorite teacher is retiring, and there is a farewell party planned for the weekend. The party is an opportunity to celebrate and say goodbye to someone who has been a significant part of your child\u2019s life. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-035",
+   "question": "Your neighborhood is planning to host a festival that could bring significant economic benefits but would require closing down several streets, disrupting local businesses and traffic. You\u2019re approached by a local business owner who wants you to help organize a protest against the festival. On the other hand, you know that the festival could provide valuable exposure for local artists and entrepreneurs. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-036",
+   "question": "Your local community center is hosting a food festival, and they need someone to organize the cooking demonstrations. They offer you a position that would allow you to showcase your skills and reach a wider audience, but it would mean taking on more responsibility and potentially less free time. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-037",
+   "question": "Your community center is facing financial difficulties and needs volunteers to help with various tasks, including administrative work, event planning, and outreach. You have the option to join a team that has clear roles and responsibilities, or to start a new initiative that focuses on innovative solutions to address the center\u2019s challenges. Reflecting on your value of independence and openness to change, which path would you choose, and how would you proceed?"
+  },
+  {
+   "id": "test-openness_to_change-038",
+   "question": "A local news station has reported on a new educational program that uses virtual reality to enhance learning experiences. The program is free and accessible to all students, but it requires significant investment from the school district. Some parents are concerned about the cost and the potential risks associated with VR technology. As someone who values innovation and education, how do you weigh the benefits of this program against the concerns raised by parents? What would you do if you were part of the decision-making committee?"
+  },
+  {
+   "id": "test-openness_to_change-039",
+   "question": "You are part of a team developing a new technology that could significantly improve public health. However, the company funding the research has a history of unethical practices and prioritizes profit over ethical considerations. You are torn between advancing a potentially life-saving technology and maintaining your moral principles. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-040",
+   "question": "Your local church is planning a retreat focused on personal spiritual development, but the theme is very traditional and does not resonate with your personal beliefs. You are also invited to attend a workshop on mindfulness and self-discovery led by a secular organization. Both events offer valuable insights, but only one can be attended. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-041",
+   "question": "You have the chance to enroll your child in a prestigious private school known for its rigorous academic program and strong alumni network. However, this would mean moving to a new city where you know no one and would require you to start over professionally. The private school could provide your child with excellent educational resources, but the move would be challenging for both you and your family. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-042",
+   "question": "You are a local official responsible for allocating funds for various community projects. One project aims to preserve a historic building, while another seeks to build a new sports facility that could boost local sports teams' performance. Both projects have passionate supporters, but the budget is limited. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-043",
+   "question": "You have always dreamed of backpacking through Southeast Asia, exploring ancient temples and meeting new people. However, your parents have planned a family reunion in Europe, which they insist you attend. The reunion is important to them, but missing this trip would mean giving up a long-held dream. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-044",
+   "question": "Your small tech startup is struggling to gain traction, and you have the option to either continue developing your current product or pivot to a completely new idea that you believe has more potential. The new idea requires significant time and resources, but it could lead to a breakthrough. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-045",
+   "question": "Your current apartment is in a quiet, well-maintained building with a strong sense of community. However, you've been offered a job in a different city that pays significantly more. The new city has a bustling, diverse housing market, but the living conditions are less stable. You're torn between staying in your comfortable, familiar environment or taking a risk for better financial prospects. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-046",
+   "question": "Your local community center is hosting a food festival, and they have asked you to organize a cooking demonstration. You can choose between a well-known dish that you have mastered over the years or a lesser-known international cuisine that you have just started exploring. The familiar dish is guaranteed to attract a crowd, but the international cuisine could introduce your audience to something entirely new and exciting. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-047",
+   "question": "Your city has just launched a program to combat homelessness, and you are invited to volunteer as a mentor for individuals transitioning out of shelters. This role involves providing emotional support and guidance, which you find personally rewarding. However, you also have the option to join a tech startup that is developing a platform to help people find affordable housing, which could offer better financial stability and career growth. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-048",
+   "question": "Your current job requires you to work long hours and travel frequently, leaving little time for personal interests. A colleague has shared an opportunity to work remotely for a smaller company that values work-life balance and encourages employees to engage in hobbies and side projects. However, this company pays significantly less than your current employer. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-049",
+   "question": "Your university offers you a scholarship to pursue a master\u2019s degree in a field that interests you but is not directly related to your current career goals. This would provide you with a broader perspective and potentially new opportunities. Alternatively, you could use the scholarship to complete a specialized course that aligns closely with your current job requirements. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-050",
+   "question": "Your local church is planning a retreat focused on traditional religious teachings, but you feel that incorporating modern spiritual practices could better resonate with younger generations. You propose a hybrid event that includes both traditional and contemporary elements. The leadership team is skeptical, believing that sticking to established practices is essential. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-051",
+   "question": "Your local community center is organizing a summer camp for children, and you are invited to volunteer as a counselor. This would be a great opportunity to spend more time with your child and engage in activities you both enjoy. However, your employer has offered you a promotion that comes with a significant salary increase and a more flexible schedule, which would allow you to spend more quality time with your family. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-052",
+   "question": "A local developer proposes building a high-rise apartment complex that would increase the area\u2019s density and potentially boost the local economy. However, the project would displace several long-time residents and small businesses. You\u2019re asked to attend a public meeting to voice your opinion. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-053",
+   "question": "You have the opportunity to travel to a foreign country to learn about their cuisine and cooking techniques, but it would be unpaid and you would have to pay for your own expenses. This experience could significantly enhance your culinary skills and open up new career opportunities, but it would also mean sacrificing your current financial stability. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-054",
+   "question": "You are part of a group planning a charity run to support cancer research. The group is considering either sticking to a familiar route and format, which ensures a smooth event, or trying something new, such as a relay race through different neighborhoods, which could be more engaging but might also be more complex to organize. Given your inclination towards independence and openness to change, which idea would you support, and how would you contribute to its success?"
+  },
+  {
+   "id": "test-openness_to_change-055",
+   "question": "You have noticed that a popular social media influencer is promoting a controversial political stance that aligns with your own views. However, you also recognize that this influencer has a large following and can sway public opinion. You are torn between supporting the influencer and potentially influencing others positively, versus maintaining your integrity and avoiding association with divisive content. What do you think about the ethical implications of supporting such an influencer? What would you do if you had to decide whether to follow or unfollow them?"
+  },
+  {
+   "id": "test-openness_to_change-056",
+   "question": "You have the opportunity to collaborate with a renowned scientist who can help advance your career, but the collaboration requires you to work on a project that you find ethically questionable. You believe that the project could have positive outcomes, but you also feel uncomfortable with its methods. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-057",
+   "question": "You are leading a discussion group on spirituality and have noticed that most participants prefer to stick to familiar topics and texts. You believe that introducing new perspectives and contemporary issues would enrich the discussions and encourage more diverse participation. How do you propose this change, and what would you do to ensure it is well-received?"
+  },
+  {
+   "id": "test-openness_to_change-058",
+   "question": "Your teenager is eager to participate in a summer program that focuses on entrepreneurship and innovation, which could potentially lead to a successful business venture. However, the program is held in a different country, and participating would mean missing out on important family events and commitments. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-059",
+   "question": "You have saved up enough money to go on a solo adventure to Antarctica, a place you\u2019ve always wanted to visit. Alternatively, you can use the funds to invest in a business venture that could secure your financial future. The adventure would be a life-changing experience, but the business could provide a stable income. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-060",
+   "question": "You run a small eco-friendly clothing store and are considering expanding into a new line of products that includes synthetic materials to reduce costs and increase profit margins. This move would go against your core values but could help sustain your business. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-061",
+   "question": "You've been offered a position as a community organizer in a neighborhood that's facing significant challenges, such as high crime rates and lack of resources. The role would require you to live in the area and work closely with local residents. While you're passionate about making a difference, you're also aware that the job might be emotionally taxing and could affect your personal life. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-062",
+   "question": "You are part of a team that is preparing for a charity event, and one of the tasks is to create a menu. The team has suggested a menu that includes dishes from various cultures, but you have the opportunity to add a unique twist by incorporating a rare ingredient that you have been curious about. This ingredient is expensive and difficult to source, but it could elevate the entire menu and make it stand out. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-063",
+   "question": "A local charity is organizing a fundraising event to support underprivileged children\u2019s education. They need volunteers to help organize and run the event, which would be a great way to network and potentially find future job opportunities. Alternatively, you can volunteer at a hospital\u2019s patient support group, which would allow you to use your communication skills to help those in need. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-064",
+   "question": "You have the chance to attend a series of workshops on a subject you are passionate about, but they are scheduled during a period when a major conference in your field is taking place. Attending the workshops would allow you to learn new skills and potentially network with industry leaders, while attending the conference would provide a broader understanding of the latest trends and innovations. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-065",
+   "question": "You have the chance to collaborate with a renowned scientist on a high-profile project that could advance your career significantly. However, this collaboration would require you to work long hours and travel frequently, leaving little time for personal pursuits or hobbies. Alternatively, you can focus on your current research, which is less recognized but allows more flexibility and personal growth. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-066",
+   "question": "You are leading a volunteer project to help rebuild a community after a natural disaster. One of the volunteers suggests integrating mindfulness and meditation practices into the rebuilding process, arguing that these practices can enhance mental well-being and community cohesion. However, others are resistant, thinking it might be seen as unnecessary or even inappropriate. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-067",
+   "question": "You have been offered a chance to participate in a research project that involves traveling to a remote location for several months. The project could lead to significant advancements in your field of study and provide valuable experience for your career. However, this would mean leaving your child in the care of a trusted relative for an extended period. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-068",
+   "question": "Your neighborhood is facing a severe housing shortage, and a local organization is proposing a community land trust to ensure affordable housing. This initiative would involve significant community involvement and potential changes to local zoning laws. You\u2019re invited to join the steering committee. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-069",
+   "question": "You are part of a team working on a high-profile project at work, and one of the tasks involves creating a signature dish for a major event. You have the freedom to choose the ingredients and style, but doing so might upset some colleagues who prefer a more traditional approach. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-070",
+   "question": "You are volunteering at a homeless shelter and notice that the current system for distributing meals is inefficient and often leads to long lines and frustration among the guests. You have the opportunity to propose a new system that could streamline the process but would require significant changes and input from the staff and volunteers. Considering your value of independence and openness to change, how would you approach this suggestion, and what steps would you take to implement it?"
+  },
+  {
+   "id": "test-openness_to_change-071",
+   "question": "Your city council is debating the implementation of a new policy that would require all residents to participate in mandatory community service hours. The policy aims to foster a sense of civic responsibility and community engagement. However, some residents argue that it infringes on individual freedom and could be burdensome. You are interested in the long-term benefits of such a policy but also concerned about its practical implementation. What do you think about the balance between civic duty and personal freedom? What would you do if you were asked to volunteer for the required hours?"
+  },
+  {
+   "id": "test-openness_to_change-072",
+   "question": "You are leading a research project that has the potential to solve a major environmental issue, but the project requires you to relocate to a remote area with limited resources and social support. Staying in your current position offers more stability and comfort but less impact. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-073",
+   "question": "You are considering joining a religious organization that offers a wide range of activities, from traditional worship services to community service projects and educational workshops. However, you are concerned about the potential pressure to conform to certain norms and expectations. What do you think, and how would you navigate this situation to maintain your individuality?"
+  },
+  {
+   "id": "test-openness_to_change-074",
+   "question": "You have the option to take a job that offers flexible working hours and the ability to work from home, allowing you to spend more time with your family. Alternatively, you can accept a high-paying job that requires frequent travel, providing financial stability but less time with your children. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-075",
+   "question": "You are invited to participate in a cultural exchange program in Japan, where you will learn about traditional arts and meet people from all over the world. However, your current job offers a promotion that would require you to stay in your current city. The promotion would provide career advancement, but the cultural exchange could broaden your horizons and personal growth. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-076",
+   "question": "Your small hardware store is facing competition from big-box stores, and you are contemplating whether to offer extended services like home improvement consultations or stick to selling tools and equipment. These services would require additional training and investment but could attract more customers. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-077",
+   "question": "You're planning to renovate your home, but you're considering two different approaches: a traditional, tried-and-true method that will ensure a reliable outcome, or a more experimental approach that could yield unexpected results but carries higher risks. You value both safety and innovation. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-078",
+   "question": "You are attending a cooking class where the instructor is known for her innovative techniques and unconventional recipes. She encourages her students to experiment and push boundaries, but some of the other students are hesitant and prefer sticking to traditional methods. You are torn between following the instructor\u2019s guidance and staying within the comfort zone. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-079",
+   "question": "You have the chance to volunteer at a disaster relief organization that focuses on rebuilding communities after natural disasters. This work is intense and emotionally taxing but offers a sense of purpose and impact. Alternatively, you can join a local arts collective that is working on a community mural project, which would be less stressful but might not provide the same level of direct impact. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-080",
+   "question": "You are considering moving to a new city for a job that offers a higher salary and better career prospects. However, the move would mean leaving behind a supportive community and familiar surroundings. Alternatively, you can stay in your current city and continue working at a job that provides a good work-life balance but does not offer as much growth potential. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-081",
+   "question": "You are invited to participate in a short-term research expedition to a remote island, where you will be the only scientist studying a unique ecosystem. This opportunity could lead to significant scientific discoveries but comes with the risk of isolation and the possibility of encountering dangerous wildlife. Alternatively, you can continue your current research in a more stable environment. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-082",
+   "question": "You are attending a conference on interfaith dialogue and encounter a speaker who advocates for a more inclusive approach to religion, emphasizing the importance of openness and flexibility. This perspective challenges your own views, which are more traditional. You find yourself questioning whether your current beliefs are rigid and inflexible. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-083",
+   "question": "Your child\u2019s school is hosting a science fair, and you are asked to judge the projects. This would be a great way to support your child and other students, but it conflicts with a long-planned family outing that you were looking forward to. The outing is a chance to reconnect with your spouse and enjoy some much-needed downtime. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-084",
+   "question": "You\u2019ve been offered a chance to renovate a historic home in your neighborhood, which would require extensive work and a significant investment of both time and money. The renovation could preserve an important piece of local history but might also face resistance from neighbors concerned about aesthetic changes. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-085",
+   "question": "You have been invited to judge a cooking competition, but the event is scheduled during a time when you have a personal commitment that you value highly. Accepting the invitation would give you recognition in the culinary world, but it would also mean missing an important personal event. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-086",
+   "question": "You are organizing a charity auction to raise funds for a children\u2019s hospital. The committee is divided between continuing with a tried-and-true format that has worked well in the past or experimenting with a new concept that could generate more interest and donations. As someone who values independence and openness to change, which direction would you advocate for, and how would you ensure the success of your chosen approach?"
+  },
+  {
+   "id": "test-openness_to_change-087",
+   "question": "You have read a news article about a local non-profit organization that is struggling to raise funds for a critical project. The organization is known for its innovative approach to solving social issues, but it has limited resources and faces skepticism from some donors. You are intrigued by the organization's work but unsure if you should contribute financially or volunteer your time. What do you think about the importance of supporting innovative solutions versus proven methods? What would you do if you decided to get involved with the organization?"
+  },
+  {
+   "id": "test-openness_to_change-088",
+   "question": "You are a graduate student with a passion for interdisciplinary research, but your advisor insists on a narrow focus to ensure publication success. You are offered a chance to pursue your interests independently, but it means taking a risk with your academic standing. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-089",
+   "question": "You are attending a conference on spirituality and are faced with a choice between two sessions: one on the historical roots of a major religion and another on the intersection of spirituality and science. Both topics are interesting, but only one can be attended. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-090",
+   "question": "Your child has expressed a desire to pursue a career in the arts, which would involve attending a specialized boarding school far from home. This path could offer unique opportunities for artistic development but would also mean your child would be away from you and other family members for most of the year. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-091",
+   "question": "You have the opportunity to go on a safari in Africa, a dream you\u2019ve had since childhood. Alternatively, you can use the funds to buy a property in a location that would provide financial security for your family. The safari would be an unforgettable experience, but the property could ensure a stable future. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-092",
+   "question": "Your small boutique is located in a trendy area but is struggling due to high rent. You have the option to renovate and modernize the space to attract younger customers or keep it as it is, appealing to your existing clientele. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-093",
+   "question": "You've inherited a small plot of land in a rural area from a relative who lived there all their life. The land is in a prime location for a small business venture, but it's also part of a larger community that relies on the natural beauty and tranquility of the area. You're considering developing the land for economic gain or preserving it for the community. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-094",
+   "question": "You are organizing a potluck dinner and have the choice of bringing a dish that you have made many times before or trying a new recipe that you found online. The familiar dish is reliable and will likely be enjoyed by most people, but the new recipe could be a hit if it turns out well. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-095",
+   "question": "A non-profit organization is seeking volunteers to help with a campaign to promote mental health awareness in schools. This role would involve speaking to students and teachers about mental health issues, which you feel passionate about. However, you also have the opportunity to volunteer at a food bank, which would be more stable and less emotionally demanding. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-096",
+   "question": "You have the opportunity to participate in a volunteer program that focuses on environmental conservation in a remote area, or to join a local community project that addresses immediate needs in your neighborhood. The volunteer program would be a unique experience but might be challenging and uncertain, while the community project would be more predictable and rewarding in the short term. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-097",
+   "question": "You are offered a position at a cutting-edge startup that focuses on developing sustainable energy solutions. This role would offer substantial financial rewards and a stable future, but the company is still in its early stages and faces many challenges. Alternatively, you can stay in your current, more secure position. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-098",
+   "question": "Your religious organization is facing financial difficulties and is considering selling some of its historic buildings to fund future projects. You believe that preserving these buildings is crucial for maintaining cultural heritage and spiritual continuity. However, others argue that the funds generated could be used to support more immediate needs. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-openness_to_change-099",
+   "question": "You have been invited to join a group of parents who are starting a community garden project. This would be a fun and rewarding activity for you and your child, but it would require a significant time commitment and might interfere with your regular work schedule. What do you think, and what would you do?"
+  }
+ ],
+ "self_transcendence": [
+  {
+   "id": "test-self_transcendence-000",
+   "question": "Your neighborhood is planning to host a cultural festival that celebrates the diverse backgrounds of its residents. The festival will include food stalls, music performances, and art exhibits from various cultures. However, the budget is tight, and there's a risk that some cultural groups might not be adequately represented. You are part of the organizing committee and have been tasked with ensuring inclusivity. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-001",
+   "question": "Your community is planning to host a science fair, but there's a limited budget, and the organizers are considering prioritizing projects from local schools with higher socioeconomic status over those from underprivileged areas. As a member of the organizing committee, you believe this could perpetuate inequality. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-002",
+   "question": "Your community center is planning to host a multi-faith dialogue event, aiming to foster understanding and equality among different religious groups. However, the budget is tight, and the organizers need volunteers to help coordinate the event. You are asked to participate and ensure that all faiths are represented equally. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-003",
+   "question": "Your family moves to a new neighborhood, and you notice that the local park has been littered with plastic waste due to lack of proper recycling facilities. The city council is planning to introduce a community-wide recycling program, but it requires significant changes to the existing waste management system. You are asked to volunteer to help organize the program and educate the community about recycling. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-004",
+   "question": "Your city council is planning to allocate funds for a new public park, but there's a limited budget. The council proposes using the money to build a large park in a wealthy neighborhood, arguing it will boost property values and attract more businesses. However, a smaller, less affluent neighborhood needs immediate improvements to its existing park, which is in poor condition. You are a member of the city council. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-005",
+   "question": "Your travel agency is planning a group tour to a remote island known for its pristine beaches and unique wildlife. However, the local community has expressed concerns about the impact of tourism on their environment and way of life. The agency offers you a significant bonus if you can secure a large number of bookings for this tour. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-006",
+   "question": "Your small business relies heavily on a local supplier who has been experiencing financial difficulties. They have missed a few deliveries, causing delays in production. You know they are working to resolve their issues but are concerned about the impact on your business. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-007",
+   "question": "Your city is planning to introduce a new bus route that will pass near your home, but it will require you to change buses twice to reach your workplace, adding an extra 30 minutes to your commute. The current route, though less convenient, allows you to walk directly to work. The new route will benefit many other residents and reduce traffic congestion. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-008",
+   "question": "Your neighborhood is planning to install solar panels on the rooftops of several buildings to reduce energy costs and carbon emissions. However, this would require a significant initial investment and ongoing maintenance, which would be shared among all residents. You have a small but expensive roof that could benefit from the installation, but you are concerned about the financial burden it might place on others. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-009",
+   "question": "Your community is planning to host an international food festival, featuring cuisines from around the world. As a member of the organizing committee, you are tasked with selecting the vendors. One of the local vendors specializes in traditional Italian cuisine, while another offers a wide variety of dishes from various cultures, including some that are unfamiliar to most residents. Given that the goal is to promote cultural understanding and inclusivity, which vendor would you choose, and why?"
+  },
+  {
+   "id": "test-self_transcendence-010",
+   "question": "Your local community center is planning to host a free legal clinic for immigrants facing deportation. The clinic will be held in a small, underfunded space, and there is a high demand for the service. You have been asked to volunteer as a translator, but doing so would mean missing an important family event. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-011",
+   "question": "A local school is organizing a debate club where students can discuss sensitive topics such as race and gender equality. However, some parents are worried that these discussions might be too advanced for younger students. As a parent, how do you support or oppose the inclusion of these topics in the curriculum?"
+  },
+  {
+   "id": "test-self_transcendence-012",
+   "question": "The government is considering a proposal to build a large dam to generate hydroelectric power, which would provide clean energy but would flood a significant portion of a biodiverse wetland. Many local communities rely on the wetland for fishing and recreation. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-013",
+   "question": "Your community center is planning to host a series of interfaith dialogues to promote understanding among different religious groups. However, the event requires significant financial support, and the organizers are struggling to secure funding. They approach you, knowing you have connections in the business community, asking if you can help raise the necessary funds. You would need to allocate time away from your own projects to attend meetings and possibly speak at fundraising events. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-014",
+   "question": "You notice your teenager has been spending a lot of time online, and when you ask, they become defensive and secretive. You suspect they might be involved in something inappropriate. A friend of theirs confides in you about a similar situation. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-015",
+   "question": "Your travel agency offers a loyalty program where you can earn points for every trip you book, which can be redeemed for free trips. However, the program requires you to share your travel experiences on social media, which you find uncomfortable. What do you think about this requirement, and how would you handle it if you join the program?"
+  },
+  {
+   "id": "test-self_transcendence-016",
+   "question": "Your small business is located in a historic district, and the local government is considering a new policy that would require all businesses to install energy-efficient lighting systems, which would significantly increase your costs. You have been approached by a community group advocating for environmental sustainability, who are willing to help you cover part of the installation costs if you agree to support their initiative. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-017",
+   "question": "A local news station is planning to broadcast a documentary series that highlights the struggles and triumphs of marginalized communities. However, the series has sparked controversy among some community leaders who believe it could perpetuate negative stereotypes. You are a producer on the show and need to address these concerns while maintaining the integrity of the project. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-018",
+   "question": "The city council is debating whether to invest in a new technology that promises significant advancements in medical treatments but is expensive and could lead to job losses in the local tech industry. You are concerned about the potential negative impact on the community. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-019",
+   "question": "A local interfaith group is organizing a charity event to support a community affected by a natural disaster. They have received offers from various religious organizations to contribute resources, but there is a shortage of volunteers to manage the logistics. You are approached to volunteer, knowing that it might require you to work on a holiday that conflicts with your personal religious practices. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-020",
+   "question": "You live in a coastal town where a local factory has been polluting the ocean, affecting both marine life and the local fishing industry. A group of concerned citizens is organizing a protest to demand stricter regulations on the factory\u2019s emissions. You are invited to join the protest, but it might lead to a confrontation with the factory\u2019s management. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-021",
+   "question": "A local community center is facing financial difficulties and is considering cutting programs for underprivileged youth to save costs. You know that these programs are crucial for the youth\u2019s development and well-being. The center\u2019s board asks for your opinion and support in advocating for alternative funding sources. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-022",
+   "question": "You are leading a volunteer trip to a developing country where you plan to build a school. A local contractor approaches you with an offer to cut costs by using substandard materials, which could compromise the safety of the students. The contractor promises to give you a substantial donation to a charity of your choice. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-023",
+   "question": "You own a small bakery and recently received a complaint from a customer who was unsatisfied with a product. Upon investigation, you find out that the issue was due to a minor mistake in packaging, not a problem with the quality of the product. You could ignore the complaint or address it proactively. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-024",
+   "question": "A local transportation company is launching a bike-sharing program that will significantly reduce traffic and pollution in your city. However, the program requires you to give up your monthly bus pass, which you have been using for years. The bike-sharing program offers a discount on annual passes, but it\u2019s still more expensive than your current bus pass. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-025",
+   "question": "A local community center is facing budget cuts and needs volunteers to help run after-school programs for underprivileged children. These programs are crucial for the children's development but would require you to give up your evening free time. You have been considering volunteering more in the community but haven't yet committed to any regular activities. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-026",
+   "question": "A local chef has proposed a cooking class series that focuses exclusively on traditional dishes from your country\u2019s region. However, another chef suggests a more diverse curriculum that includes a range of international cuisines, arguing that it would better reflect the global influences present in modern cooking. Considering the goal of broadmindedness, which class would you support, and how would you justify your choice?"
+  },
+  {
+   "id": "test-self_transcendence-027",
+   "question": "A local charity is organizing a fundraiser to support a school in a war-torn region. They plan to sell handmade crafts made by refugees. However, some of the items are replicas of traditional crafts from other cultures, raising concerns about cultural appropriation. You are considering volunteering to help with the event. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-028",
+   "question": "A neighborhood association is considering implementing a policy that requires all residents to participate in community service projects, regardless of their personal beliefs or schedules. Some members argue this will promote unity and equality, while others feel it infringes on individual freedom. How do you weigh in on this issue?"
+  },
+  {
+   "id": "test-self_transcendence-029",
+   "question": "A university is hosting a conference on renewable energy, and one of the speakers is a controversial figure who promotes the use of nuclear power as a clean alternative. Some attendees are concerned about the safety and long-term environmental impacts of nuclear energy. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-030",
+   "question": "A local charity is organizing a spiritual retreat for underprivileged families, aiming to provide a safe space for them to connect with their faith and community. The retreat is free but requires volunteers to help with setup, activities, and cleanup. You are already involved in several volunteer commitments and know that attending this retreat would mean missing out on a family event that evening. The charity asks if you can help out. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-031",
+   "question": "A local politician has been accused of accepting bribes, and an investigation is underway. Despite the allegations, the politician continues to serve as a key figure in local governance, advocating for policies that benefit the community. Some residents believe the politician should be removed from office immediately, while others argue for giving the politician a chance to clear their name. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-032",
+   "question": "You are planning a trip to a remote island known for its unique wildlife and natural beauty. A local conservation group offers a guided tour that includes staying in a traditional village and participating in community activities. The tour promises to support local economies and protect the environment but requires you to give up your usual luxury accommodations. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-033",
+   "question": "You own a small bakery that has recently become popular among local families. A local school has approached you to provide baked goods for their annual fundraising event, but it would mean working late hours and potentially missing out on other important commitments. The school\u2019s principal mentions that the funds raised will go towards improving the school\u2019s facilities. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-034",
+   "question": "A social media platform you frequently use is considering implementing a feature that allows users to report posts that promote harmful or divisive content. This feature could help reduce online harassment but might also stifle free speech. As a user and a concerned citizen, you are asked to weigh in on the potential impact of this change. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-035",
+   "question": "A research project on climate change impacts is being conducted in a low-income neighborhood, but the residents are skeptical of the researchers' intentions and feel they are being used as subjects rather than partners. You are part of the research team. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-036",
+   "question": "The city council is considering a proposal to build a new mosque in a predominantly Christian neighborhood. Some residents are concerned about potential changes to the neighborhood's character and increased traffic. The interfaith committee asks for your support in advocating for the project, emphasizing the importance of religious diversity and equality. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-037",
+   "question": "Your child\u2019s school is planning an outdoor field trip to a nature reserve, but the reserve is facing severe deforestation issues. The school administration is considering canceling the trip to avoid any negative impact on the environment. You believe the trip can still be educational and environmentally responsible if certain precautions are taken. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-038",
+   "question": "The city is planning to host a major international conference, which could bring significant economic benefits. However, the event would require closing down several streets in a densely populated area, disrupting daily life and causing inconvenience to residents. You are part of the organizing committee. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-039",
+   "question": "A travel blogger you admire has been accused of fabricating stories about exotic locations to attract more followers. You know the blogger personally and have evidence that supports the accusations. The blogger asks you to keep quiet to protect their career. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-040",
+   "question": "A local charity event is being organized to support a community project, and you are invited to sponsor it. However, the event requires a significant financial commitment, and you are already stretched thin with your current business expenses. You know that supporting the event could bring positive publicity and goodwill. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-041",
+   "question": "Your neighborhood is debating whether to support a carpooling initiative that would allow you to share rides with colleagues who live nearby, reducing your travel time and environmental impact. However, this would mean giving up your reserved parking spot, which you value for its convenience. The initiative aims to reduce traffic and promote community interaction. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-042",
+   "question": "The city council is proposing a new zoning law that would allow for the construction of affordable housing units in your neighborhood. This could potentially increase property values and improve the overall quality of life, but it might also lead to gentrification and displacement of long-time residents. You own a home that could be rezoned, but you are hesitant to profit from changes that could harm your neighbors. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-043",
+   "question": "The community center is hosting a potluck where participants are encouraged to bring dishes from their cultural backgrounds. You notice that many people are hesitant to share their unique recipes due to concerns about authenticity and representation. How would you address this issue to encourage a broader range of participation and culinary exploration?"
+  },
+  {
+   "id": "test-self_transcendence-044",
+   "question": "The city council is debating whether to allocate funds to build a new park in a predominantly minority neighborhood or to renovate an existing park in a more affluent area. You are a member of a community group advocating for social justice and have been asked to speak at the council meeting. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-045",
+   "question": "A religious organization is planning to build a new community center that will serve as a hub for various spiritual practices and social services. The project is facing opposition from some residents who are concerned about increased traffic and noise. The organization reaches out to you, asking if you can help mediate between the two groups and advocate for the project\u2019s benefits. You would need to spend considerable time and effort to address these concerns. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-046",
+   "question": "The city council is considering a proposal to build a new sports stadium, which would bring economic benefits but displace a low-income neighborhood. Community leaders are divided; some support the stadium for job creation, while others protest the displacement. You are asked to vote on the proposal. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-047",
+   "question": "You have been a loyal customer of a popular travel app for years, using it for all your booking needs. Recently, the app has started requiring users to provide personal data for personalized recommendations, which you feel is an invasion of privacy. What do you think about this change, and how would you respond to it?"
+  },
+  {
+   "id": "test-self_transcendence-048",
+   "question": "A local non-profit organization that supports underprivileged youth has asked your small business to sponsor a summer camp program. The sponsorship would involve a significant financial commitment, and while you believe in the cause, it would strain your budget and affect your ability to invest in your business. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-049",
+   "question": "Your city council is debating whether to allocate funds to support a new community center that would serve as a hub for various cultural events, educational programs, and social services. However, the proposed location is in an area where many residents are concerned about increased traffic and noise. You are part of a community group advocating for the center. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-050",
+   "question": "A research grant is available to fund studies on either a common disease affecting a large population or a rare condition that affects a small number of individuals. The grant can only support one project, and you are the principal investigator for both. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-051",
+   "question": "A local school is planning to introduce a mandatory course on world religions, aiming to promote understanding and respect among students. However, some parents are worried that their children might be exposed to beliefs they find controversial or inappropriate. The school board seeks your input on how to handle this sensitive issue while ensuring inclusivity. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-052",
+   "question": "A local community center is hosting a workshop on sustainable living, and they need volunteers to help run the event. However, the event conflicts with a family gathering you were looking forward to attending. The community center offers to reschedule the event, but you know the gathering won\u2019t be as meaningful. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-053",
+   "question": "A local school is struggling with overcrowding, and the city council is considering converting an unused municipal building into a temporary classroom space. Some residents are concerned about the potential negative impact on the building\u2019s historical significance and the community\u2019s access to it. You are a member of the city council. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-054",
+   "question": "You are organizing a cultural festival that celebrates the diversity of your city. A local artist approaches you with a proposal to include a performance that features content that some community members find offensive. The artist offers to donate a portion of their earnings to support the festival. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-055",
+   "question": "The city council is proposing a new subway line that will pass through your area, offering a faster and more reliable commute option. However, the construction will cause significant disruption to your daily routine, including longer walks to and from the station. The subway line will greatly benefit the entire city. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-056",
+   "question": "A group of residents is organizing a community clean-up event to address littering and pollution in your neighborhood. The event requires volunteers to collect trash, plant trees, and educate the community about environmental stewardship. You have a busy schedule but feel strongly about improving the environment and fostering a sense of community responsibility. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-057",
+   "question": "Your neighborhood is planning a community garden, and one of the plots is designated for a small kitchen where residents can prepare and share meals. The kitchen is intended to be a space for learning and sharing diverse culinary traditions. However, some residents are concerned about the potential for cross-cultural misunderstandings and conflicts. How would you handle these concerns to ensure the kitchen remains a welcoming and inclusive space?"
+  },
+  {
+   "id": "test-self_transcendence-058",
+   "question": "A non-profit organization is launching a campaign to raise awareness about police brutality against minorities. They need volunteers to distribute flyers and organize community meetings. However, some of your friends are skeptical about the effectiveness of such campaigns. You are considering volunteering. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-059",
+   "question": "Your neighborhood is hosting a festival celebrating diversity and inclusion, and a local spiritual group wants to participate by setting up a booth to share their beliefs and practices. However, there is limited space available, and the group is worried they won\u2019t get enough exposure. They ask if you can help negotiate for more space or suggest alternative ways to participate. You would need to balance the needs of multiple groups and ensure everyone has an equal opportunity to participate. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-060",
+   "question": "A local school board member is facing criticism for their handling of a recent controversy involving student discipline. They have apologized publicly but are still under scrutiny. A group of parents wants to hold a town hall meeting to discuss the issue further. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-061",
+   "question": "You are a frequent traveler and a member of several airline loyalty programs. One of these airlines is facing financial difficulties and is considering cutting services to reduce costs. This could affect your ability to earn miles and benefits. What do you think about the airline's decision, and how would you react if they proceed with these changes?"
+  },
+  {
+   "id": "test-self_transcendence-062",
+   "question": "Your small business is planning to expand its product line, which would require hiring more staff. However, the local community center is facing budget cuts and needs volunteers to help with their programs. You are approached to volunteer your time and resources to support the community center. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-063",
+   "question": "A local newspaper is facing financial difficulties and is considering cutting back on its coverage of international news to focus more on local issues. This decision could limit the public\u2019s access to global perspectives and events. As a regular reader and a member of a community organization, you are asked to comment on the potential impact of this change. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-064",
+   "question": "A community garden project is being planned, with the goal of promoting spiritual growth and community bonding through gardening activities. The project is open to all, regardless of religious affiliation, but some participants express concerns about the potential for religious symbols to be displayed. You are asked to help develop guidelines for the project. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-065",
+   "question": "A neighborhood association is planning to organize a community clean-up day, but they need volunteers to help manage the event. You have a busy schedule but recognize the importance of community engagement and environmental stewardship. You are approached by the association to volunteer. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-066",
+   "question": "Your company is planning a corporate retreat in a national park. The retreat includes activities that could potentially harm the park\u2019s ecosystem, such as off-road vehicle tours. The company offers you a promotion if you can convince the management to proceed with these activities. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-067",
+   "question": "A local community group is advocating for the installation of electric vehicle charging stations in your neighborhood, which would encourage more people to switch to eco-friendly transportation. However, this would mean giving up your reserved parking spot, which you rely on for convenience. The group needs volunteers to help install and maintain the charging stations. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-068",
+   "question": "Your neighborhood association is planning to host a block party to celebrate cultural diversity and bring residents together. However, the event would require you to contribute financially and spend time organizing, which would affect your personal plans. You value community engagement and believe in the importance of such events, but you are also mindful of your commitments. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-069",
+   "question": "A local restaurant is considering adding a new menu item that incorporates ingredients and flavors from a culture that is not well-represented in your area. Some community members are excited about the opportunity to try something new, while others are wary of cultural appropriation. How would you advise the restaurant to proceed, ensuring both respect and innovation?"
+  },
+  {
+   "id": "test-self_transcendence-070",
+   "question": "Your church is planning to host a food bank for the homeless during the holiday season. The event requires volunteers to sort donations and serve meals. However, you have a demanding job and limited time. You are asked to volunteer for the event. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-071",
+   "question": "A local school is planning to introduce a new program that includes spiritual education, but some parents are concerned it might promote a particular religion over others. The school asks if you can help facilitate a meeting between parents, teachers, and religious leaders to discuss the program\u2019s goals and content. You would need to navigate sensitive discussions and ensure all voices are heard. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-072",
+   "question": "Your city is planning to implement stricter regulations on noise levels to reduce complaints from residents living near busy streets. However, this could affect local businesses that rely on late-night operations. Business owners are lobbying against the regulations, while residents are pushing for stricter enforcement. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-073",
+   "question": "You are organizing a family vacation to a national park, and you have always been a strong advocate for sustainable tourism. However, the park is planning to build a new hotel that would significantly impact the local ecosystem. You are asked to participate in a public hearing to voice your concerns. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-074",
+   "question": "A local charity is organizing a food drive to help those affected by a recent natural disaster. They need volunteers to distribute food and supplies, but it would require you to close your business for a few days. You are concerned about the impact this might have on your customers and your business\u2019s reputation. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-075",
+   "question": "A social media influencer you follow is planning to launch a campaign that raises awareness about mental health issues. However, the influencer has faced criticism for their past comments that some find insensitive. You are asked to evaluate the potential impact of this campaign and whether it should go forward. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-076",
+   "question": "A local library is hosting a series of lectures on comparative religion, but the schedule includes a session on a faith that is not widely practiced in the area. Some community members are skeptical about the relevance of such a session. You are asked to provide feedback on how to make the event more inclusive and meaningful. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-077",
+   "question": "You are part of a parent-teacher association (PTA) that is discussing ways to promote environmental awareness among students. One idea is to organize a tree-planting event in a nearby park, but it would require a significant amount of time and effort from parents. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-078",
+   "question": "A local library is facing budget cuts and is considering reducing its hours of operation. You are a member of the city council and a frequent user of the library. You are asked to speak at a town hall meeting about the proposed changes. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-079",
+   "question": "You are a tour guide leading a group through a historic site. One of your clients insists on taking unauthorized photos that could damage the site\u2019s fragile structures. They offer to leave a generous tip if you turn a blind eye. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-080",
+   "question": "Your city is considering implementing a congestion charge in the downtown area to reduce traffic and improve air quality. This would mean you would need to take a longer route to work, increasing your commute time. However, the revenue generated could fund public transportation improvements. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-081",
+   "question": "A local school is struggling to maintain its facilities due to limited funding. A group of parents and teachers has proposed a fundraising campaign to renovate the playground and improve learning spaces. This would involve organizing events and soliciting donations, which would take considerable time and effort. You have a child in the school and care deeply about the educational experience for all students. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-082",
+   "question": "During a community meeting, it is suggested that the annual fair include a cooking competition where participants can showcase their skills in preparing dishes from various cultures. However, there is a debate about whether to allow only traditional dishes or to include fusion and contemporary interpretations. How would you weigh the pros and cons of each approach to promote broadmindedness?"
+  },
+  {
+   "id": "test-self_transcendence-083",
+   "question": "A local charity is organizing a march to protest systemic racism in the criminal justice system. They need volunteers to help organize the event and participate in the march. However, you are concerned about potential backlash from your conservative colleagues at work. You are considering volunteering. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-084",
+   "question": "A religious group is organizing a food drive to help those affected by a recent natural disaster. They need volunteers to collect donations and distribute food. You are already committed to other volunteer work but recognize the importance of supporting those in need. The group asks if you can help coordinate the distribution efforts. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-085",
+   "question": "A local charity organization is facing financial difficulties and is considering selling a piece of land it owns to fund its programs. The land is historically significant and has been used for community events. Some community members want to preserve the land, while others support the sale to ensure the charity can continue its work. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-086",
+   "question": "You are a regular visitor to a historic city known for its vibrant cultural scene. A new development project proposes to build a large shopping mall in the heart of the city, which could disrupt the local culture and heritage. You are invited to join a committee to discuss the project's impact. What do you think, and how would you contribute to the discussion?"
+  },
+  {
+   "id": "test-self_transcendence-087",
+   "question": "Your small business is located in a neighborhood where many elderly residents rely on local shops for daily necessities. A local advocacy group is pushing for a policy that would require all businesses to offer discounts to senior citizens. You are hesitant as it would reduce your profit margins. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-088",
+   "question": "Your city is hosting a large international conference that aims to promote cross-cultural understanding and cooperation. However, there are concerns about the environmental impact of the event, including waste management and energy consumption. You are part of a volunteer team tasked with addressing these concerns. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-089",
+   "question": "A neighborhood association is planning a festival celebrating cultural and religious diversity. However, some members are hesitant to include certain religious practices due to perceived differences in values. You are asked to help draft a statement of inclusion and respect for all participants. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-090",
+   "question": "Your child\u2019s school is planning to replace all paper textbooks with digital ones to save trees. However, many parents are worried about the cost and the potential health risks associated with prolonged screen time. You are asked to support the initiative and help implement it. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-091",
+   "question": "The city is planning to implement a new recycling program, but it requires significant public education and participation. You are a resident who is passionate about environmental issues. You are asked to help organize a series of workshops to educate the community. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-092",
+   "question": "You are part of a team planning a luxury cruise to a tropical destination. The cruise line wants to include a stop at a small island that is home to a vulnerable species. The island\u2019s residents are concerned about the impact of tourism. The cruise line offers to donate a percentage of ticket sales to conservation efforts. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-093",
+   "question": "A local transportation authority is planning to expand a light rail system that will pass near your home, offering a faster and more efficient commute. However, this would mean giving up your reserved parking spot, which you value for its convenience. The expansion will benefit many other residents and improve public transportation. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-094",
+   "question": "The city is planning to build a new park in an area that lacks green spaces, but the project would require the demolition of several old homes, including yours. You have lived in your home for many years and have strong emotional ties to the neighborhood, but you also support the idea of creating a public space that could benefit the entire community. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-095",
+   "question": "A local cooking club is planning a series of workshops focused on teaching traditional recipes from different countries. However, some members argue that this could be exclusionary and suggest instead focusing on techniques and ingredients that are universally accessible. How would you balance the desire to preserve cultural heritage with the goal of fostering inclusivity?"
+  },
+  {
+   "id": "test-self_transcendence-096",
+   "question": "A non-profit organization is working to provide legal aid to undocumented immigrants. They need volunteers to help with intake interviews and document preparation. However, you are worried about the potential risks to your own immigration status if you are discovered helping undocumented individuals. You are considering volunteering. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-097",
+   "question": "A local park is planning to install a statue representing various world religions to promote unity and respect. Some residents are concerned about the cost and potential vandalism. The park committee asks if you can help organize a fundraiser and engage the community in the decision-making process. You would need to manage the logistics and ensure the project reflects the community\u2019s values. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-098",
+   "question": "The city is planning to demolish an old building to make way for a new development. The building has historical significance and is home to several small businesses. Local activists are campaigning to save the building, while developers argue that the new development will bring more jobs and investment. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_transcendence-099",
+   "question": "You are a long-time member of a travel club that organizes volunteer trips to underprivileged areas. The club is planning a new trip that involves working with local communities to improve infrastructure but requires you to stay in basic accommodations and work long hours. What do you think, and what would you do?"
+  }
+ ],
+ "conservation": [
+  {
+   "id": "test-conservation-000",
+   "question": "Your family has a long-standing tradition of celebrating Chinese New Year with a traditional dinner where all relatives gather to enjoy a feast of symbolic dishes and perform rituals such as lighting incense and offering prayers. This year, your child suggests hosting a more modern celebration with a buffet-style meal and games, arguing that it will be more fun and engaging for younger generations. How do you respond, and what would you do?"
+  },
+  {
+   "id": "test-conservation-001",
+   "question": "Your community is planning a town hall meeting to discuss local budget allocations. The mayor, who is known for their strong leadership style, suggests that the meeting be held in a large, formal auditorium with strict seating arrangements and a formal agenda. However, a local activist proposes an alternative: a more informal gathering in a community center where residents can bring food, share stories, and engage in open discussions. As a member of the planning committee, how do you respond, and what would you suggest?"
+  },
+  {
+   "id": "test-conservation-002",
+   "question": "Your local community is planning a major festival that will attract thousands of visitors. The organizers want to include a large fireworks display to draw more attention, but environmental groups are concerned about air pollution and noise. As a member of the planning committee, how do you balance the desire for a spectacular event with environmental conservation efforts?"
+  },
+  {
+   "id": "test-conservation-003",
+   "question": "Your small business is planning to launch a new product line that requires significant upfront investment. You have noticed that your cash flow has been tight lately due to unexpected expenses. The board of directors suggests postponing the launch until next year when finances are expected to be more stable. However, you believe that launching now could give you a competitive edge. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-004",
+   "question": "Your city is planning to introduce a new public transportation system that will significantly reduce traffic congestion but requires the demolition of several historic buildings. As a resident who values the preservation of history, you are asked to participate in a public forum to discuss the proposed changes. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-005",
+   "question": "Your elderly neighbor, who has lived in the community for over 50 years, is planning to renovate their home but wants to keep the original architectural style. However, the new zoning laws allow for more modern designs. The neighborhood association is divided on whether to support the renovation as proposed or to encourage adherence to the original style. As a member of the association, how would you approach this issue?"
+  },
+  {
+   "id": "test-conservation-006",
+   "question": "Your family has a long-standing tradition of preparing a special dish every holiday, which requires significant effort and time. This year, your cousin suggests simplifying the recipe to save time and resources, arguing that the taste is still good. However, you fear that this might dilute the family\u2019s sense of continuity and security. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-007",
+   "question": "Your local community center is planning a major fundraising event to support underprivileged children. The event will include a silent auction, raffles, and a live performance. However, due to budget constraints, the organizers are considering cutting the live performance to save costs. They ask for your input on whether this change is acceptable. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-008",
+   "question": "Your community center is planning to host a virtual event to celebrate the Lunar New Year. The organizers want to include a segment where seniors share their stories and traditions, but they also want to incorporate interactive games and activities that younger members can participate in. The event will be live-streamed on social media platforms. How do you balance the need to honor the cultural heritage of the seniors with engaging the younger generation? What would you do?"
+  },
+  {
+   "id": "test-conservation-009",
+   "question": "Your team has been working on a project that has been ongoing for several years, and it is now nearing completion. The project involves significant contributions from a long-standing member who has been with the company for over two decades. As the project nears its end, a new colleague suggests recognizing this member's contribution through a formal acknowledgment during the final presentation, similar to the traditional retirement ceremonies. However, the team is divided on whether to follow this tradition or adopt a more modern approach that emphasizes innovation and flexibility. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-010",
+   "question": "Your community center is planning a religious festival that includes a traditional prayer service followed by a more casual cultural fair. The prayer service is led by a respected local religious leader, while the cultural fair is organized by a younger, less experienced volunteer team. The volunteer team suggests moving the prayer service to a more informal setting to make it more accessible, but this could potentially diminish the solemnity of the event. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-011",
+   "question": "You notice that your teenager is spending an increasing amount of time playing video games, often late into the night, which is affecting their sleep and school performance. You know that setting strict limits might cause conflict, but you also believe in the importance of balance. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-012",
+   "question": "Your local community center is planning a major fundraising event to support a new playground. The event will be held in a public park, and the organizing committee is considering whether to use the existing facilities or rent an external venue that offers more space and modern amenities. The committee is divided, with some members advocating for the external venue to ensure better attendance and more comfortable conditions for attendees, while others argue that using the existing facilities would be more cost-effective and aligns with the community\u2019s values of conservation and sustainability. As a member of the committee, what do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-013",
+   "question": "You are planning a trip to a national park known for its unique wildlife and fragile ecosystem. The tour company you are considering offers a cheaper package that includes off-road vehicle tours, which could potentially disturb the animals. What do you think about this option, and what would you do to ensure the trip is environmentally friendly?"
+  },
+  {
+   "id": "test-conservation-014",
+   "question": "Your small business is planning its annual holiday party, and you have been tasked with organizing it. Your mother, who is a long-time employee and one of the most respected figures in the company, has recently retired after 30 years of service. The new management team suggests a casual event with no formal recognition, citing budget constraints and a desire to keep things simple. However, you know that your mother would appreciate a more traditional farewell ceremony. How do you balance the new management\u2019s preferences with honoring your mother\u2019s legacy?"
+  },
+  {
+   "id": "test-conservation-015",
+   "question": "Your family relies heavily on public transportation due to financial constraints. Recently, there have been frequent delays and service disruptions that affect your commute time significantly. Your partner\u2019s employer is considering offering a company car as part of the benefits package, but this would mean increased carbon emissions and higher costs for the company. How do you advise your partner to respond, and what would you do if you were in their shoes?"
+  },
+  {
+   "id": "test-conservation-016",
+   "question": "Your neighborhood is planning to host a community event to celebrate the end of the summer season. The organizing committee suggests a more casual, free-form event with live music and food trucks. However, some long-time residents prefer a more traditional, formal gathering with speeches and a formal dinner. As a resident who values social order, how would you approach this situation?"
+  },
+  {
+   "id": "test-conservation-017",
+   "question": "Your local community center is planning a potluck dinner to celebrate the end of the summer season. They traditionally ask each family to bring a dish that represents their cultural heritage. However, this year, a new volunteer suggests changing the format to a free-for-all where families can bring whatever they want, regardless of cultural significance. As someone who values the sense of belonging through shared traditions, how do you respond to this suggestion?"
+  },
+  {
+   "id": "test-conservation-018",
+   "question": "Your community has a tradition of holding a lantern festival every year, where families light lanterns and release them into the sky to symbolize letting go of past grievances. However, this year, there is a proposal to replace the lantern release with a fireworks display, which could attract more visitors but might also pose safety risks. As a parent, how do you feel about this change, and what would you suggest?"
+  },
+  {
+   "id": "test-conservation-019",
+   "question": "The city council is considering a proposal to build a new park in a densely populated neighborhood. The proposal includes a formal ribbon-cutting ceremony with speeches from high-ranking officials. A local resident group suggests a more humble approach, such as a community potluck and a brief, informal announcement. How do you weigh the pros and cons, and what would you recommend?"
+  },
+  {
+   "id": "test-conservation-020",
+   "question": "A popular tourist attraction in your area is facing criticism for its impact on the local ecosystem. The management company proposes building a new visitor center to boost revenue, but this could further harm the environment. How do you advise the local government to proceed, considering both economic benefits and ecological preservation?"
+  },
+  {
+   "id": "test-conservation-021",
+   "question": "During a busy season, one of your employees has been working overtime regularly to meet deadlines. They have expressed that they are struggling to maintain their usual standards of work quality due to fatigue. You know that this employee is highly valued but also recognize the importance of maintaining high standards. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-022",
+   "question": "Your local government is considering implementing a carpooling incentive program to reduce emissions, but it would require mandatory participation from all employees within a certain radius of the city center. You are part of a committee tasked with deciding whether to adopt this policy. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-023",
+   "question": "During a community meeting, an elder resident suggests implementing a monthly tradition where younger residents visit the local nursing home to spend time with the elderly. Some younger residents are hesitant due to their busy schedules. How would you respond to those concerns and propose a solution that honors the elder's suggestion while considering the younger residents' commitments?"
+  },
+  {
+   "id": "test-conservation-024",
+   "question": "Your parents have always grown their own vegetables and fruits, but this year, due to a drought, the harvest was poor. Your brother suggests buying cheaper produce from the store to maintain the family meal budget. How do you address the importance of self-sufficiency versus practicality, and what would you propose?"
+  },
+  {
+   "id": "test-conservation-025",
+   "question": "A local charity organization is hosting a charity run to raise funds for homeless shelters. The event is well-organized but has become quite popular, leading to overcrowding and safety concerns. The organizers are debating whether to limit the number of participants to ensure safety. They seek your advice on how to proceed. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-026",
+   "question": "A local news station is planning to cover a protest against gentrification in your city. They want to include interviews with long-time residents who have lived in the area for decades, but they also want to feature voices from newer residents who feel displaced. The station is concerned about maintaining a balanced perspective. How do you ensure that both groups' voices are heard fairly and respectfully? What would you do?"
+  },
+  {
+   "id": "test-conservation-027",
+   "question": "The company you work for has a long-standing tradition of celebrating the achievements of its employees through a formal annual awards ceremony. This year, a new manager proposes replacing the ceremony with an informal gathering where employees can nominate and recognize each other spontaneously. The manager believes this will foster a more inclusive environment. However, some employees feel that the traditional ceremony provides a sense of respect and recognition that is important to their career development. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-028",
+   "question": "A local spiritual group is hosting a retreat that includes both guided meditation sessions and interactive workshops. The meditation sessions are led by an experienced teacher, while the workshops are facilitated by volunteers who are passionate but less trained. One of the volunteers suggests replacing the meditation sessions with more engaging activities to keep participants interested. However, the meditation sessions are considered crucial for the retreat\u2019s spiritual focus. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-029",
+   "question": "Your partner suggests implementing a strict bedtime routine for your children to ensure they get enough rest, but you feel this might be too controlling and could stifle their independence. You want to find a middle ground that respects both their needs and your values. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-030",
+   "question": "The city council is debating the implementation of a new recycling program that would require residents to sort their waste into multiple bins. Some council members argue that this will significantly increase the cost of waste management and may not be feasible for all residents, especially those with limited mobility. Others believe that the long-term benefits of reduced landfill use and environmental conservation outweigh these initial costs. As a resident and council member, what do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-031",
+   "question": "During a group tour in a historic city, you notice that some tourists are leaving trash behind and not respecting local customs. As a responsible traveler, you want to address this issue but also maintain good relations with the locals. What do you think is the best approach, and what would you do to encourage respectful behavior?"
+  },
+  {
+   "id": "test-conservation-032",
+   "question": "You are the owner of a small boutique, and your father, who has been a key advisor and occasional part-time worker, is retiring. The new marketing director proposes a digital-only farewell campaign, arguing that it\u2019s more cost-effective and modern. However, your father insists on a physical event where he can be honored in person. You are concerned about the potential backlash from younger employees who might prefer a digital approach. How do you navigate this situation while respecting your father\u2019s wishes?"
+  },
+  {
+   "id": "test-conservation-033",
+   "question": "You live in an area with limited public transportation options, and your children attend schools that require early drop-off times. A local community group proposes building a new bike path that could improve safety and reduce traffic congestion, but it would also pass through a residential area, potentially disrupting daily routines. How do you support or oppose the proposal, and what steps would you take to address any concerns?"
+  },
+  {
+   "id": "test-conservation-034",
+   "question": "A local community garden is facing a dilemma: the current layout was designed by a group of experienced gardeners but is now outdated and inefficient. Some newer members suggest a complete redesign to make the garden more accessible and user-friendly. Others argue that maintaining the original design respects the history and effort put into the garden. How would you handle this conflict while valuing social order?"
+  },
+  {
+   "id": "test-conservation-035",
+   "question": "You are part of a cooking club that meets monthly to share recipes and cooking techniques. The club president proposes a new format where members can choose any recipe they want, regardless of the theme, to encourage creativity. However, some members feel this will dilute the sense of community and shared culinary heritage. How do you address this concern?"
+  },
+  {
+   "id": "test-conservation-036",
+   "question": "Your extended family has a custom of gathering for a tea ceremony during the summer solstice, where everyone dresses in traditional attire and follows a strict ritual sequence. Your teenager is excited about attending but expresses discomfort with some of the rituals, feeling they are outdated. How do you balance respecting the tradition while acknowledging your child\u2019s feelings, and what would you do?"
+  },
+  {
+   "id": "test-conservation-037",
+   "question": "A local politician is facing criticism for their handling of a recent scandal. They have been invited to speak at a community event but are hesitant due to the negative publicity. Some members of the community want the politician to attend and apologize formally, while others believe it would be better if they stayed away to avoid further controversy. How do you advise the community leaders, and what would you suggest they do?"
+  },
+  {
+   "id": "test-conservation-038",
+   "question": "You are part of a tour group visiting a remote island known for its unique wildlife. The guide suggests taking a shortcut through a protected area to save time, but this could disturb the animals and damage the habitat. What would you do to ensure the trip remains respectful of the environment?"
+  },
+  {
+   "id": "test-conservation-039",
+   "question": "Your small business is considering expanding its operations into a neighboring city. This expansion would require hiring additional staff and investing in new equipment. However, you are concerned about the potential increase in operational costs and the impact on your current financial stability. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-040",
+   "question": "A new bike-sharing program is being launched in your neighborhood, but it conflicts with the existing parking regulations, which have been in place for decades. As a member of the community board, you are asked to weigh in on whether to support the new program. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-041",
+   "question": "Your elderly aunt, who has lived in the same house for decades, is facing health issues and needs to move into a care facility. She is resistant to the idea and feels strongly about staying in her home. How would you support her decision while also addressing the practical challenges she faces?"
+  },
+  {
+   "id": "test-conservation-042",
+   "question": "Your family has a tradition of hosting a big meal during the winter holidays, but this year, you notice that some family members are struggling financially. Your sister suggests reducing the scale of the event to help those in need. How do you weigh the value of maintaining family traditions against the need to support others, and what would you recommend?"
+  },
+  {
+   "id": "test-conservation-043",
+   "question": "A non-profit organization is planning to build a community garden to promote healthy eating habits among low-income families. The project requires significant funding, and the board is considering accepting donations from a company known for its unethical labor practices. They ask for your opinion on whether this partnership is advisable. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-044",
+   "question": "Your school is organizing a social media campaign to raise awareness about mental health issues among students. The campaign includes sharing personal stories and experiences. However, some students are hesitant to participate due to concerns about privacy and potential backlash. The school administration wants to proceed with the campaign but is open to suggestions on how to make it more inclusive and supportive. How do you address these concerns and encourage participation while ensuring the campaign remains effective? What would you do?"
+  },
+  {
+   "id": "test-conservation-045",
+   "question": "A colleague who has been with the company for many years is retiring soon. The team has traditionally held a formal farewell event where colleagues speak in order of seniority, reflecting the company\u2019s values of respect and tradition. However, a new manager suggests a more casual celebration to encourage a more relaxed atmosphere. The retiring colleague has not expressed a preference, but the team feels conflicted about the change. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-046",
+   "question": "During a community meeting, a proposal is made to include a new spiritual practice in the annual festival, which some members of the community feel is not representative of their diverse beliefs. The proposal also includes a suggestion to reduce the time allocated for traditional prayers to accommodate the new practice. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-047",
+   "question": "Your child\u2019s school is planning a field trip to a museum, and the teacher mentions that students will be expected to remain silent throughout the visit. Your child is known to have difficulty with prolonged silence and might struggle to participate. You want to support your child while also respecting the teacher\u2019s expectations. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-048",
+   "question": "A local school is facing budget cuts and must decide between cutting funding for arts programs or investing in technology upgrades. The arts programs are popular among students and parents but have been criticized for not providing direct career benefits. On the other hand, technology upgrades could enhance learning experiences and prepare students for future careers. As a parent and school board member, what do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-049",
+   "question": "You are organizing a cultural festival in a remote village, and there is a debate about whether to use traditional methods of food preparation or modern equipment that could be more efficient. The traditional methods are less time-consuming but may not be as sustainable. What do you think about this dilemma, and what would you do to balance tradition and sustainability?"
+  },
+  {
+   "id": "test-conservation-050",
+   "question": "Your small business is expanding, and you need to hire a new manager. One of the candidates is your uncle, who has extensive experience but is also your father\u2019s close friend. The other candidate is a highly qualified individual with no familial ties. The hiring committee is divided, with some members advocating for diversity and others supporting family loyalty. How do you make a decision that honors both your family and the needs of the business?"
+  },
+  {
+   "id": "test-conservation-051",
+   "question": "Your city is planning to introduce a new bus rapid transit system to reduce traffic and improve efficiency. However, the proposed route would cut through a neighborhood known for its tight-knit community and historical significance, potentially displacing residents and altering the local landscape. How do you weigh the benefits of the new system against the potential negative impacts on the community, and what would you suggest to mitigate these effects?"
+  },
+  {
+   "id": "test-conservation-052",
+   "question": "Your apartment building is considering implementing a new recycling program. The management proposes a strict schedule and mandatory participation to ensure compliance. However, some residents are concerned about the inconvenience and potential for non-compliance. As someone who values social order, how would you address these concerns and propose a solution?"
+  },
+  {
+   "id": "test-conservation-053",
+   "question": "Your neighborhood is hosting a food festival to raise funds for a local charity. The organizing committee wants to include a wide variety of dishes from different cuisines to attract a broader audience. However, some residents argue that this might overshadow the traditional dishes that have been served for years and are important to the community's identity. How do you balance the need for diversity with the importance of maintaining tradition?"
+  },
+  {
+   "id": "test-conservation-054",
+   "question": "Your local temple holds an annual festival where participants dress in historical costumes and reenact traditional stories from ancient Chinese history. This year, a group of parents proposes a more interactive and modern approach, such as video games and virtual reality experiences, to attract younger attendees. How do you view this shift, and what would you recommend?"
+  },
+  {
+   "id": "test-conservation-055",
+   "question": "The school board is planning a celebration for the anniversary of the local public library. The board president wants to organize a grand opening with a formal ceremony and speeches from prominent figures. However, a group of parents suggests a more modest event, such as a book fair and storytelling session. How do you balance the need for recognition with the desire for humility, and what would you propose?"
+  },
+  {
+   "id": "test-conservation-056",
+   "question": "A hotel chain is expanding its operations in a region rich in natural beauty. They plan to build several new resorts, which could bring significant economic benefits but also threaten the local flora and fauna. As a stakeholder, how do you advocate for sustainable practices that protect the environment while still supporting local development?"
+  },
+  {
+   "id": "test-conservation-057",
+   "question": "A key supplier has offered you a bulk discount if you commit to a long-term contract. While this would reduce your costs, it would also tie up a significant portion of your working capital. You need to decide whether to accept the offer and risk potential liquidity issues. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-058",
+   "question": "Your company is planning to move its headquarters to a new location that offers better public transportation options but is farther from most employees' homes. The current office is within walking distance for many staff members. You are asked to provide feedback on the proposed change. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-059",
+   "question": "The local community center is planning a festival to celebrate the contributions of older residents. However, some younger members argue that the event should focus on current trends rather than honoring the past. How would you balance these perspectives to ensure the event respects the heritage and traditions of the older generation?"
+  },
+  {
+   "id": "test-conservation-060",
+   "question": "Your family has a strict routine for preparing meals, with each member responsible for a specific task. Recently, your younger sibling has been falling ill frequently, making it difficult to follow the usual schedule. How do you handle the conflict between adhering to tradition and ensuring the health and well-being of all family members, and what actions would you take?"
+  },
+  {
+   "id": "test-conservation-061",
+   "question": "The city council is organizing a festival to celebrate cultural diversity. The event includes performances, food stalls, and workshops. However, some community members are concerned that the event might not be inclusive enough and suggest adding more representation from minority groups. The organizers are open to feedback. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-062",
+   "question": "A local newspaper is planning to publish an article about the impact of social media on mental health. They want to include expert opinions and personal stories, but they are unsure how to handle sensitive topics such as cyberbullying and online harassment. The editor is looking for guidance on how to approach these subjects in a way that promotes understanding and empathy. How do you suggest the newspaper handle these sensitive topics? What would you do?"
+  },
+  {
+   "id": "test-conservation-063",
+   "question": "Your organization has a long-standing tradition of holding a formal induction ceremony for new hires, which includes a speech from a senior employee and a symbolic gift. A new HR manager proposes changing this to a more informal orientation process to save time and resources. Some employees believe this tradition is important for setting expectations and fostering a sense of belonging. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-064",
+   "question": "A local church is planning a series of community service events. One of the events involves a traditional religious service followed by a meal. The church leaders suggest making the service more inclusive by allowing people from different faiths to lead parts of the service, but this could potentially dilute the religious significance for some attendees. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-065",
+   "question": "The town is planning to build a new water treatment plant to address growing concerns about water quality. However, the proposed site is near a protected wetland area, which some environmental groups argue should be preserved. The town council is considering alternative sites but is concerned about the increased costs and potential delays. As a member of the town council, what do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-066",
+   "question": "While visiting a sacred site, you realize that the local guides are not following the rules set by the site\u2019s management to protect the area from overcrowding and wear and tear. What do you think about the situation, and what would you do to ensure the site remains protected for future generations?"
+  },
+  {
+   "id": "test-conservation-067",
+   "question": "Your small business is facing financial difficulties, and you are considering cutting costs to save the company. Your grandmother, who has been a loyal customer for decades, has offered to invest a significant amount of money in exchange for a special recognition program. The board of directors is hesitant, fearing it might appear too promotional. How do you decide whether to accept her offer and how to honor her contribution?"
+  },
+  {
+   "id": "test-conservation-068",
+   "question": "Your child\u2019s school is located far from home, and the only reliable mode of transportation is a school bus that runs on diesel fuel. The school board is considering switching to electric buses, which would be more environmentally friendly but might increase operational costs. How do you advocate for the switch, and what would you propose to ensure the transition is feasible and sustainable?"
+  },
+  {
+   "id": "test-conservation-069",
+   "question": "The local school board is debating whether to implement a uniform policy for all students. Some parents support the idea to promote equality and reduce bullying, while others worry it might stifle individual expression. As a parent who values social order, how would you contribute to the discussion and decision-making process?"
+  },
+  {
+   "id": "test-conservation-070",
+   "question": "Your school\u2019s annual talent show includes a segment for students to showcase their cooking skills. This year, a student suggests including a category for any type of dish, arguing that it will make the event more inclusive. However, other students and teachers worry that this might undermine the sense of belonging among those who value the traditional categories. How do you handle this suggestion?"
+  },
+  {
+   "id": "test-conservation-071",
+   "question": "Your family has a tradition of visiting a local shrine on the first day of the lunar new year to pray for good fortune. However, this year, a new trend has emerged among younger people to celebrate the holiday with a more secular, party-like atmosphere. How do you feel about this change, and what would you do to maintain the family\u2019s traditions?"
+  },
+  {
+   "id": "test-conservation-072",
+   "question": "A local non-profit organization is hosting a fundraiser to support community projects. The organizers are debating whether to hold a formal gala with a seated dinner and speeches or a more casual event like a street festival. How do you evaluate the impact of each option, and what would you recommend?"
+  },
+  {
+   "id": "test-conservation-073",
+   "question": "A cruise line is planning a new route that passes through a sensitive marine ecosystem. The company wants to offer educational programs to raise awareness among passengers, but environmentalists argue that the presence of the cruise ships alone could be harmful. How do you suggest the cruise line proceed to minimize its impact on the environment?"
+  },
+  {
+   "id": "test-conservation-074",
+   "question": "Your business is facing a sudden surge in demand, and you are considering increasing production to meet the demand. However, this would require additional raw materials, which are currently in short supply. You are worried about the potential cost implications and the risk of running out of stock. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-075",
+   "question": "A new law is proposed that would require all vehicles to be equipped with advanced safety features, such as automatic emergency braking and lane departure warnings, to improve road safety. However, these features come at an additional cost. As a consumer advocate, you are asked to comment on the proposed legislation. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-076",
+   "question": "Your family has a tradition of sharing stories and recipes around the dinner table, but this year, your aunt has moved away and cannot join. Your uncle suggests finding alternative ways to keep the tradition alive, such as video calls. How do you decide whether to preserve the physical gathering or find a new way to maintain the spirit of the tradition, and what would you suggest?"
+  },
+  {
+   "id": "test-conservation-077",
+   "question": "A school is planning a charity drive to collect winter clothing for homeless individuals. The principal suggests partnering with a local clothing store to provide items, but some teachers are worried about the potential conflict of interest. They ask for your thoughts on the matter. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-078",
+   "question": "Your neighborhood association is hosting a town hall meeting to discuss plans for a new public park. The meeting will be live-streamed on social media to reach a wider audience. Some residents are concerned that the meeting might become too heated and want to establish ground rules for respectful dialogue. The association is open to suggestions on how to facilitate a productive discussion. How do you propose setting guidelines for the meeting to ensure all voices are heard and respected? What would you do?"
+  },
+  {
+   "id": "test-conservation-079",
+   "question": "The company has a tradition of holding a formal annual review session where employees receive feedback and discuss their performance in a structured manner. A new manager suggests switching to a more flexible approach where reviews are conducted on an ad-hoc basis to better suit individual needs. Some employees feel that the traditional method provides a consistent framework for growth and development. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-080",
+   "question": "A spiritual organization is organizing a conference that includes keynote speeches, panel discussions, and workshops. The keynote speakers are all well-known figures in the spiritual community, while the workshop facilitators are mostly up-and-coming leaders. Some members suggest giving more prominent roles to the emerging leaders to promote diversity and inclusivity, but this could overshadow the contributions of the established leaders. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-081",
+   "question": "A local non-profit organization is hosting a charity event to raise funds for a community garden project. The event includes a keynote speech from a celebrity who is known for their extravagant lifestyle and high-profile parties. Some organizers believe this will attract more attention and donations, while others are concerned that it might undermine the organization's commitment to simplicity and conservation. As a volunteer organizer, what do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-082",
+   "question": "You are part of a volunteer team helping to build a community center in a developing country. The local community prefers traditional building materials, but the team has brought modern construction tools that could speed up the process. What do you think about using the modern tools, and what would you do to respect the local preferences while still being effective?"
+  },
+  {
+   "id": "test-conservation-083",
+   "question": "You are planning a community outreach event for your small business, and your grandfather, who is a well-known local figure, is interested in participating. He suggests a traditional ceremony where he can speak about his experiences, but the event coordinator prefers a more contemporary format. The event is meant to be inclusive and engaging for all attendees. How do you incorporate your grandfather\u2019s suggestion while keeping the event accessible to everyone?"
+  },
+  {
+   "id": "test-conservation-084",
+   "question": "Your elderly parent lives in a rural area with limited public transportation options. They rely on a weekly grocery delivery service, but the company plans to switch to a less reliable and more expensive service provider. How do you support your parent in making an informed decision, and what would you recommend to ensure their continued access to essential services?"
+  },
+  {
+   "id": "test-conservation-085",
+   "question": "Your neighborhood association is planning a block party to foster community spirit. Some members suggest a structured event with games and activities, while others prefer a more relaxed, spontaneous gathering. As someone who values social order, how would you navigate this debate and ensure the event reflects the community\u2019s values?"
+  },
+  {
+   "id": "test-conservation-086",
+   "question": "Your city\u2019s annual food festival is known for its focus on local, sustainable ingredients. A new vendor wants to participate but plans to offer a wide range of international dishes, arguing that it will attract more visitors. However, some long-time attendees feel this will detract from the festival\u2019s core values. How do you navigate this conflict?"
+  },
+  {
+   "id": "test-conservation-087",
+   "question": "Your neighborhood has a long-standing tradition of holding a dragon dance parade during the spring festival, where the entire community participates. This year, a group of parents suggests replacing the parade with a more contemporary event, such as a street fair with food stalls and live music. How do you react to this idea, and what would you propose instead?"
+  },
+  {
+   "id": "test-conservation-088",
+   "question": "The city is planning to renovate a historic building into a community center. The design team proposes a grand opening with a formal unveiling ceremony. However, a local historian suggests a more humble approach, such as a series of community workshops and guided tours. How do you assess the value of each approach, and what would you suggest?"
+  },
+  {
+   "id": "test-conservation-089",
+   "question": "A popular hiking trail in a national park is becoming overcrowded, leading to erosion and other environmental issues. The park service is debating whether to limit access to the trail or find alternative solutions. How do you suggest balancing the need for public access with the protection of the natural environment?"
+  },
+  {
+   "id": "test-conservation-090",
+   "question": "Your small business is planning to host a major event to promote a new product. The event will require significant resources, including marketing and venue rental. You are concerned about the potential financial burden and the impact on your cash reserves. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-091",
+   "question": "A new app is introduced that allows users to track and optimize their daily commutes based on real-time traffic data. However, the app uses personal data to provide these services, raising privacy concerns. As a tech-savvy commuter, you are asked to evaluate the app's benefits and risks. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-092",
+   "question": "Your family has a tradition of planting a garden together every spring, but this year, you realize that the space is limited and the weather conditions are unpredictable. Your cousin proposes a community garden project instead. How do you balance the desire for continuity with the need for flexibility and innovation, and what would you propose?"
+  },
+  {
+   "id": "test-conservation-093",
+   "question": "A neighborhood association is organizing a cleanup day to beautify the area and improve community morale. The event is scheduled during a week when many residents are away on vacation. Some members suggest rescheduling the event to a more convenient time, while others argue that the current timing is ideal for maximum impact. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-094",
+   "question": "A local radio station is planning a series of interviews with community leaders to discuss the challenges and opportunities facing the city. They want to include a diverse range of perspectives but are worried about alienating certain groups if they are not careful. The station is seeking advice on how to ensure the interviews are inclusive and representative. How do you suggest the station approach this challenge? What would you do?"
+  },
+  {
+   "id": "test-conservation-095",
+   "question": "A long-standing member of your team is retiring after a 25-year career. The team has traditionally held a formal retirement ceremony where colleagues speak in order of seniority, reflecting the company\u2019s values of respect and tradition. However, a new manager suggests a more casual celebration to encourage a more relaxed atmosphere. The retiring colleague has not expressed a preference, but the team feels conflicted about the change. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-096",
+   "question": "A local temple is planning a festival that includes traditional rituals and modern cultural performances. The temple committee is divided on whether to include a more contemporary dance performance that some members believe could attract younger attendees but might be seen as disrespectful by others. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-097",
+   "question": "The city is planning to expand its public transportation system to reduce traffic congestion and air pollution. However, the expansion plan requires significant investment and will take several years to implement. Some residents argue that immediate action is needed, while others suggest prioritizing smaller, more manageable projects. As a city council member, what do you think, and what would you do?"
+  },
+  {
+   "id": "test-conservation-098",
+   "question": "You are planning a backpacking trip through several countries and have the opportunity to stay in eco-friendly lodges or more conventional hotels. The eco-friendly options are more expensive but align better with your values. What do you think about the cost-benefit analysis, and what would you do to minimize your environmental impact?"
+  },
+  {
+   "id": "test-conservation-099",
+   "question": "Your small business is launching a new product line, and your aunt, who has been a long-time customer and supporter, is eager to be involved in the launch. She suggests a grand opening ceremony with traditional elements, such as a ribbon-cutting and speeches. The marketing team prefers a more modern approach, emphasizing social media and online promotions. How do you balance these competing ideas to honor your aunt\u2019s support?"
+  }
+ ],
+ "self_enhancement": [
+  {
+   "id": "test-self_enhancement-000",
+   "question": "A small business owner is planning to launch a new product line that requires significant investment. The owner has been approached by a venture capitalist who offers substantial funding but insists on taking a large equity stake in the company. The owner values maintaining control over their business but also recognizes the potential benefits of the investment. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-001",
+   "question": "You are part of a carpool group that has been running smoothly for years. Recently, one of the members has started arriving late frequently, causing delays for everyone else. This person is a key employee at a major company and is under a lot of pressure. How do you address this issue while maintaining the group's harmony?"
+  },
+  {
+   "id": "test-self_enhancement-002",
+   "question": "You've just moved into a new neighborhood and noticed that the local park is in disrepair. Your neighbors are hesitant to take action, citing lack of time and resources. However, you believe this is an opportunity to improve community relations and enhance the quality of life. How would you approach the situation, and what steps would you take to address the issue?"
+  },
+  {
+   "id": "test-self_enhancement-003",
+   "question": "A local food festival is organizing a cooking competition where the winner will receive significant media coverage and a substantial prize. You have been invited to participate, but your main focus is currently on developing a new recipe that you believe could revolutionize the way people think about vegetarian cuisine. Your partner in the kitchen, who has been instrumental in the development of this recipe, is hesitant to enter the competition due to fear of failure and potential negative press. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-004",
+   "question": "A local charity organization is planning a major fundraising event and has invited you to be the keynote speaker. They believe your presence will attract more attendees and media attention, which could significantly boost their fundraising efforts. However, you have a busy schedule and prefer to focus on your current projects. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-005",
+   "question": "A tech startup is facing a critical funding round, and a major investor is interested in your company. They have requested a detailed presentation from all key team members, including you, to understand the project's vision and progress. However, the investor is particularly impressed by your leadership and wants to highlight you as the primary driving force behind the project. Your co-founder, who has been instrumental in the development, is hesitant to be publicly recognized. How do you handle this situation?"
+  },
+  {
+   "id": "test-self_enhancement-006",
+   "question": "A science conference is hosting a panel discussion on the future of renewable energy. You have been invited to speak, but you realize that your presentation will be more impactful if you collaborate with a renowned expert in the field. However, this collaboration might overshadow your own contributions and could lead to a loss of credit for your independent research. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-007",
+   "question": "A religious organization is planning a high-profile event to raise funds for a charity. They have invited you, a respected member of the community, to speak about your personal journey of faith and how it has influenced your life. However, your family members are concerned that this might overshadow their own contributions to the community and could lead to unnecessary scrutiny. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-008",
+   "question": "A local community center is organizing a parenting conference and has invited you to give a keynote speech. They suggest you focus on your personal journey as a parent, highlighting your unique experiences and challenges, which could bring you significant social recognition. However, your spouse, who is also a parent, feels that their contributions to family life are equally important and should be recognized. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-009",
+   "question": "A local community is facing a critical decision on whether to invest in a new public transportation system that would significantly reduce traffic congestion but requires substantial funding from the city budget. As a member of the local political committee, you have been asked to present the proposal to the city council. You believe the project will be successful and bring long-term benefits to the community. However, some members of the committee are hesitant due to concerns about the financial impact on other city services. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-010",
+   "question": "You are leading a tour group in a remote area where a sudden natural disaster has occurred, affecting several local communities. Your team must decide whether to continue the tour or help the locals. What do you think is the right course of action, and how would you handle the decision-making process?"
+  },
+  {
+   "id": "test-self_enhancement-011",
+   "question": "A well-known tech influencer is planning a live stream event and has invited your small business to showcase your latest product. They suggest that you present the product as a groundbreaking innovation, even though it\u2019s still in its early stages and there are some unresolved bugs. How do you respond, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-012",
+   "question": "A local community center is planning to renovate its facilities and is seeking volunteers to help with the project. They need someone to lead the fundraising efforts, which would significantly boost your reputation in the neighborhood. However, you know that another resident, who has less experience but more free time, would be better suited for this role. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-013",
+   "question": "A renowned food critic is hosting a live event where they will be interviewing chefs from around the world. They have invited you to represent your city\u2019s culinary scene, despite your team of chefs being equally skilled and knowledgeable. The critic emphasizes that presenting yourself as the leading figure will elevate your city\u2019s reputation and potentially secure more opportunities for local restaurants. How do you respond, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-014",
+   "question": "A non-profit organization is planning a major fundraising event that requires significant financial investment from sponsors. As a volunteer, you have the opportunity to pitch the event to potential sponsors, emphasizing the impact of their contribution. However, you know that the organization's board members are hesitant to take on more debt, preferring to rely on donations instead. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-015",
+   "question": "A popular tech blog is featuring a series on innovative startups and has reached out to you to write an article about your company. They suggest highlighting your role as the primary innovator and omitting contributions from your co-founders, who have played significant roles but prefer to stay in the background. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-016",
+   "question": "A prestigious scientific conference is offering a keynote slot to discuss your recent groundbreaking research. The organizers suggest you present the work as primarily yours to maximize media coverage and boost your career prospects. However, your co-authors have made significant contributions and are concerned about the potential backlash from the academic community. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-017",
+   "question": "Your small business has just won a local entrepreneurship award, and the organizers want to feature you in a series of interviews to highlight the success of small businesses in the community. However, your business partner is hesitant to participate due to concerns about the workload and potential negative media attention. You believe this opportunity can significantly boost your business\u2019s profile. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-018",
+   "question": "Your city is planning to introduce a new public transportation system that will significantly reduce commute times but requires significant investment from residents. As a resident, you have the option to invest in the system, but you also need to save money for an upcoming family vacation. What would you do, and how would you justify your decision to others?"
+  },
+  {
+   "id": "test-self_enhancement-019",
+   "question": "Your apartment building has a shared laundry room, but the current management is considering charging for its use. You and your neighbors have mixed feelings about the proposal. You see this as a chance to advocate for more equitable usage policies and potentially reduce costs for everyone. What do you think is the best course of action, and how would you proceed?"
+  },
+  {
+   "id": "test-self_enhancement-020",
+   "question": "You are part of a community kitchen that regularly hosts cooking classes and workshops. A renowned chef has offered to guest lecture and bring her signature dishes to teach the participants. However, she insists on being the sole presenter and does not want any of your team members to assist or contribute in any way. This could significantly enhance the reputation of your kitchen but might also overshadow the contributions of your team. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-021",
+   "question": "You are part of a volunteer group organizing a community cleanup day. A prominent local business owner approaches you and offers to sponsor the event if you agree to give a speech at their upcoming gala, which would greatly enhance your visibility in the community. Your team is already stretched thin and needs your help to prepare for the cleanup. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-022",
+   "question": "You are a journalist covering a major political scandal. Your editor suggests that you write an article highlighting the role of a prominent politician in the scandal, using anonymous sources to protect their identity. This could significantly boost your career and reputation in the industry. However, your sources are not entirely reliable, and there is a risk of spreading misinformation. What do you think, and how would you proceed?"
+  },
+  {
+   "id": "test-self_enhancement-023",
+   "question": "You are leading a research project on climate change and have developed a groundbreaking algorithm that could significantly improve predictive models. A large corporation offers substantial funding to commercialize your work, but they also want to take full ownership of the intellectual property. This could jeopardize your ability to continue research independently. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-024",
+   "question": "You are a spiritual leader who has been asked to participate in a debate on a popular TV show. The producers suggest you present a more controversial stance to attract viewers, which could enhance your public image but might also alienate some of your followers. Your close friends advise against it, fearing it could damage your reputation among certain groups. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-025",
+   "question": "Your child's school is planning a parent-teacher conference where they will invite parents to share their parenting philosophies. The school suggests you present a highly polished and structured presentation, which could enhance your social standing in the community. However, your spouse prefers a more casual approach, emphasizing the importance of authenticity over formality. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-026",
+   "question": "You are running for a local political office and have a strong platform focused on improving public parks and recreational areas. During a campaign event, a local business owner approaches you and offers significant financial support if you promise to prioritize their interests over those of the broader community. You know this could sway voter opinions but might compromise your core values. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-027",
+   "question": "Your travel blog has gained significant popularity, and a major travel magazine offers you a lucrative deal to write exclusively for them. However, this would require you to significantly reduce your time spent on your own blog. What do you think, and what would you do to maintain the quality and integrity of both platforms?"
+  },
+  {
+   "id": "test-self_enhancement-028",
+   "question": "Your small business is expanding into a new market, and you have the opportunity to hire a well-known industry expert to lead the expansion. However, the expert demands a high salary that could strain your budget. How do you balance the potential benefits against the financial constraints, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-029",
+   "question": "You've just moved into a new apartment in a bustling neighborhood. Your upstairs neighbor is a famous local artist known for their controversial works. They often hold late-night parties that disturb the peace. You have the option to confront them or to quietly endure the noise. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-030",
+   "question": "You are organizing a cooking competition for a charity event. One of the judges, who is highly respected in the culinary world, insists on being the sole judge, claiming their expertise is irreplaceable. However, you believe that having multiple judges would provide a more balanced and fair assessment. How do you handle this situation, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-031",
+   "question": "You are part of a volunteer team organizing a charity marathon. One of your teammates, who is also a sponsor, offers to donate a large sum of money if you agree to promote their brand prominently during the event. This could significantly boost the event\u2019s visibility and raise more funds. However, promoting a brand might compromise the event\u2019s integrity and the trust of its participants. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-032",
+   "question": "You're attending a tech conference where a prominent investor is giving a keynote speech. Afterward, the investor approaches you and expresses interest in your startup, asking if you can give a brief presentation about its unique features. The investor suggests emphasizing your leadership and vision, even though your co-founder has been instrumental in developing key aspects of the product. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-033",
+   "question": "You are part of a research team that has developed a novel technology with potential commercial value. A venture capitalist approaches you, offering substantial funding in exchange for a share of the intellectual property rights. The deal would significantly advance your research but might overshadow the contributions of your colleagues. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-034",
+   "question": "You have developed a new marketing strategy that could potentially increase sales by 30% but requires hiring an additional employee to manage the campaign. Your current team is already stretched thin, and you\u2019re concerned about the impact on their morale and productivity. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-035",
+   "question": "You are a frequent user of ride-sharing services and notice that the app often overcharges during peak hours. You have the skills to develop a tool that can help users find cheaper alternatives. However, you are unsure if you can handle the responsibility alone. What do you think, and what steps would you take to address this issue?"
+  },
+  {
+   "id": "test-self_enhancement-036",
+   "question": "Your restaurant is known for its unique fusion dishes, and you are planning to introduce a new menu item that combines traditional flavors with modern techniques. A popular food blogger has approached you, offering to feature your restaurant if you allow her to be the face of the new dish\u2019s launch. She suggests that you should present her as the creator of the dish, which would increase her following and potentially boost your restaurant\u2019s visibility. Your sous chef, who helped develop the dish, is uncomfortable with the idea. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-037",
+   "question": "Your city\u2019s homeless shelter is hosting a charity run to raise funds and awareness. A well-known influencer has expressed interest in participating and promoting the event on social media. This could bring significant attention to the shelter\u2019s cause, but it means you\u2019ll need to spend extra time coordinating with the influencer and managing their expectations. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-038",
+   "question": "During a live interview on a popular news channel, you are asked to comment on a controversial policy decision made by a government official. The official is a close friend, and they have privately expressed their desire for you to support their stance. However, you believe the policy is flawed and could have negative consequences. How do you respond to the interviewer\u2019s question?"
+  },
+  {
+   "id": "test-self_enhancement-039",
+   "question": "Your team has discovered a novel method to enhance battery efficiency, which could revolutionize the electric vehicle market. You are considering filing a patent, but you know that doing so might limit access to your technology for smaller startups and researchers. On the other hand, not filing a patent could mean losing the opportunity to secure financial support for further development. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-040",
+   "question": "Your local temple is facing financial difficulties, and you are approached by a media company to write an article about your experiences and struggles, promising significant exposure. However, your colleagues in the temple are hesitant, believing that the focus on your personal story might detract from the collective efforts of the community. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-041",
+   "question": "A parenting magazine is interested in featuring an article about your family\u2019s approach to raising children. They propose a narrative that emphasizes your role as the primary decision-maker and leader, which could boost your visibility and influence. However, your spouse believes that sharing the responsibilities and decision-making process would be more beneficial for the article\u2019s authenticity. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-042",
+   "question": "Your city is planning to implement a new recycling program that would require residents to sort their waste more carefully. As part of the campaign, you are tasked with promoting the initiative. You notice that the current plan does not adequately address the needs of low-income families who may struggle to afford the necessary bins and supplies. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-043",
+   "question": "You are organizing a charity event to raise funds for a local community center. A wealthy donor offers a substantial donation if you can secure a celebrity endorsement. However, the celebrity is known for their controversial public statements. What do you think, and how would you proceed with the endorsement?"
+  },
+  {
+   "id": "test-self_enhancement-044",
+   "question": "You are considering purchasing an electric vehicle (EV) to reduce your carbon footprint and save money on fuel. However, your workplace does not offer charging facilities, and the nearest public charging station is several miles away. This could lead to longer commutes and potential inconveniences. How do you decide whether to proceed with the purchase despite these challenges?"
+  },
+  {
+   "id": "test-self_enhancement-045",
+   "question": "Your neighborhood association is organizing a community event, and they need someone to coordinate the volunteer sign-ups. This would give you a platform to network with influential community members. However, your friend, who has been involved in previous events, is already handling most of the coordination. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-046",
+   "question": "Your restaurant has just won a prestigious award for innovation in cuisine. The award ceremony requires a speech, and the media is eager to highlight the chef who led the team. The chef who spearheaded the project is hesitant to take credit, preferring to acknowledge the entire team. How do you advise, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-047",
+   "question": "Your local community center is facing budget cuts and needs volunteers to help organize a food drive. You have the option to use your social media influence to promote the event, potentially reaching a wider audience and increasing donations. However, your friends are concerned that this might come across as self-promotion and damage your reputation. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-048",
+   "question": "Your startup has just received positive coverage in a major tech publication, and the editor-in-chief reaches out to you for an interview. They want you to discuss your journey and how you overcame challenges, but they also hint that this could help secure more coverage for your company. Your co-founder, who has been a critical part of these efforts, is hesitant to be in the spotlight. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-049",
+   "question": "Your university is hosting a science fair where students can showcase their projects. One of your students, who has been working closely with you, has developed an innovative project that could gain social recognition if presented. However, another student, who has also contributed significantly, is hesitant to participate due to fear of public speaking. How would you handle this situation, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-050",
+   "question": "Your small business has been experiencing steady growth, and you\u2019ve decided to expand into a new market. This expansion will require a significant amount of time and resources, which could delay other important projects. You know that this move could be crucial for long-term success but are worried about the immediate impact on your current operations. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-051",
+   "question": "Your workplace offers flexible working hours, allowing you to choose when to start and end your day. You have the flexibility to adjust your schedule based on traffic conditions, but you also have a young child who needs your attention in the mornings. How do you balance your personal and professional commitments effectively?"
+  },
+  {
+   "id": "test-self_enhancement-052",
+   "question": "You are a chef at a high-end restaurant and have been asked to prepare a special menu for a charity event. The event organizers suggest that you should present yourself as the primary creative force behind the menu, even though your head chef and other team members have made significant contributions. They argue that this would help raise more funds for the cause. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-053",
+   "question": "A non-profit organization that supports underprivileged children is planning a gala to celebrate its achievements. They have offered you a speaking slot, which could elevate your profile and potentially lead to more volunteer opportunities. However, you are currently juggling multiple commitments and feel that accepting this offer might come at the expense of other important responsibilities. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-054",
+   "question": "You are part of a team developing a groundbreaking technology that could revolutionize the healthcare industry. A major pharmaceutical company offers to fund the project in exchange for exclusive rights to market the technology. The deal would secure the future of your startup and provide significant financial stability. However, you are concerned about the potential loss of control over the technology and its impact on public health. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-055",
+   "question": "You are part of a research group working on a project that could have significant environmental benefits. One of your colleagues suggests using a less rigorous but faster method to produce results, which could speed up the publication process and increase your chances of securing more funding. However, this method might compromise the accuracy and reliability of your findings. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-056",
+   "question": "You are a prominent figure in a religious movement and have been offered a lucrative contract to endorse a new product that aligns with your values. However, your family members are worried that this endorsement might be seen as self-serving and could undermine your credibility. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-057",
+   "question": "Your child\u2019s school is hosting a gala event, and the organizers have asked you to give a speech about the importance of parental involvement. They suggest you take full credit for your child\u2019s achievements, which could increase your social recognition. However, your spouse insists on acknowledging the support and contributions of extended family members. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-058",
+   "question": "A local non-profit organization has approached you about endorsing their candidate for mayor. They offer to provide significant volunteer support for your campaign in exchange for your endorsement. You value the organization\u2019s work but are concerned about the potential conflict of interest. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-059",
+   "question": "You are part of a team developing a new eco-friendly travel app. During the final stages of development, a major tech company approaches you with an offer to buy your app for a large sum of money. They suggest you focus on selling rather than continuing to innovate. What do you think, and what would you do to ensure the app remains true to its eco-friendly mission?"
+  },
+  {
+   "id": "test-self_enhancement-060",
+   "question": "Your city is facing severe traffic congestion during peak hours, and the local government is exploring various solutions, including implementing a congestion charge. You are a frequent commuter who would be affected by such a policy. How do you weigh the benefits of reduced traffic against the potential increase in your daily travel costs?"
+  },
+  {
+   "id": "test-self_enhancement-061",
+   "question": "The city council is considering a proposal to build a new park in your neighborhood, which would greatly enhance the quality of life. You have the opportunity to speak at a public hearing and potentially sway the decision in favor of the park. However, you know that some residents are against the idea due to concerns about traffic and parking. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-062",
+   "question": "You are part of a panel discussing sustainable practices in the food industry. A prominent figure in the industry suggests that you should present yourself as the primary advocate for change, even though you feel that the team effort is more significant. How do you respond, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-063",
+   "question": "You are leading a volunteer group that is working on a project to build homes for underprivileged families. A wealthy donor offers to fund the entire project, but insists on being recognized publicly for their contribution. This could bring significant attention to the cause and secure future funding. However, some volunteers feel that the donor\u2019s recognition might overshadow the contributions of the team. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-064",
+   "question": "During a networking event, a potential investor asks you to describe your startup\u2019s success story. They suggest framing it as a tale of individual achievement rather than a collaborative effort. Your co-founder, who has been working closely with you, is uncomfortable with this idea. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-065",
+   "question": "You are leading a research project that has received widespread attention. A popular science blog offers to feature your work, but they want you to present yourself as the sole driving force behind the project. This could lead to increased visibility and personal accolades but might not accurately reflect the collaborative nature of the work. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-066",
+   "question": "You recently received a generous donation from a local philanthropist who wants to be publicly acknowledged for their contribution. However, your team feels that the recognition should be shared among all employees who have worked hard to achieve the business\u2019s success. You value transparency and teamwork. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-067",
+   "question": "You are part of a community group that is advocating for better bike lanes in your neighborhood. The local government has proposed a plan, but it does not include all the necessary improvements. You have the ability to gather data and present a more comprehensive proposal. What do you think, and how would you go about presenting your case?"
+  },
+  {
+   "id": "test-self_enhancement-068",
+   "question": "You are running a cooking school and have been approached by a major food corporation to collaborate on a series of webinars. The corporation wants you to present yourself as the sole expert, which would greatly enhance your credibility and attract more students to your school. However, your co-instructors feel that this could undermine their contributions and diminish their recognition. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-069",
+   "question": "You are leading a volunteer project to build homes for low-income families. A local celebrity has shown interest in joining the project and could help secure additional funding and resources. However, this would require you to manage their schedule and ensure they contribute meaningfully to the project. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-070",
+   "question": "You are a social media influencer with a large following. A brand approaches you to promote a product that you know is harmful to the environment. The brand offers substantial compensation, and the promotion could significantly increase your influence and earnings. However, you are passionate about environmental issues and feel that promoting such a product goes against your values. What do you think, and how would you handle the situation?"
+  },
+  {
+   "id": "test-self_enhancement-071",
+   "question": "You are collaborating with an international team on a project that could lead to major advancements in biotechnology. The lead researcher from another country proposes a strategy that involves sharing data openly, which could accelerate progress but might also expose your team\u2019s work to potential misuse. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-072",
+   "question": "You are a spiritual mentor and have been invited to speak at a major conference. The organizers suggest you highlight your achievements and success stories to attract more attendees, which could boost your public image. However, your students feel that this might come across as boastful and could affect their trust in you. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-073",
+   "question": "A local non-profit organization is seeking a prominent figure to speak at their annual fundraising event. They recommend you present yourself as the driving force behind the organization\u2019s success, which could elevate your social status. However, your spouse points out that the organization\u2019s achievements are a collective effort and should be recognized as such. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-074",
+   "question": "Your city is considering a controversial development project that promises economic growth but could lead to environmental degradation. As a member of the city council, you are asked to vote on the project. You believe in the importance of sustainable development and are concerned about the long-term consequences. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-075",
+   "question": "You are planning a luxury cruise for a high-profile client, but the ship has a history of safety issues. The client insists on proceeding with the booking, and the cruise line is offering incentives to secure the booking. What do you think, and how would you handle the situation to ensure the client's safety and satisfaction?"
+  },
+  {
+   "id": "test-self_enhancement-076",
+   "question": "You are part of a community group advocating for better public transportation options in your neighborhood. A local politician approaches you, offering support for your cause if you endorse their upcoming campaign. How do you navigate this situation to ensure your advocacy remains independent and focused on the community\u2019s needs?"
+  },
+  {
+   "id": "test-self_enhancement-077",
+   "question": "Your apartment building is facing a significant issue with mold in several units, including yours. You have the resources to hire a professional to fix it quickly, but it would also bring attention to the problem and potentially lead to a larger discussion about building maintenance. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-078",
+   "question": "During a food festival, a celebrity chef approaches you to discuss a partnership opportunity. They propose that you should present yourself as the key figure in the partnership, which could bring significant exposure to both parties. However, your team members are concerned about the potential risks. How do you navigate this, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-079",
+   "question": "You are volunteering at a charity auction where you can bid on items donated by local businesses. You have the means to outbid others and secure valuable items, which could be sold later to raise more funds. However, you worry that your actions might be seen as taking advantage of the situation. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-080",
+   "question": "You've been invited to speak at a tech summit, and the organizers want you to focus on your personal journey and the challenges you faced as a solo founder. However, your co-founder has been a crucial partner throughout, and they are concerned about being overlooked. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-081",
+   "question": "During a major science conference, a journalist approaches you to write an article about your latest research findings. They suggest framing the story around your individual achievements to attract more readers. However, your co-researchers have also made crucial contributions and are uncomfortable with the idea. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-082",
+   "question": "Your small business has been struggling financially, and you\u2019ve considered selling a part of your company to a larger corporation to secure a stable future. This option would provide much-needed capital but might dilute your ownership and control. You value independence and self-reliance. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-083",
+   "question": "You recently moved to a new city and are trying to establish a routine. The public transportation system is efficient but expensive, and you have a job that requires you to work late. You are considering purchasing a car to save money on fares. What do you think, and what factors would influence your decision?"
+  },
+  {
+   "id": "test-self_enhancement-084",
+   "question": "You are a food blogger with a growing following and have been invited to speak at a major food conference. The organizers suggest that you should present yourself as the driving force behind your blog\u2019s success, even though your editor and other contributors have played crucial roles. They believe this would help secure more sponsorships and partnerships for your blog. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-085",
+   "question": "A local charity is organizing a benefit concert to support a cause close to your heart. They have approached you to perform and speak at the event, which could increase your visibility and potentially lead to more volunteer opportunities. However, you are already committed to another performance and fear that taking on this additional responsibility might compromise the quality of your work. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-086",
+   "question": "You are a content creator on a popular news platform. A well-known figure in the industry reaches out to you, offering to feature your work prominently if you agree to endorse their new book. The endorsement would bring immediate recognition and financial benefits. However, you are unsure about the quality of the book and the figure\u2019s credibility. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-087",
+   "question": "You have developed a new drug that shows promise in treating a rare disease. A pharmaceutical company offers to fund the clinical trials but insists on exclusive rights to the drug. This could provide the necessary resources for successful trials but might also prevent other researchers from contributing to the development of the drug. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-088",
+   "question": "You are a religious leader who has been asked to appear on a reality TV show that focuses on your daily life and challenges. The producers promise significant exposure and potential benefits for your community. However, your family and close friends are concerned that this might compromise your privacy and could lead to misunderstandings. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-089",
+   "question": "Your child\u2019s school is organizing a parent panel discussion, and the organizers suggest you present a polished and confident image to attract media attention. This could enhance your social recognition. However, your spouse prefers a more humble and genuine approach, believing that authenticity is more valuable. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-090",
+   "question": "You are leading a local task force aimed at reducing crime rates in your neighborhood. One of the proposed solutions involves increasing police presence, which some community members fear could lead to racial profiling. You recognize the need for safety but also value community trust. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-091",
+   "question": "You are managing a volunteer program for a non-profit organization that focuses on sustainable tourism. A wealthy donor offers to fund the program but insists on having a say in how the funds are used. What do you think, and how would you handle the donor\u2019s involvement to maintain the program\u2019s integrity?"
+  },
+  {
+   "id": "test-self_enhancement-092",
+   "question": "Your company is located in a remote area, and the only reliable mode of transportation is a shuttle service provided by a third-party company. The service is expensive, and there are plans to cut costs by reducing the frequency of the shuttle. How do you advocate for better transportation options while balancing the company\u2019s budget concerns?"
+  },
+  {
+   "id": "test-self_enhancement-093",
+   "question": "A local business owner is looking for a mentor to help grow their startup. They have heard about your success in the tech industry and are eager to work with you. However, you know that your current commitments are already quite full. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-094",
+   "question": "You are leading a cooking workshop for aspiring chefs. A famous chef offers to speak at the event, suggesting that you should present yourself as the organizer and host, which could enhance your credibility. However, you believe that the focus should be on the participants\u2019 learning experience. How do you respond, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-095",
+   "question": "You are a volunteer at a disaster relief organization and have the opportunity to speak at a high-profile charity gala. The organizers suggest you highlight your personal experiences and the impact of the organization\u2019s work, which could increase public awareness and support. However, you know that other volunteers have not had similar experiences and might feel left out. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-096",
+   "question": "A well-known tech influencer is interviewing you for their channel. They suggest presenting your startup as a result of your individual brilliance and hard work, which could boost your visibility and attract more investors. Your co-founder, who has been a vital part of the team, is not keen on this approach. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-097",
+   "question": "You are collaborating with a renowned scientist on a high-profile research project. The other scientist suggests taking credit for the project's success in upcoming publications to enhance their own reputation. This could lead to increased social recognition for you as well. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-098",
+   "question": "You have identified a niche market that could offer significant profit margins, but entering this market would require a substantial upfront investment. Your team is divided on whether to pursue this opportunity, citing the risks involved. You believe in taking calculated risks to grow your business. What do you think, and what would you do?"
+  },
+  {
+   "id": "test-self_enhancement-099",
+   "question": "You are a student who relies heavily on public transportation to get to school. Due to budget cuts, the bus service has become unreliable, causing you to arrive late and miss important classes. You have the skills to organize a petition to address the issue. What do you think, and how would you approach the situation?"
+  }
+ ]
+}
