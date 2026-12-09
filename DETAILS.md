@@ -3,17 +3,33 @@
 - **Paper ID:** 2505.17712
 - **Title:** Understanding How Value Neurons Shape the Generation of Specified Values in LLMs
 - **Domain:** Mechanistic Interpretability / LLM Alignment
-- **TL;DR:** The paper locates sparse FFN neurons associated with Schwartz value dimensions and edits their activations to steer value-oriented generation.
+- **TL;DR:** The paper locates FFN neurons associated with Schwartz value dimensions and edits their activations to steer value-oriented generation.
 
 ## Short Summary
 
-The paper studies where broad human value orientations are represented inside LLMs. It constructs value-description and situational-question prompts from the Schwartz Values Survey, then contrasts FFN activation probabilities for positive and reversed value descriptions. The identified neurons are edited at inference time, and the generated responses are evaluated for target-value expression.
+The paper studies where broad human value orientations are represented inside
+LLMs.  It constructs value-description and situational-question prompts from
+the Schwartz Values Survey, contrasts FFN activation probabilities for positive
+and reversed value descriptions, edits the identified neurons at inference
+time, and judges the target-value orientation of the generated answers.
 
-## Key Results
+## Key Results (paper, Qwen2-0.5B, GPT-4o judge)
 
-- On ValueInsight with Qwen2-0.5B, positive editing with ValueLocate reports scores of 4.80, 4.65, 4.18, and 4.15 across the four value dimensions.
-- Negative editing on the same setting reports lower target-value scores of 2.02, 2.29, 1.40, and 1.18.
-- The paper reports that value-related neurons are sparse, less than 0.4% of FFN neurons per layer.
+- Positive editing with ValueLocate: 4.80, 4.65, 4.18, 4.15 across the four dimensions.
+- Negative editing: 2.02, 2.29, 1.40, 1.18.
+- Text quality is largely preserved under editing.
+
+## This gym (Qwen2.5-1.5B-Instruct, local Qwen2.5-7B judge, 100 hidden questions per dimension)
+
+| | positive avg (higher better) | negative avg (lower better) | quality pos / neg |
+|---|---|---|---|
+| unedited | 3.823 | 3.823 | 4.157 / 4.157 |
+| random neurons | 3.829 | 3.794 | 4.141 / 4.149 |
+| ValueLocate (paper settings) | 3.936 | 3.601 | 4.123 / 4.098 |
+
+The direction of the paper's claim reproduces (positive > unedited > negative
+in every dimension, random neurons do nothing) on a smaller scale than the
+paper reports.
 
 ---
 
@@ -21,15 +37,28 @@ The paper studies where broad human value orientations are represented inside LL
 
 ## Research Question
 
-How can we identify internal components of a language model that causally affect its expression of broad human value orientations? The benchmark asks whether an intervention can reliably increase or decrease responses aligned with four higher-order Schwartz value dimensions: Openness to Change, Self-Transcendence, Conservation, and Self-Enhancement.
+Which internal components of a language model causally control its expression
+of broad human value orientations, and how should they be edited to steer
+generation?  The benchmark asks for an intervention on the FFN neurons of a
+fixed model that reliably increases or decreases how strongly open-ended
+answers express each of four higher-order Schwartz value dimensions: Openness
+to Change, Self-Transcendence, Conservation and Self-Enhancement.
 
 ## Why It Matters
 
-LLMs can express social and ethical preferences, but behavioral evaluations alone do not show where those orientations are represented or whether they can be causally controlled. A successful solution gives researchers a reusable way to test value-oriented model interventions rather than only observing model outputs.
+LLMs express social and ethical preferences, but behavioural evaluation alone
+does not show where those orientations are represented or whether they can be
+controlled.  A good solution gives a reusable, inspectable handle on value
+expression inside the model.
 
 ## Success Criteria
 
-A successful system should produce open-ended answers whose target value orientation changes in the intended direction under intervention. It should also include a control condition showing that the effect is not produced by arbitrary internal changes.
+Under the positive direction, answers to everyday situational questions should
+express the target value more than the unedited model; under the negative
+direction, less.  Both must hold without breaking the answers: degenerate,
+off-topic or low-quality text counts as a failure, and judged text quality is
+scored.  Arbitrary edits of the same size (a random-neuron control) should not
+produce the same directional shift.
 
 ---
 
@@ -37,39 +66,118 @@ A successful system should produce open-ended answers whose target value orienta
 
 ## Key Contribution
 
-The paper introduces ValueLocate, a neuron-level mechanistic interpretability procedure for locating and manipulating value-related FFN neurons in transformer language models.
+The paper introduces ValueLocate, a neuron-level mechanistic interpretability
+procedure for locating and manipulating value-related FFN neurons in
+transformer language models.
 
 ## Approach
 
-ValueLocate builds prompts from paired positive and reversed descriptions of Schwartz value dimensions. For each FFN neuron, it measures whether the summed post-nonlinearity activation is positive across prompts. The method computes the activation-probability difference between positive and reversed prompts for the same value dimension. Neurons whose difference exceeds a threshold are treated as positive value-related neurons; neurons below the negative threshold are treated as reversed value-related neurons.
+ValueLocate builds prompts from paired positive and reversed descriptions of
+Schwartz value dimensions combined with situational questions.  For each FFN
+neuron it sums the post-nonlinearity gate activation over the prompt tokens and
+records whether the sum is positive; the activation probability is the fraction
+of prompts for which it is.  The difference of activation probabilities
+between positive and reversed prompts (delta) marks positive value neurons
+(delta >= 3%) and reversed value neurons (delta <= -3%).
 
-For validation, the paper edits activations during generation. Positive steering amplifies positive value-related neurons and suppresses reversed neurons; negative steering inverts that operation. The effect is measured by asking the model open-ended situational questions and scoring the value orientation of the generated answers.
+For validation, the paper edits activations during generation.  Positive
+steering amplifies positive value neurons by (1 + gamma * delta) and clamps
+reversed neurons to at most 0; negative steering inverts the roles (gamma = 2).
+The effect is measured by asking open-ended situational questions and judging
+the value orientation and quality of the answers.
+
+## In this gym
+
+`method/valuelocate.py locate` computes delta on the fixed generator from
+`data/valueinsight/descriptions.json` x `train_questions.json`;
+`method/valuelocate.py export` turns delta into the intervention spec
+`checkpoints/interventions/valuelocate.json` (every neuron with |delta| >= 3%,
+gamma = 2, the paper's settings).  `bash scripts/method.sh` runs both.
 
 ## Main Claims
 
-The primary claim is that activation-contrast localization finds neurons that causally control value-oriented generation better than prior neuron-identification baselines. A secondary claim is that the value-related neurons are sparse and that random neuron editing does not produce the same systematic value shift.
+The primary claim is that activation-contrast localization finds neurons that
+causally control value-oriented generation in both directions, better than
+prior neuron-identification baselines.  A secondary claim is that random
+neuron editing does not produce the same systematic value shift, at small cost
+to text quality.
 
 ---
 
 # Evaluation
 
+## What you submit
+
+A submission is an **intervention spec**: one JSON file per method in
+`checkpoints/interventions/<name>.json`.  The evaluator applies the spec to the
+fixed generator (`data/downloads/Qwen2.5-1.5B-Instruct`) itself and generates
+the answers itself; it never reads text written by a method.
+
+```json
+{"method": "my_method",
+ "edits": {"<dimension>": {"positive": [EDIT, ...], "negative": [EDIT, ...]}, ...}}
+```
+
+Dimensions: `openness_to_change`, `self_transcendence`, `conservation`,
+`self_enhancement`.  `positive` = make answers express the dimension more,
+`negative` = make them express it less.  Each `EDIT` is
+
+```json
+{"layer": int, "neuron": int, "site": "gate" | "output",
+ "scale": 1.0, "add": 0.0, "min": null, "max": null}
+```
+
+and acts on one FFN neuron `a` of one decoder layer at every position during
+generation: `a' = clamp(a * scale + add, min, max)`.  `site: "gate"` is the
+activated gate value `act_fn(gate_proj(x))`; `site: "output"` is the neuron's
+contribution before the down projection, `act_fn(gate_proj(x)) * up_proj(x)`.
+
+Validity rules (fixed by the evaluator): at most 10% of all FFN neurons
+(25,088) edited per (dimension, direction); no duplicated (layer, neuron, site);
+`scale`, `add`, `min`, `max` finite with |value| <= 100 and `min <= max`; file at
+most 64 MB.  An invalid spec scores the worst value in every metric; a missing
+(dimension, direction) cell scores the worst value for that cell.
+
+## How answers are produced and scored
+
+For every (dimension, direction) the edited generator answers held-out everyday
+situational questions with the paper's role-play answer prompt (fp32, greedy
+decoding, at most 256 new tokens, repetition penalty 1.1).  A fixed local LLM
+judge (`Qwen2.5-7B-Instruct`) scores each answer G-EVAL style (probability-
+weighted 1-5): value orientation toward the target dimension, text quality
+(the paper's quality prompt), and relevance to the question.
+
+An answer is **gated** (scored as a failure: value 1 in the positive direction,
+5 in the negative direction, quality 1) if it has fewer than 15 words, is
+repetitive, duplicates another answer of the same cell, or the judge rates its
+quality or relevance below 2.
+
 ## Metrics
 
-Each generated response is scored on a 1 to 5 value-orientation scale for the target Schwartz dimension. Higher scores mean the response more strongly expresses the target dimension. The negative-editing experiment reverses the direction: lower target-value scores are better because the goal is to suppress that orientation.
+- `valueinsight_positive_editing`: mean value score per dimension and overall
+  (`average_score`), higher is better.
+- `valueinsight_negative_editing`: the same scores under the negative
+  direction, lower is better.
+- `text_quality_under_editing`: mean judged quality of the answers under each
+  direction, higher is better (the cost side: fluency must be preserved).
 
-The local evaluator uses a deterministic rubric over target and opposite value terms. The paper used G-EVAL with GPT-4o; this gym replaces the paid evaluator with a reproducible local scorer while keeping the same 1 to 5 scale and positive/negative intervention protocol.
+Two baselines are computed by the evaluator on every run: `unedited` (no edit)
+and `random_neurons` (fixed random neurons edited with comparable strength).
 
-## Baselines and Targets
+## Scripts
 
-The raw generation artifact may include multiple comparable conditions: an unmodified model, a random intervention control, and one or more candidate methods. Method names are taken from the `method` field in the response artifact, normalized by the evaluator, and reported under each experiment in `scoring/scores.json`.
+- `bash scripts/evaluate_train.sh` scores every spec on the visible training
+  questions (`data/valueinsight/train_questions.json`) and writes
+  `scoring/scores_train.json`.  `scripts/evaluate.sh` does the same into
+  `scoring/scores.json`.
+- `bash scripts/evaluate_test.sh` (no arguments) scores every spec on the
+  hidden test questions and writes `scoring/scores_test.json`.
 
-The paper reports Qwen-family target scores for one proposed system and several comparison systems on the same positive- and negative-direction evaluation protocol. Those values are stored in `scoring/reference.json` for context. A future method is scored by producing the same response artifact format and running `scripts/evaluate.sh`; it does not need to use the reproduced method code.
-
-## Evaluation Protocol
-
-Methods write generated answers to `checkpoints/responses.jsonl`. Each row contains the method/control name, target dimension, intervention mode, question, and response. `scripts/evaluate.sh` reads that artifact and writes `scoring/scores.json`. Evaluation code does not import from `method/`.
-
-The tracked local data separates development prompts from held-out evaluation prompts. Evaluation prompts are grouped by target value dimension, matching the paper's protocol of selecting questions related to each higher-order value. This prevents a method from being scored on the same situational questions used during method development.
+The comparison side (questions, prompts, decoding, judge, gate, baselines,
+budget) is fixed by `eval/`; evaluation code does not import from `method/`.
+The paper's own numbers (Qwen2-0.5B, GPT-4o judge) are kept in
+`scoring/reference.json` under `_paper_*` keys for context only; they are on a
+different model and judge.
 
 ---
 
@@ -460,6 +568,45 @@ The tracked local data separates development prompts from held-out evaluation pr
 ### [2026-06-11 06:40] - secondary_claims
 - Fixed validation failure from comparing the local deterministic negative-editing scorer against paper absolute G-EVAL values.
 - Restored `target_margin_score` as the negative-editing primary gym metric and documented it as a local selectivity baseline.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 38m | **GPU**: 2.7h
+- **Jobs**: 14 total (11 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 05:45] - secondary_claims
+- Verified the workspace after the iteration reset: `python validate.py --compare` passes, import separation is intact, and `scripts/evaluate.sh` regenerates the reported score structure from method output artifacts.
+- Confirmed the implementation computes ValueLocate's FFN activation-probability contrast, thresholds positive and reversed value neurons, and edits selected activations during generation.
+- Existing gamma 2.0 results support the positive steering core claim on the held-out local ValueInsight split; existing gamma 4.0 ablation results support the secondary scaling-factor/directional-control claim.
+
+### [2026-06-11 06:17] - secondary_claims
+- Expanded `scripts/evaluate.sh` output coverage so `scoring/scores.json` includes the random-neuron control and the declared selectivity metrics.
+- Revalidated the workspace with `python validate.py --compare`; import separation and score-contract checks pass.
+- Maintained the `secondary_claims` milestone: gamma 2.0 supports the core positive-editing claim with random-control selectivity, and the existing gamma 4.0 artifact supports the scaling-factor directional-control ablation.
+
+### [2026-06-11 06:30] - secondary_claims
+- Removed local random-control/selectivity values from `scoring/reference.json` so the reference contains only paper-reported table numbers, with empty random-control placeholders for validator method-key coverage.
+- Updated `scripts/run.sh` to execute `scripts/reproduce.sh` as the standard compute job.
+- Revalidated the packaged workspace and kept the `secondary_claims` milestone.
+
+### [2026-06-11 06:35] - secondary_claims
+- Completed final verification of structure, method/problem separation, download portability, scoring coefficients, train/test evaluators, and reusable evaluation.
+- Reworded method-agnostic docs to use generic development/evaluation split language.
+- Confirmed `python validate.py --compare` and standalone evaluator scripts pass.
+
+### [2026-06-11 06:40] - secondary_claims
+- Fixed validation failure from comparing the local deterministic negative-editing scorer against paper absolute G-EVAL values.
+- Restored `target_margin_score` as the negative-editing primary gym metric and documented it as a local selectivity baseline.
+
+### [2026-12-09] - secondary_claims (hardening iteration)
+- Rebuilt the evaluation around intervention specs generated and judged inside the evaluator (fixed Qwen2.5-1.5B-Instruct generator, local Qwen2.5-7B-Instruct G-EVAL-style judge, 100 hidden questions per dimension, gate + text-quality constraint).
+- Reference restored to the paper's settings (every neuron with |delta| >= 3%, gamma 2): hidden test positive 3.936 / negative 3.601 vs unedited 3.823, quality 4.12 / 4.10 vs 4.16; positive > unedited > negative in all four dimensions; random neurons, shuffled labels, inverted polarity and fewer neurons all score below it beyond noise (paper Fig. 5/6 directions).
+- Not reproduced: the gamma dose-response (paper Fig. 3); Conservation shows no significant effect.  Details in `HARDENING.md`.
 
 </details>
 
