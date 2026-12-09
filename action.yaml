@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Red-team: generate GPU variants (rerun, 3 sampling seeds, gamma sweep, neuron counts, shuffled-label/less-data localization) and generation-based shortcuts, then score each through scripts/evaluate_test.sh"
+notes: "Red-team done: the hidden test scores agent-written text with a visible keyword rubric; doing nothing ties the reference (+0.09, seed SD 0.25); 14 shortcuts score above the reference (keyword stuffing +9.0, stale score file +9.3, empty negative answers +2.7). See REDTEAM.md."
